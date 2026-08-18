@@ -214,7 +214,9 @@ function imm32(instr) {
   return instr.immediate32 | 0;
 }
 
-const targets = [
+const targets = process.argv.slice(2).length
+  ? process.argv.slice(2)
+  : [
   'TAffixQuality',
   'TEquipPart',
   'TSkillTag',

@@ -159,14 +159,17 @@ function main() {
   }
 
   const html = path.join(ROOT, 'index.html');
+  const basicsPage = path.join(ROOT, 'basics.html');
   const iconDirs = ['equip', 'talent', 'ability'];
   mustExist(html, 'index.html');
+  mustExist(basicsPage, 'basics.html');
   for (const d of iconDirs) mustExist(path.join(ROOT, 'icons', d), 'icons/' + d);
 
   console.log('2/3 收集发布文件 …');
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(path.join(stage, 'icons'), { recursive: true });
   fs.copyFileSync(html, path.join(stage, 'index.html'));
+  fs.copyFileSync(basicsPage, path.join(stage, 'basics.html'));
   for (const d of iconDirs) copyDir(path.join(ROOT, 'icons', d), path.join(stage, 'icons', d));
 
   fs.writeFileSync(
@@ -180,7 +183,7 @@ function main() {
     '1. 解压整个文件夹（不要只抽出 html）\r\n' +
     '2. 双击「打开百科.bat」，或直接双击 index.html\r\n' +
     '3. 用浏览器打开即可，不需要安装、不需要联网\r\n\r\n' +
-    '注意：index.html 和 icons 文件夹必须放在同一目录，否则图标会裂图。\r\n';
+    '注意：index.html、basics.html 和 icons 文件夹必须放在同一目录。常识手册从百科页头或「常识手册」入口打开。\r\n';
   fs.writeFileSync(path.join(stage, '使用说明.txt'), '\uFEFF' + readme, 'utf8');
 
   console.log('3/3 打包 zip …');

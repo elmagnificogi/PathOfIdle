@@ -8,7 +8,7 @@
 
 浏览器打开 `index.html`，或双击 `release.bat` / 运行 `node tools/release.js` 打出可拷到其它电脑的 zip。
 
-页面 Tab：综合搜索 / 装备图画廊 / 装备 / 技能 / 天赋 / 属性。  
+页面 Tab：综合搜索 / 装备图画廊 / 装备 / 技能 / 天赋 / 属性；**常识手册**是独立页 `basics.html`（百科页头和 Tab 栏都有入口）。  
 综合搜索只覆盖装备、职业技能、天赋。
 
 ---
@@ -79,6 +79,9 @@ node extract-equip-restore.js
 # 依赖已有 TEquip.json + TAffix.json
 node extract-legend-sha256.js
 
+# 游戏内手册 25 词条（TManualKey.create 用 dump.cs RVA 0xC61450；字符串是 mov rdx,[rel]）
+node _extract-manual.js
+
 # 品质名与颜色：不要跑 extract-equip-quality3（会抽脏）。颜色几乎不变，沿用 extracted/TEquipQuality.json。
 ```
 
@@ -123,7 +126,7 @@ node extract-talent-icons.mjs     # → icons/talent/  （talent_*.png，天赋 
 ### 5. 生成页面 / 打包
 
 ```text
-# 只生成本地 index.html
+# 只生成本地 index.html + basics.html
 node build-page.js
 
 # 重建页面 + 打 zip（推荐每次发布）
@@ -161,6 +164,7 @@ zip 在 `dist/放置之路百科_<版本>.zip`，另有一份不带版本号的 
 ```text
 AffixDB/
   index.html          生成物，直接打开
+  basics.html         常识手册（游戏内手册 + 组 Build 硬规则）
   extracted/          抽表 JSON
   icons/              装备 / 天赋（兼技能） / 能力图标
   tools/              抽表、建页、发布脚本

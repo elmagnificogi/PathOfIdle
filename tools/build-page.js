@@ -164,6 +164,59 @@ const abilities = load('TAbility')
   });
 const abilityById = Object.fromEntries(abilities.map((x) => [x.id, x]));
 
+/** 词缀旁小标签：layer=异常/强化层数，overlay=限时增益各自计时 */
+function grantedAbilities(ab) {
+  const out = [];
+  const arr = (ab && ab.resultArr) || [];
+  for (let i = 0; i + 1 < arr.length; i += 2) {
+    const kind = arr[i];
+    const payload = arr[i + 1];
+    if ((kind === 1 || kind === 602) && payload > 100 && abilityById[payload]) {
+      out.push(abilityById[payload]);
+    }
+  }
+  return out;
+}
+function stackTagFromSelf(ab) {
+  if (!ab) return '';
+  if (/固定/.test(ab.des || '')) return '';
+  if ((ab.type === 3 || ab.type === 4) && ab.duration > 0) return 'layer';
+  if ((ab.type === 1 || ab.type === 2) && ab.duration > 0) return 'overlay';
+  return '';
+}
+function stackTagFromAbility(ab) {
+  if (!ab) return '';
+  const granted = grantedAbilities(ab);
+  let layer = false;
+  let overlay = false;
+  for (const g of granted) {
+    const t = stackTagFromSelf(g);
+    if (t === 'layer') layer = true;
+    if (t === 'overlay') overlay = true;
+  }
+  if (layer) return 'layer';
+  if (overlay) return 'overlay';
+  return stackTagFromSelf(ab);
+}
+function stackTagFromDes(des) {
+  const s = String(des || '');
+  if (/至少拥有|最大层数|不会超过|不超过|固定获得/.test(s)) return '';
+  if (/每层/.test(s) && !/(施加|获得|加上|附加).{0,8}层/.test(s)) return '';
+  if (/(施加|获得|加上|附加)[^。]{0,10}\d+\s*层/.test(s)) return 'layer';
+  if (/\d+层(碎甲|缓速|战意|迅捷|坚毅|重伤|破盾)/.test(s) && !/至少/.test(s)) return 'layer';
+  if (/持续\s*\d+\s*秒/.test(s) && /(提升|降低)/.test(s)) return 'overlay';
+  return '';
+}
+function classifyStackTag(abilityId, des) {
+  const ab = abilityId ? abilityById[abilityId] : null;
+  return stackTagFromAbility(ab) || stackTagFromDes(des) || '';
+}
+function stackTagSearchWords(tag) {
+  if (tag === 'layer') return '可叠层 叠层 堆叠';
+  if (tag === 'overlay') return '可叠加 叠加 堆叠';
+  return '';
+}
+
 /** 获得能力类词缀：abilityId → 词缀正文（比 TAbility._name 更接近游戏展示） */
 const affixDesByAbilityId = {};
 const affixMetaByAbilityId = {};
@@ -200,6 +253,7 @@ const affixes = affixRaw.map((x) => {
     weight: x.weight || 0,
     minType: x.minType || 0,
     index: x.index || 0,
+    stackTag: classifyStackTag(abilityId, des),
     // 完整可读描述：优先词缀自身文案；若是获得能力则附上能力全文
     fullDes: ability && ability.des && ability.des !== des
       ? des + '\n' + ability.des
@@ -341,6 +395,34 @@ const skills = load('TSkillInfo')
   }
 }
 
+/** 装备预览用词缀满级：TEquipLevel.affixMaxLevel 最高为 9 */
+const EQUIP_AFFIX_MAX_LEVEL = 9;
+
+function affixSignPrefix(a) {
+  let plus = a.signType === 1;
+  if (a.reverseSign) plus = !plus;
+  return plus ? '+' : '-';
+}
+
+function affixNumericValue(a, level, rate) {
+  const lr = a.levelRate || [];
+  const lv = Number(level) || 0;
+  const raw = (lr[0] || 0) * lv * lv + (lr[1] || 0) * lv + (lr[2] || 0);
+  const r = rate == null ? 1 : Number(rate);
+  return Math.round(Math.round(raw) * r);
+}
+
+function formatEquipAffixDes(a, value) {
+  let des = stripRichText(a._des || '');
+  if (!des) return '';
+  if (des.indexOf('{0}') < 0 && des.indexOf('{1}') < 0) return des;
+  const n = String(value);
+  if (a.desType === 4 || (des.indexOf('{0}') >= 0 && des.indexOf('{1}') < 0)) {
+    return des.split('{0}').join(n);
+  }
+  return des.split('{0}').join(affixSignPrefix(a)).split('{1}').join(n);
+}
+
 function resolveAffixLine(affixId, extra) {
   const a = affixById[affixId];
   if (!a) return null;
@@ -348,15 +430,20 @@ function resolveAffixLine(affixId, extra) {
   const ab = abilityId ? abilityById[abilityId] : null;
   let abilityName = '';
   if (ab && ab.des && ab.des.length <= 12) abilityName = cleanStatusName(ab.des);
+  let des = stripRichText(a._des || '');
+  if (extra && extra.level != null && /\{[01]\}/.test(des) && (a.levelRate || []).some((v) => v)) {
+    des = formatEquipAffixDes(a, affixNumericValue(a, extra.level, extra.rate));
+  }
   return {
     id: affixId,
-    des: stripRichText(a._des || ''),
+    des,
     quality: a.quality,
     qualityName: QUALITY_NAME[a.quality] || String(a.quality),
     effectType: a.effectType,
     effectName: EFFECT_NAME[a.effectType] || String(a.effectType),
     abilityDes: ab ? ab.des : '',
     abilityName,
+    stackTag: classifyStackTag(abilityId, des),
     extra: extra || null,
   };
 }
@@ -398,19 +485,19 @@ const equips = load('TEquip')
     // baseAffix: [affixId, param?]
     const ba = x.baseAffix || [];
     if (ba[0]) {
-      const line = resolveAffixLine(ba[0]);
+      const line = resolveAffixLine(ba[0], { level: EQUIP_AFFIX_MAX_LEVEL, rate: ba[1] || 1 });
       if (line) affixLines.push({ ...line, slot: '基底词缀' });
     }
-    // legendAffixArr: int[,] 展平为 [affixId, param, affixId, param, ...] 的固定传说词缀
+    // legendAffixArr: int[,] 展平为 [affixId, rate*100, ...]；数值按装备词缀满级计算
     const legArr = x.legendAffixArr || [];
     for (let i = 0; i + 1 < legArr.length; i += 2) {
       const id = legArr[i];
       if (!id) continue;
-      const line = resolveAffixLine(id);
+      const line = resolveAffixLine(id, { level: EQUIP_AFFIX_MAX_LEVEL, rate: (legArr[i + 1] || 0) / 100 });
       if (line) affixLines.push({ ...line, slot: '固定传说词缀' });
     }
     if (x.uniqueSkillAffix) {
-      const line = resolveAffixLine(x.uniqueSkillAffix);
+      const line = resolveAffixLine(x.uniqueSkillAffix, { level: EQUIP_AFFIX_MAX_LEVEL, rate: 1 });
       if (line) affixLines.push({ ...line, slot: '专属词缀' });
     }
     const ua = x.uniqueSkillAffix ? affixById[x.uniqueSkillAffix] : null;
@@ -438,6 +525,7 @@ const equips = load('TEquip')
       ...affixLines.map((l) => '【' + l.slot + '】' + l.des + (l.abilityDes && l.abilityDes !== l.des ? '／' + l.abilityDes : '')),
       x._des || '',
     ].filter(Boolean).join('\n');
+    const stackWords = [...new Set(affixLines.map((l) => stackTagSearchWords(l.stackTag)).filter(Boolean))];
     return {
       id: x.id,
       name: String(x._name || '').replace(/\u200b/g, '').trim(),
@@ -461,7 +549,7 @@ const equips = load('TEquip')
       iconSrc: equipIconSrc(icon),
       setsId: x.setsId || 0,
       setName: setInfo ? setInfo.name : '',
-      searchText: [x._name, jobName, qm.qualityName, PART_NAME[x.part], setInfo && setInfo.name, fullDes, uniqueDes, abilityDes].filter(Boolean).join('\n'),
+      searchText: [x._name, jobName, qm.qualityName, PART_NAME[x.part], setInfo && setInfo.name, fullDes, uniqueDes, abilityDes, ...stackWords].filter(Boolean).join('\n'),
     };
   });
 
@@ -607,12 +695,6 @@ function maxAbilityForGrant(aid) {
   return members[members.length - 1];
 }
 
-function affixSignPrefix(a) {
-  let plus = a.signType === 1;
-  if (a.reverseSign) plus = !plus;
-  return plus ? '+' : '-';
-}
-
 function formatMasteryAffixLine(a, value) {
   let des = stripRichText(a._des || '');
   if (!des) return '';
@@ -641,6 +723,7 @@ for (const m of masteryRows) {
   let grantedRaw = '';
   let grantedPlain = '';
   let affixId = 0;
+  let stackTag = '';
   for (let i = 0; i + 1 < arr.length; i += 2) {
     const id = arr[i];
     const value = arr[i + 1];
@@ -650,6 +733,9 @@ for (const m of masteryRows) {
     if (!affixId) affixId = id;
     searchParts.push(String(id), stripRichText(a._des || ''));
     const grantId = a.effectType === 3 && a.effectParam && a.effectParam[0] ? a.effectParam[0] : 0;
+    const tag = classifyStackTag(grantId, stripRichText(a._des || ''));
+    if (tag === 'layer') stackTag = 'layer';
+    else if (tag === 'overlay' && stackTag !== 'layer') stackTag = 'overlay';
     if (grantId) {
       const top = maxAbilityForGrant(grantId);
       if (top && top.des) {
@@ -671,6 +757,7 @@ for (const m of masteryRows) {
   const des = bodyParts.map((s) => stripRichText(s)).filter(Boolean).join('\n');
   if (!des) continue;
   const icon = talent.icon || '';
+  if (stackTag) searchParts.push(stackTagSearchWords(stackTag));
   abilityCards.push({
     id: m.id,
     name,
@@ -686,6 +773,7 @@ for (const m of masteryRows) {
     jobId,
     jobName,
     index: nodeIndex,
+    stackTag,
     searchText: searchParts.filter(Boolean).join('\n'),
   });
 }
@@ -707,6 +795,7 @@ function packEquipSearchItem(e, matchedAffixIds) {
   return {
     kind: 'equip',
     kindLabel: e.qualityName || '装备',
+    name: e.name,
     title: e.name,
     des: e.fullDes,
     affixLines: e.affixLines.map((l) => ({
@@ -838,6 +927,7 @@ function addAffixToAbilityGroup(g, a, abInfo, sourceLabel) {
     ownerIds,
     poolIds,
     ownerNames: owners.map((e) => e.name),
+    stackTag: a.stackTag || '',
   });
   g.searchParts.push(
     a.des,
@@ -846,6 +936,7 @@ function addAffixToAbilityGroup(g, a, abInfo, sourceLabel) {
     abInfo && abInfo.statusDes,
     String(a.id),
     slot,
+    stackTagSearchWords(a.stackTag),
     ...owners.map((e) => e.name),
   );
 }
@@ -1088,8 +1179,179 @@ for (const c of abilityCards) {
     ].filter(Boolean),
     searchText: c.searchText,
     iconSrc: c.iconSrc,
+    stackTag: c.stackTag || '',
   });
 }
+
+const jobWeaponNames = {};
+for (const s of skills) {
+  const row = skillRowByInfoId[s.id] || {};
+  const arr = (row.weaponArr || []).filter(Boolean);
+  if (!s.jobName || !arr.length) continue;
+  if (!jobWeaponNames[s.jobName]) jobWeaponNames[s.jobName] = new Set();
+  for (const id of arr) jobWeaponNames[s.jobName].add(WEAPON_NAME[id] || ('武器' + id));
+}
+const jobWeaponLines = ['战士', '猎人', '法师', '神官', '佣兵', '祭司'].map((job) => {
+  const ws = [...(jobWeaponNames[job] || [])];
+  return job + '：' + (ws.length ? ws.join(' / ') : '（该职业技能表无武器限制）');
+});
+
+const basics = [
+  {
+    id: 'prompt',
+    title: '组 Build 硬限制（提示词）',
+    tags: ['build', '提示词', '组队', '神话', '启迪', '天赋点', '双持', '叠层', '叠加'],
+    des: [
+      '冒险队伍固定 3 人。',
+      '装备 7 格（武器 + 项链/戒指/头/胸/手/靴）。20 级解锁第二武器槽，主副手都是武器。',
+      '第 10 章才开神话装备。神话件数按人物等级：1–89 级 1 件，90 级起 2 件（全身共享，不是每个部位都能神话）。',
+      '传说件数按人物品质：普通/精良 0、稀有 1、传说 2、神话 3。神话件数与传说件数分开算。',
+      '双持时不能同时装备两件传说或神话武器。',
+      '技能可带武器限制：空限制=任意武器；有限制则主手或副手有一把匹配即可，释放时会切到匹配武器。',
+      '技能点与专精点是同一池。升级每级 +1，再加品质天赋点（1–5）和赐福天赋点。单节点可加点上限 10。',
+      '启迪：神龛解锁后，每人最多 3 个启迪专精（神龛升满 5 个），同一行只能启迪 1 个。',
+      '叠层（碎甲/缓速/重伤/破盾/战意/坚毅/迅捷）：默认上限 5，属性硬顶 10。手册原文写每层持续独立计算。',
+      '叠加（限时增益/削弱，如涌动之拳）：每次触发新开一份、各算各的持续时间，没有份数硬顶。',
+    ].join('\n'),
+  },
+  {
+    id: 'party',
+    title: '队伍组队',
+    tags: ['组队', '冒险', '三人', 'advHeroFieldCount'],
+    des: [
+      '冒险栏人数是常量 advHeroFieldCount = 3，小队固定 3 个位置，没有第 4 人。',
+      '组 Build 按 3 人分工：通常 1 名主输出 + 2 名功能/生存，不要按单人无限堆神话来算。',
+    ].join('\n'),
+  },
+  {
+    id: 'slots',
+    title: '装备栏与双持',
+    tags: ['双持', '副手', '第二武器', '20级', 'equipSlotLevel'],
+    des: [
+      '装备部位仍是 7 格：武器 / 项链 / 戒指 / 头盔 / 胸甲 / 手套 / 靴子。',
+      '人物 20 级解锁第二武器槽（equipSlotLevel = 20）。两把都占「武器」部位，用主手/副手区分。',
+      '释放带武器限制的技能时，若当前武器不匹配，会切到另一把匹配的武器（CheckChangeWeapon）。',
+      '两把武器类型相同与否不影响双持本身；技能只要求「身上有一把匹配的武器」。',
+      '双持时不能同时装备两件传说或神话武器（HasConflictingLegendMythWeaponAfterMove）。一件传说/神话武器配一件普通/精良/稀有武器可以。',
+    ].join('\n'),
+  },
+  {
+    id: 'myth',
+    title: '神话装备与传说件数',
+    tags: ['神话', '传说', '件数', '第10章', 'mythCount', 'legendCount'],
+    des: [
+      '第 10 章才开放神话装备（mythEquipOpenChapter = 10）。',
+      '每人可穿的神话件数读 THeroLevel.mythCount，再和 1 取较大值：',
+      '· 1–89 级：1 件',
+      '· 90 级起：2 件（等级表写到 110；正式版英雄等级上限 100）',
+      '神话栏是全身共享槽位数，不是每个部位都能穿神话。',
+      '传说件数读人物品质 THeroQuality.legendCount，与神话件数分开：',
+      '· 普通 / 精良：0 件传说',
+      '· 稀有：1 件',
+      '· 传说人物：2 件',
+      '· 神话人物：3 件',
+      '不能升神话的传说底材（例如契约）占传说位，不占神话位。',
+    ].join('\n'),
+  },
+  {
+    id: 'weapon',
+    title: '技能武器限制',
+    tags: ['武器', '单手锤', '单手斧', '单手剑', '弓', '长杖', '法典', 'weaponArr'],
+    des: [
+      'TSkill.weaponArr 为空：该技能不限制武器。',
+      'weaponArr 有值：主手或副手有一把落在列表里即可（CheckHasWeaponTypeArr / CheckSkillWeapon）。',
+      '技能表里 171 条技能中 28 条带武器限制。按职业汇总（只统计带限制的技能）：',
+      ...jobWeaponLines,
+      '武器类型：1 单手锤 / 2 单手斧 / 3 单手剑 / 4 弓 / 5 长杖 / 6 法典。',
+      '组 Build 时：第二把武器优先补主技能缺的类型，不要两把都拿同一把技能用不上的武器。',
+    ].join('\n'),
+  },
+  {
+    id: 'talent',
+    title: '技能天赋点数',
+    tags: ['天赋点', '技能点', '专精', '10级', '洗点', '品质'],
+    des: [
+      '技能（TTalent.type=1）和专精（type=2）扣的是同一池 talentRemainPoint。',
+      '总点数 ≈ (英雄等级 - 1) + 品质.talentPoint + 赐福天赋点 blessTalentPoint。',
+      '品质天赋点：普通 1 / 精良 2 / 稀有 3 / 传说 4 / 神话 5。',
+      '正式版英雄等级上限 100（TVersion），100 级神话人物、赐福为 0 时约 104 点。',
+      '单节点可加点上限 talentPointMaxLevel = 10（GetTalentLevelCap = 10 + 该节点 baseLevel）。未启迪节点 baseLevel=0，就是 10 级。',
+      '百科专精卡按能力表最高档展示（常见到 15），那是词条档位，不是你能点的级数。组 Build 按 10 级算。',
+      '洗点消耗 talentResetPointBlood = 100 血。符文之语相关占用 runewordsTalentCount = 6 格。',
+    ].join('\n'),
+  },
+  {
+    id: 'inspire',
+    title: '启迪数量',
+    tags: ['启迪', '神龛', 'inspire', '专精'],
+    des: [
+      '启迪在神龛。需先升级解锁 inspireUnlock（10102）。',
+      '每人可同时拥有的启迪专精数 = 神龛属性 inspireMeasteryCount（10140）：默认 3，神龛升满最高 5。',
+      '每次启迪往专精树塞 1 个 isInspired 节点；同一行最多 1 个启迪（PickInspiredMasterySlot）。',
+      '启迪节点会写入基础等级和满级（神龛 10141 / 10142）：',
+      '· 基础等级：默认 2，最高 4（加点上限变成 10+基础等级）',
+      '· 启迪满级：默认 6，最高 10',
+      '组 Build：先点满关键 10 级节点，再用启迪补第 2 条关键专精，不要按 12 行全启迪来规划（硬顶 5）。',
+    ].join('\n'),
+  },
+  {
+    id: 'layer',
+    title: '叠层：增益与减益状态',
+    tags: ['叠层', '可叠层', '碎甲', '缓速', '重伤', '破盾', '战意', '坚毅', '迅捷', '减益', 'debuff'],
+    des: [
+      '叠层 = 异常（减益）/ 强化（增益）层数，重复触发往同一条状态上加层，受「当前层数 / 最大层数」钳制。',
+      '游戏内手册原文：每层持续 4 秒、默认可叠 5 层，且每层持续时间独立计算。',
+      '百科词缀旁的「可叠层」就是这一类。TAbility.type 3 异常、type 4 强化，stack 表示这次加几层。',
+      '七种状态的最大层数属性默认 5、硬顶 10（TAttr defaultValue=5，maxValue=10）：',
+      '减益：碎甲 800/801、缓速 820/821、重伤 830/831、破盾 840/841（手册「异常」只写了碎甲/缓速/重伤，破盾同机制但未列入手册）',
+      '增益：战意 900/901、坚毅 910/911、迅捷 920/921（手册「强化」即这三种）',
+      '能抬上限的装备（仍不能超过硬顶 10）：',
+      '· 振奋（头盔，传说）：所有强化效果上限 +2（战意/坚毅/迅捷）',
+      '· 征服者（项链，传说）：战意最大层数 +2；神话版 +3',
+      '· 另有传说词缀：迅捷/坚毅最大层数 +2，神话对应 +3',
+      '减益四件没有「最大层数+N」的装备词缀，通常就停在默认 5 层。',
+      '战意理论最高：默认 5 + 振奋 2 + 神话征服者 3 = 10，刚好顶死。',
+    ].join('\n'),
+  },
+  {
+    id: 'overlay',
+    title: '叠加：限时增益与削弱',
+    tags: ['叠加', '可叠加', '涌动之拳', '增益', '削弱', 'debuff', 'debug'],
+    des: [
+      '叠加 ≠ 叠层。限时增益（type 1 增益）和限时削弱（type 2 削弱）没有层数上限字段。',
+      'AddAbility 每次触发都新建一份 AbilityData，各算各的持续时间，到期一份份掉。查重 IsHaveAbility 存在，但战斗加 buff 不用它。',
+      '因此没有「最多叠 N 份」的硬顶；实际份数 = 持续时间内能触发多少次。',
+      '增益、削弱规则相同，都能这样叠。百科标签「可叠加」就是这一类（含减益/削弱，不是程序 debug）。',
+      '装备层面：唯一件不能穿两件涌动之拳；传说和神话是不同能力 ID，升级后替换，不会两路同时挂。',
+      '组 Build：高频触发 + 长持续时间才会把同一属性叠很多份；不要把它当成碎甲那种 5/10 层来规划。',
+    ].join('\n'),
+  },
+];
+for (const b of basics) {
+  b.kind = 'basic';
+  b.kindLabel = '常识';
+  b.meta = (b.tags || []).slice(0, 6);
+}
+
+const HANDBOOK_NAMES = [
+  '战技', '法术', '基础', '精通', '辅助',
+  '支援', '增益', '削弱', '强化', '异常',
+  '光环', '战意', '迅捷', '坚毅', '碎甲',
+  '缓速', '重伤', '驱散', '净化', '健康',
+  '贫血', '充盈', '枯竭', '伙伴', '仆从',
+];
+function isHanText(s) {
+  return /[\u4e00-\u9fff]/.test(s || '');
+}
+const manualKeys = load('TManualKey')
+  .filter((x) => x && x.id >= 1 && x.id <= 25)
+  .sort((a, b) => a.id - b.id)
+  .map((x) => ({
+    id: x.id,
+    name: HANDBOOK_NAMES[x.id - 1] || x._name || String(x.id),
+    des: x._des || '',
+    explain: (isHanText(x._explain) && !/Graph data|Callstack/.test(x._explain || '')) ? x._explain : '',
+  }));
 
 const data = {
   affixes,
@@ -1101,8 +1363,9 @@ const data = {
   searchItems,
   qualityColors: QUALITY_COLOR,
 };
+const wikiData = Object.assign({}, data, { basics, manualKeys });
 fs.mkdirSync(path.join(ROOT, 'data'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'data', 'wiki-data.json'), JSON.stringify(data));
+fs.writeFileSync(path.join(ROOT, 'data', 'wiki-data.json'), JSON.stringify(wikiData));
 console.log('wiki-data', {
   affixes: affixes.length,
   skills: skills.length,
@@ -1111,6 +1374,8 @@ console.log('wiki-data', {
   abilities: abilities.length,
   abilityCards: abilityCards.length,
   searchItems: searchItems.length,
+  basics: basics.length,
+  manualKeys: manualKeys.length,
   sets: Object.keys(setById).length,
   bytes: fs.statSync(path.join(ROOT, 'data', 'wiki-data.json')).size,
 });
@@ -1151,6 +1416,7 @@ h1 { margin: 0 0 4px; font-size: 22px; font-weight: 700; letter-spacing: .04em; 
 .credit { color: var(--muted); font-size: 13px; }
 .credit strong { color: var(--text); font-weight: 600; }
 .sub { color: var(--muted); font-size: 13px; margin-bottom: 12px; }
+.sub a { color: var(--accent); }
 #q {
   width: 100%; padding: 12px 40px 12px 14px; border-radius: 8px;
   border: 1px solid var(--line); background: var(--panel); color: var(--text);
@@ -1158,6 +1424,7 @@ h1 { margin: 0 0 4px; font-size: 22px; font-weight: 700; letter-spacing: .04em; 
 }
 #q:focus { border-color: var(--accent); }
 .search-wrap { position: relative; max-width: 720px; }
+.search-wrap.hidden { display: none; }
 #qClear {
   position: absolute; right: 8px; top: 10px;
   width: 28px; height: 28px; border: none; border-radius: 50%;
@@ -1189,11 +1456,16 @@ h1 { margin: 0 0 4px; font-size: 22px; font-weight: 700; letter-spacing: .04em; 
 }
 .hist-clear:hover { color: var(--accent); }
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-.tab, .chip {
+.tab, .chip, .wiki-nav {
   border: 1px solid var(--line); background: var(--panel2); color: var(--text);
   padding: 6px 12px; border-radius: 999px; cursor: pointer; font-size: 13px;
+  text-decoration: none; display: inline-flex; align-items: center;
 }
 .tab.active, .chip.active { background: var(--accent); color: #1a1408; border-color: var(--accent); font-weight: 700; }
+.wiki-nav, a.tab-link {
+  border-color: var(--accent); color: var(--accent); font-weight: 700;
+}
+.wiki-nav:hover, a.tab-link:hover { background: var(--accent); color: #1a1408; }
 .filters { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .filters + .filters { margin-top: 6px; }
 .filters:empty { display: none; margin: 0; }
@@ -1207,7 +1479,7 @@ main { padding: 16px 20px 48px; max-width: 820px; }
   background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
   padding: 12px 14px; margin-bottom: 8px;
 }
-.card .title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.card .title-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: 8px; }
 .card .name { font-weight: 700; }
 .card .des {
   margin-top: 8px; white-space: pre-wrap; font-size: 15px; line-height: 1.6;
@@ -1260,6 +1532,7 @@ main { padding: 16px 20px 48px; max-width: 820px; }
 .kind-skill, .kind-怪物技能, .kind-技能变体 { color: var(--skill); border: 1px solid #6ecb8f55; }
 .kind-ability { color: var(--ability); border: 1px solid #7eb6ff55; }
 .kind-affix, .kind-技能变体词缀, .kind-能力词缀, .kind-词缀 { color: var(--legend); border: 1px solid #ffb34755; }
+.kind-basic, .kind-常识 { color: var(--accent); border: 1px solid #d4a65755; }
 .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 .tag { font-size: 12px; color: var(--muted); background: var(--panel2); padding: 2px 8px; border-radius: 999px; }
 .q2 { color: var(--fine); }
@@ -1268,6 +1541,7 @@ main { padding: 16px 20px 48px; max-width: 820px; }
 .hl { background: #d4a65755; color: inherit; padding: 0 2px; border-radius: 3px; }
 .empty { color: var(--muted); padding: 24px 0; }
 .hint { color: var(--muted); font-size: 13px; margin-top: 8px; }
+.hint a { color: var(--accent); }
 .card.has-icon { display: grid; grid-template-columns: 72px 1fr; gap: 12px; align-items: start; }
 .card-icon {
   width: 72px; height: 72px; border-radius: 10px;
@@ -1313,6 +1587,14 @@ main { padding: 16px 20px 48px; max-width: 820px; }
 .affix-line.legend-fixed { color: #D96016; border-color: #D96016; }
 .affix-line.legend-fixed.matched { border-color: #D96016; background: var(--panel2); }
 .affix-line.matched .affix-slot.legend-fixed { color: #D96016; border-color: #D96016; }
+.affix-stack {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  margin-left: 6px; padding: 1px 6px; border-radius: 999px;
+  vertical-align: middle; white-space: nowrap;
+}
+.affix-stack.layer { color: #e0b84a; border: 1px solid #e0b84a; background: #e0b84a18; }
+.affix-stack.overlay { color: #7eb6ff; border: 1px solid #7eb6ff; background: #7eb6ff18; }
+.ability-tip-head .affix-stack { margin-left: 8px; }
 .nested-equips { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
 .nested-title { font-size: 13px; color: var(--muted); margin: 8px 0 4px; }
 .related-equips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -1332,16 +1614,19 @@ main { padding: 16px 20px 48px; max-width: 820px; }
 }
 .detail-panel .des { white-space: pre-wrap; margin-top: 8px; }
 main.wide { max-width: 980px; }
+.basics-note {
+  color: var(--muted); font-size: 13px; margin: 0 0 12px;
+}
 </style>
 </head>
 <body>
 <header>
   <div class="title-row">
     <h1>放置之路 · 百科</h1>
-    <div class="credit">数据版本 <strong>${GAME_VERSION}</strong>　作者 <strong>elmagnifico</strong></div>
+    <div class="credit">数据版本 <strong>${GAME_VERSION}</strong>　作者 <strong>elmagnifico</strong>　<a class="wiki-nav" href="basics.html">常识手册</a></div>
   </div>
-  <div class="sub">默认综合搜索：输入关键词（如「重伤」）会列出<strong>独特装备（含图标）</strong>、<strong>状态能力（名称+图标）</strong>、<strong>传说词缀全文</strong>与技能描述。装备品质：普通 / 精良 / 稀有 / 传说 / 神话 / 套装 / 独特。数据来自游戏内部表副本（AffixDB），未改动游戏本体。</div>
-  <div class="search-wrap">
+  <div class="sub">默认综合搜索：输入关键词（如「重伤」）会列出<strong>独特装备（含图标）</strong>、<strong>状态能力（名称+图标）</strong>与技能描述。词缀旁的<strong>可叠层</strong>表示异常/强化层数（默认 5 / 硬顶 10），<strong>可叠加</strong>表示限时增益/削弱会新开一份并各自计时。游戏内手册说明、组队/神话/启迪等规则见独立页<a href="basics.html">常识手册</a>。数据来自游戏内部表副本（AffixDB），未改动游戏本体。</div>
+  <div class="search-wrap" id="searchWrap">
     <input id="q" list="q-history-list" autofocus placeholder="搜索关键词，例如：重伤、暴击、回旋之刃、贫血……" autocomplete="off" />
     <button type="button" id="qClear" title="清空搜索" aria-label="清空搜索">×</button>
     <datalist id="q-history-list"></datalist>
@@ -1481,6 +1766,11 @@ TABS.forEach(t => {
   b.onclick = () => { tab = t.id; typeFilter = 'all'; qualityFilter = 'all'; jobFilter = 'all'; kindFilter = 'all'; render(); };
   tabsEl.appendChild(b);
 });
+const basicsTabLink = document.createElement('a');
+basicsTabLink.className = 'tab tab-link';
+basicsTabLink.href = 'basics.html';
+basicsTabLink.textContent = '常识手册';
+tabsEl.appendChild(basicsTabLink);
 qEl.addEventListener('input', () => { q = qEl.value.trim().toLowerCase(); syncClearBtn(); render(); });
 qEl.addEventListener('keydown', (ev) => {
   if (ev.key === 'Enter') {
@@ -1547,7 +1837,7 @@ function cardAbilityTip(x) {
   const lv = x.maxLevel > 0 ? ' (' + x.maxLevel + '/' + x.maxLevel + ')' : '';
   const job = x.jobName ? '<span class="tag">' + escapeHtml(x.jobName) + '</span>' : '';
   const icon = x.iconSrc || '';
-  const head = '<div class="ability-tip-head">' + hl(title) + escapeHtml(lv) + job + '</div>';
+  const head = '<div class="ability-tip-head">' + hl(title) + escapeHtml(lv) + job + stackBadge(x.stackTag) + '</div>';
   const body = '<div class="ability-tip-body">' + gameDes(x.rawDes || x.des || '') + '</div>';
   const main = '<div class="ability-tip-main">' + head + body + '</div>';
   return icon
@@ -1567,6 +1857,7 @@ function qTag(x) {
   return '<span class="q-tag" style="color:' + escapeHtml(nc || 'var(--muted)') + '">' + escapeHtml(x.qualityName) + '</span>';
 }
 function kindClass(label) {
+  if (label === '常识') return 'kind-basic';
   if (['独特', '传说', '神话', '套装', '装备', '普通', '精良', '稀有', '魔法'].indexOf(label) >= 0) return 'kind-equip';
   if (label === '状态能力' || label === '能力' || label === '专精' || label === '天赋') return 'kind-ability';
   if (label.indexOf('技能') >= 0) return 'kind-skill';
@@ -1597,6 +1888,11 @@ function relatedEquipHtml(list) {
       '<span style="color:' + escapeHtml(nc || 'inherit') + '">' + escapeHtml(label) + '</span></span>';
   }).join('') + '</div>';
 }
+function stackBadge(tag) {
+  if (tag === 'layer') return '<span class="affix-stack layer" title="异常/强化层数，重复触发会叠层">可叠层</span>';
+  if (tag === 'overlay') return '<span class="affix-stack overlay" title="限时增益/削弱，重复触发会新开一份并各自计时">可叠加</span>';
+  return '';
+}
 function affixLinesHtml(lines) {
   if (!lines || !lines.length) return '';
   return '<div class="affix-list">' + lines.map(l => {
@@ -1606,6 +1902,7 @@ function affixLinesHtml(lines) {
     const matched = !isLegendFixed && !isSet && (l.matched || textHit);
     return '<div class="affix-line' + (matched ? ' matched' : '') + (isLegendFixed ? ' legend-fixed' : '') + '">' +
       '<span class="affix-slot' + (isSet ? ' set-bonus' : '') + (isLegendFixed ? ' legend-fixed' : '') + '">' + escapeHtml(l.slot || '词缀') + '</span>' +
+      stackBadge(l.stackTag) +
       '<span>' + hl(l.des) + '</span>' +
       '</div>';
   }).join('') + '</div>';
@@ -1615,6 +1912,7 @@ function packEquipClient(e, matchedAffixIds) {
   return {
     kind: 'equip',
     kindLabel: e.qualityName || '装备',
+    name: e.name,
     title: e.name,
     des: e.fullDes,
     affixLines: (e.affixLines || []).map(l => ({ ...l, matched: matchSet.has(l.id) })),
@@ -1651,6 +1949,7 @@ function abilityAffixLinesHtml(rows) {
       : (r.slot === '专精' || r.slot === '天赋' ? ' · 来自天赋树（非装备）' : '');
     return '<div class="affix-line' + (matched ? ' matched' : '') + '">' +
       '<span class="affix-slot">' + escapeHtml(slot) + '</span>' +
+      stackBadge(r.stackTag) +
       '<span>' + hl(r.des) + '</span>' +
       '<div style="color:var(--muted);font-size:11px;margin-top:2px">词缀 ID ' + r.id + ownerNote + '</div>' +
       '</div>';
@@ -1698,10 +1997,12 @@ function cardSearch(x) {
   } else {
     mainBody = '<div class="des">' + hl(x.des) + '</div>';
   }
+  const titleText = hl(x.title || x.name);
+  const kindHtml = '<span class="kind ' + kindClass(x.kindLabel) + '"' + kindStyle + '>' + escapeHtml(x.kindLabel) + '</span>';
+  const nameHtml = '<span class="name"' + nameStyle + '>' + titleText + '</span>';
   const body =
     '<div class="title-row">' +
-    '<span class="kind ' + kindClass(x.kindLabel) + '"' + kindStyle + '>' + escapeHtml(x.kindLabel) + '</span>' +
-    '<span class="name"' + nameStyle + '>' + hl(x.title) + '</span>' +
+    (x.kind === 'equip' ? nameHtml + kindHtml : kindHtml + nameHtml) +
     '</div>' +
     mainBody +
     (x.kind === 'equip' && x.legendAffixCount
@@ -1860,14 +2161,14 @@ function renderAll() {
 
   if (!q) {
     metaEl.textContent = '请输入关键词；将按装备 / 技能 / 天赋完整描述分组展示';
-    listEl.innerHTML = '<div class="empty">在上方搜索框输入，例如「重伤」</div><div class="hint">也可切换到其它 Tab 浏览完整表数据。</div>';
+    listEl.innerHTML = '<div class="empty">在上方搜索框输入，例如「重伤」</div><div class="hint">组队、双持、叠层上限、游戏内手册说明请打开 <a href="basics.html">常识手册</a>。也可切换到其它 Tab 浏览完整表数据。</div>';
     return;
   }
 
   let rows = DATA.searchItems.filter(x => {
     if (x.kind !== 'equip' && x.kind !== 'skill' && x.kind !== 'talent') return false;
     if (kindFilter !== 'all' && x.kind !== kindFilter) return false;
-    return hit(x.searchText) || hit(x.title) || hit(x.des);
+    return hit(x.searchText) || hit(x.title) || hit(x.name) || hit(x.des);
   });
 
   // 综合搜索下去重：同一能力若已有词缀全文且文案相同，可保留两者但按类型分组
@@ -1893,11 +2194,13 @@ function renderAll() {
 }
 
 function render() {
-  [...tabsEl.children].forEach((b, i) => b.classList.toggle('active', TABS[i].id === tab));
+  [...tabsEl.querySelectorAll('button.tab')].forEach((b, i) => b.classList.toggle('active', TABS[i] && TABS[i].id === tab));
   filtersEl.innerHTML = '';
   filters2El.innerHTML = '';
   filters3El.innerHTML = '';
   document.querySelector('main').classList.toggle('wide', tab === 'gallery');
+  const searchWrap = document.getElementById('searchWrap');
+  if (searchWrap) searchWrap.classList.remove('hidden');
   let rows = [];
   if (tab === 'all') {
     renderAll();
@@ -1972,3 +2275,177 @@ render();
 
 fs.writeFileSync(path.join(ROOT, 'index.html'), html);
 console.log('wrote', path.join(ROOT, 'index.html'), fs.statSync(path.join(ROOT, 'index.html')).size);
+
+const basicsJson = JSON.stringify({ manualKeys, basics }).replace(/</g, '\\u003c');
+const basicsHtml = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>放置之路 · 常识手册</title>
+<style>
+:root {
+  --bg: #0e1116;
+  --panel: #171c24;
+  --panel2: #1f2630;
+  --line: #2b3442;
+  --text: #e8edf4;
+  --muted: #93a0b3;
+  --accent: #d4a657;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 "Segoe UI", "Microsoft YaHei", sans-serif; }
+header {
+  position: sticky; top: 0; z-index: 5;
+  background: linear-gradient(#141922ee, #141922cc);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 20px 12px;
+}
+h1 { margin: 0 0 4px; font-size: 22px; font-weight: 700; letter-spacing: .04em; }
+.title-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.credit { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.credit strong { color: var(--text); font-weight: 600; }
+.sub { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+.wiki-nav {
+  border: 1px solid var(--accent); color: var(--accent); background: transparent;
+  padding: 6px 12px; border-radius: 999px; text-decoration: none;
+  font-size: 13px; font-weight: 700;
+}
+.wiki-nav:hover { background: var(--accent); color: #1a1408; }
+main { padding: 16px 20px 56px; max-width: 920px; margin: 0 auto; }
+h2 {
+  margin: 28px 0 10px; font-size: 16px; color: var(--accent);
+  border-left: 3px solid var(--accent); padding-left: 8px; font-weight: 700;
+}
+h2:first-child { margin-top: 8px; }
+.note { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+.manual-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.m-btn {
+  border: 1px solid #3a332a;
+  background: linear-gradient(#2a241c, #1c1813);
+  color: #e6d3a8;
+  min-height: 48px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  padding: 8px 4px;
+}
+.m-btn:hover { border-color: var(--accent); color: #fff; }
+.m-btn.active {
+  background: linear-gradient(#5a4a28, #3a3018);
+  border-color: var(--accent);
+  color: #fff4d4;
+  box-shadow: 0 0 0 1px #d4a65788;
+}
+.manual-detail {
+  margin-top: 12px;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 16px;
+  min-height: 88px;
+}
+.manual-detail .name { font-size: 18px; font-weight: 700; color: var(--accent); }
+.manual-detail .des { margin-top: 8px; white-space: pre-wrap; line-height: 1.7; }
+.manual-detail .explain { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; margin-bottom: 8px;
+}
+.card .name { font-weight: 700; }
+.card .des { margin-top: 8px; white-space: pre-wrap; font-size: 15px; line-height: 1.6; color: #f0f4fa; }
+.kind {
+  font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: var(--panel2); color: var(--accent); border: 1px solid #d4a65755;
+  margin-right: 8px;
+}
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.tag { font-size: 12px; color: var(--muted); background: var(--panel2); padding: 2px 8px; border-radius: 999px; }
+@media (max-width: 640px) {
+  .manual-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="title-row">
+    <h1>放置之路 · 常识手册</h1>
+    <div class="credit">数据版本 <strong>${GAME_VERSION}</strong>　作者 <strong>elmagnifico</strong>　<a class="wiki-nav" href="index.html">返回百科</a></div>
+  </div>
+  <div class="sub">本页独立于百科搜索。上半是游戏内手册原文，下半是从表与战斗函数核对过的组 Build 硬规则。</div>
+</header>
+<main>
+  <h2>游戏内手册</h2>
+  <p class="note">对应游戏手册 5×5 词条（TManualKey）。点选查看官方说明。技能释放优先级：支援 &gt; 辅助 &gt; 精通 &gt; 基础。</p>
+  <div class="manual-grid" id="manualGrid"></div>
+  <div class="manual-detail" id="manualDetail"><div class="explain">点击上方词条，查看游戏内说明。</div></div>
+
+  <h2>组 Build 硬规则</h2>
+  <p class="note">数字来自 ${GAME_VERSION} 的常量、人物等级/品质表与战斗函数。手册未写的破盾与叠层硬顶等，记在这里。</p>
+  <div id="ruleList"></div>
+</main>
+<script>
+const DATA = ${basicsJson};
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+const gridEl = document.getElementById('manualGrid');
+const detailEl = document.getElementById('manualDetail');
+const keys = DATA.manualKeys || [];
+let selectedId = 0;
+
+function showKey(id) {
+  const item = keys.find(k => k.id === id);
+  selectedId = id;
+  [...gridEl.children].forEach(b => b.classList.toggle('active', Number(b.dataset.id) === id));
+  if (!item) {
+    detailEl.innerHTML = '<div class="explain">点击上方词条，查看游戏内说明。</div>';
+    return;
+  }
+  detailEl.innerHTML =
+    '<div class="name">' + escapeHtml(item.name) + '</div>' +
+    '<div class="des">' + escapeHtml(item.des) + '</div>' +
+    (item.explain ? '<div class="explain">' + escapeHtml(item.explain) + '</div>' : '');
+  history.replaceState(null, '', '#' + encodeURIComponent(item.name));
+}
+
+keys.forEach(k => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'm-btn';
+  b.dataset.id = String(k.id);
+  b.textContent = k.name;
+  b.onclick = () => showKey(k.id);
+  gridEl.appendChild(b);
+});
+
+function pickFromHash() {
+  const raw = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
+  if (!raw) { showKey(keys[0] && keys[0].id); return; }
+  const byId = keys.find(k => String(k.id) === raw);
+  const byName = keys.find(k => k.name === raw);
+  showKey((byId || byName || keys[0]).id);
+}
+window.addEventListener('hashchange', pickFromHash);
+pickFromHash();
+
+document.getElementById('ruleList').innerHTML = (DATA.basics || []).map(x => {
+  const tags = (x.meta || x.tags || []).map(t => '<span class="tag">' + escapeHtml(t) + '</span>').join('');
+  return '<div class="card" id="rule-' + escapeHtml(x.id) + '">' +
+    '<div><span class="kind">常识</span><span class="name">' + escapeHtml(x.title) + '</span></div>' +
+    '<div class="des">' + escapeHtml(x.des) + '</div>' +
+    (tags ? '<div class="tags">' + tags + '</div>' : '') +
+    '</div>';
+}).join('');
+</script>
+</body>
+</html>`;
+fs.writeFileSync(path.join(ROOT, 'basics.html'), basicsHtml);
+console.log('wrote', path.join(ROOT, 'basics.html'), fs.statSync(path.join(ROOT, 'basics.html')).size);

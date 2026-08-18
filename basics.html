@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>放置之路 · 常识手册</title>
+<style>
+:root {
+  --bg: #0e1116;
+  --panel: #171c24;
+  --panel2: #1f2630;
+  --line: #2b3442;
+  --text: #e8edf4;
+  --muted: #93a0b3;
+  --accent: #d4a657;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 "Segoe UI", "Microsoft YaHei", sans-serif; }
+header {
+  position: sticky; top: 0; z-index: 5;
+  background: linear-gradient(#141922ee, #141922cc);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 20px 12px;
+}
+h1 { margin: 0 0 4px; font-size: 22px; font-weight: 700; letter-spacing: .04em; }
+.title-row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
+.credit { color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.credit strong { color: var(--text); font-weight: 600; }
+.sub { color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+.wiki-nav {
+  border: 1px solid var(--accent); color: var(--accent); background: transparent;
+  padding: 6px 12px; border-radius: 999px; text-decoration: none;
+  font-size: 13px; font-weight: 700;
+}
+.wiki-nav:hover { background: var(--accent); color: #1a1408; }
+main { padding: 16px 20px 56px; max-width: 920px; margin: 0 auto; }
+h2 {
+  margin: 28px 0 10px; font-size: 16px; color: var(--accent);
+  border-left: 3px solid var(--accent); padding-left: 8px; font-weight: 700;
+}
+h2:first-child { margin-top: 8px; }
+.note { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+.manual-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+.m-btn {
+  border: 1px solid #3a332a;
+  background: linear-gradient(#2a241c, #1c1813);
+  color: #e6d3a8;
+  min-height: 48px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  padding: 8px 4px;
+}
+.m-btn:hover { border-color: var(--accent); color: #fff; }
+.m-btn.active {
+  background: linear-gradient(#5a4a28, #3a3018);
+  border-color: var(--accent);
+  color: #fff4d4;
+  box-shadow: 0 0 0 1px #d4a65788;
+}
+.manual-detail {
+  margin-top: 12px;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 16px;
+  min-height: 88px;
+}
+.manual-detail .name { font-size: 18px; font-weight: 700; color: var(--accent); }
+.manual-detail .des { margin-top: 8px; white-space: pre-wrap; line-height: 1.7; }
+.manual-detail .explain { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; margin-bottom: 8px;
+}
+.card .name { font-weight: 700; }
+.card .des { margin-top: 8px; white-space: pre-wrap; font-size: 15px; line-height: 1.6; color: #f0f4fa; }
+.kind {
+  font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+  background: var(--panel2); color: var(--accent); border: 1px solid #d4a65755;
+  margin-right: 8px;
+}
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.tag { font-size: 12px; color: var(--muted); background: var(--panel2); padding: 2px 8px; border-radius: 999px; }
+@media (max-width: 640px) {
+  .manual-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="title-row">
+    <h1>放置之路 · 常识手册</h1>
+    <div class="credit">数据版本 <strong>1.0.6</strong>　作者 <strong>elmagnifico</strong>　<a class="wiki-nav" href="index.html">返回百科</a></div>
+  </div>
+  <div class="sub">本页独立于百科搜索。上半是游戏内手册原文，下半是从表与战斗函数核对过的组 Build 硬规则。</div>
+</header>
+<main>
+  <h2>游戏内手册</h2>
+  <p class="note">对应游戏手册 5×5 词条（TManualKey）。点选查看官方说明。技能释放优先级：支援 &gt; 辅助 &gt; 精通 &gt; 基础。</p>
+  <div class="manual-grid" id="manualGrid"></div>
+  <div class="manual-detail" id="manualDetail"><div class="explain">点击上方词条，查看游戏内说明。</div></div>
+
+  <h2>组 Build 硬规则</h2>
+  <p class="note">数字来自 1.0.6 的常量、人物等级/品质表与战斗函数。手册未写的破盾与叠层硬顶等，记在这里。</p>
+  <div id="ruleList"></div>
+</main>
+<script>
+const DATA = {"manualKeys":[{"id":1,"name":"战技","des":"技能的基础分类标签，通常偏向于战斗技巧类的技能会设定为战技。","explain":"技能标签在技能信息的下方显示"},{"id":2,"name":"法术","des":"技能的基础分类标签，通常偏向于释放魔法类的技能会设定为法术。","explain":"技能标签在技能信息的下方显示"},{"id":3,"name":"基础","des":"技能的进阶分类标签，只有天赋界面下方的三个技能固定为基础技能，基础技能只能选择一个使用，基础技能的释放优先级最低。","explain":"技能标签在技能信息的下方显示"},{"id":4,"name":"精通","des":"技能的进阶分类标签，通常能够造成大量伤害的技能被认定为是精通技能，精通技能释放优先级高于基础技能。","explain":"技能标签在技能信息的下方显示"},{"id":5,"name":"辅助","des":"技能的进阶分类标签，通常增强己方、或者削弱目标的技能被认定为是辅助技能，辅助技能释放优先级高于精通技能。","explain":"技能标签在技能信息的下方显示"},{"id":6,"name":"支援","des":"技能的进阶分类标签，通常带有治疗效果、护盾效果、或者召唤伙伴、仆从的技能被认定为是支援技能，支援技能的释放优先级最高。","explain":"技能标签在技能信息的下方显示"},{"id":7,"name":"增益","des":"一段时间内获得属性提升的持续效果统称为增益，相同的增益效果可以叠加，独立计算持续时间。","explain":""},{"id":8,"name":"削弱","des":"一段时间内获得属性降低的持续效果统称为削弱，相同的削弱效果可以叠加，独立计算持续时间。","explain":""},{"id":9,"name":"强化","des":"一类特殊属性加成效果的统称，目前包含战意、迅捷、坚毅三种效果。","explain":""},{"id":10,"name":"异常","des":"一类特殊属性削减效果的统称，目前包括碎甲、缓速、重伤三种效果。","explain":""},{"id":11,"name":"光环","des":"一类特殊的技能，进入战斗自动开启，持续为友方提供属性提升效果，会占用生命或魔力，不能叠加。","explain":""},{"id":12,"name":"战意","des":"属于强化效果，每层提升5%所有伤害，每层提升5%物理防御，持续4秒，可以叠加5层，每层持续时间独立计算。","explain":""},{"id":13,"name":"迅捷","des":"属于强化效果，每层提升5%战技速度，每层提升5%闪避值，持续4秒，可以叠加5层，每层持续时间独立计算。","explain":""},{"id":14,"name":"坚毅","des":"属于强化效果，每层提升3%主属性（力量、敏捷、智力），每层提升6%暴击抵抗，持续4秒，可以叠加5层，每层持续时间独立计算。","explain":""},{"id":15,"name":"碎甲","des":"异常效果，每层降低目标10%所有防御，每层使目标受到的暴击伤害提升5%，持续4秒，可以叠加5层，每层持续时间独立计算。","explain":""},{"id":16,"name":"缓速","des":"异常效果，每层降低目标6%移动速度，每层降低目标5%技能速度，持续4秒，可以叠加5层，每层持续时间独立计算。","explain":""},{"id":17,"name":"重伤","des":"异常效果，每层降低目标10%治疗效果，每层降低目标10%生命再生，持续4秒，可以叠加5层，每层持续时间独立计算。","explain":""},{"id":18,"name":"驱散","des":"移除目标的所有增益效果，不包含强化效果。","explain":""},{"id":19,"name":"净化","des":"移除目标的所有削弱效果，不包含异常效果。","explain":""},{"id":20,"name":"健康","des":"默认生命值高于70%视为健康状态，如果生命占用超过30%，即使当前生命已满，也不会被认定为健康状态。","explain":""},{"id":21,"name":"贫血","des":"默认生命值低于30%视为贫血状态，如果生命占用超过70%，无论当前多少生命，都会被认定为贫血状态。","explain":""},{"id":22,"name":"充盈","des":"默认魔力值高于70%视为充盈状态，如果魔力占用超过30%，即使当前魔力已满，也不会被认定为充盈状态。","explain":""},{"id":23,"name":"枯竭","des":"默认魔力值低于30%视为枯竭状态，如果魔力占用超过70%，无论当前多少魔力，都会被认定为枯竭状态。","explain":""},{"id":24,"name":"伙伴","des":"比较强力的友方单位，进入战斗时默认存在，无持续时间限制，死亡后不会复活。可继承的属性可以在角色属性信息查看。","explain":""},{"id":25,"name":"仆从","des":"释放技能召唤的友方单位，单个战斗力较弱，有持续时间，有数量上限限制。可继承的属性可以在角色属性信息查看。","explain":""}],"basics":[{"id":"prompt","title":"组 Build 硬限制（提示词）","tags":["build","提示词","组队","神话","启迪","天赋点","双持","叠层","叠加"],"des":"冒险队伍固定 3 人。\n装备 7 格（武器 + 项链/戒指/头/胸/手/靴）。20 级解锁第二武器槽，主副手都是武器。\n第 10 章才开神话装备。神话件数按人物等级：1–89 级 1 件，90 级起 2 件（全身共享，不是每个部位都能神话）。\n传说件数按人物品质：普通/精良 0、稀有 1、传说 2、神话 3。神话件数与传说件数分开算。\n双持时不能同时装备两件传说或神话武器。\n技能可带武器限制：空限制=任意武器；有限制则主手或副手有一把匹配即可，释放时会切到匹配武器。\n技能点与专精点是同一池。升级每级 +1，再加品质天赋点（1–5）和赐福天赋点。单节点可加点上限 10。\n启迪：神龛解锁后，每人最多 3 个启迪专精（神龛升满 5 个），同一行只能启迪 1 个。\n叠层（碎甲/缓速/重伤/破盾/战意/坚毅/迅捷）：默认上限 5，属性硬顶 10。手册原文写每层持续独立计算。\n叠加（限时增益/削弱，如涌动之拳）：每次触发新开一份、各算各的持续时间，没有份数硬顶。","kind":"basic","kindLabel":"常识","meta":["build","提示词","组队","神话","启迪","天赋点"]},{"id":"party","title":"队伍组队","tags":["组队","冒险","三人","advHeroFieldCount"],"des":"冒险栏人数是常量 advHeroFieldCount = 3，小队固定 3 个位置，没有第 4 人。\n组 Build 按 3 人分工：通常 1 名主输出 + 2 名功能/生存，不要按单人无限堆神话来算。","kind":"basic","kindLabel":"常识","meta":["组队","冒险","三人","advHeroFieldCount"]},{"id":"slots","title":"装备栏与双持","tags":["双持","副手","第二武器","20级","equipSlotLevel"],"des":"装备部位仍是 7 格：武器 / 项链 / 戒指 / 头盔 / 胸甲 / 手套 / 靴子。\n人物 20 级解锁第二武器槽（equipSlotLevel = 20）。两把都占「武器」部位，用主手/副手区分。\n释放带武器限制的技能时，若当前武器不匹配，会切到另一把匹配的武器（CheckChangeWeapon）。\n两把武器类型相同与否不影响双持本身；技能只要求「身上有一把匹配的武器」。\n双持时不能同时装备两件传说或神话武器（HasConflictingLegendMythWeaponAfterMove）。一件传说/神话武器配一件普通/精良/稀有武器可以。","kind":"basic","kindLabel":"常识","meta":["双持","副手","第二武器","20级","equipSlotLevel"]},{"id":"myth","title":"神话装备与传说件数","tags":["神话","传说","件数","第10章","mythCount","legendCount"],"des":"第 10 章才开放神话装备（mythEquipOpenChapter = 10）。\n每人可穿的神话件数读 THeroLevel.mythCount，再和 1 取较大值：\n· 1–89 级：1 件\n· 90 级起：2 件（等级表写到 110；正式版英雄等级上限 100）\n神话栏是全身共享槽位数，不是每个部位都能穿神话。\n传说件数读人物品质 THeroQuality.legendCount，与神话件数分开：\n· 普通 / 精良：0 件传说\n· 稀有：1 件\n· 传说人物：2 件\n· 神话人物：3 件\n不能升神话的传说底材（例如契约）占传说位，不占神话位。","kind":"basic","kindLabel":"常识","meta":["神话","传说","件数","第10章","mythCount","legendCount"]},{"id":"weapon","title":"技能武器限制","tags":["武器","单手锤","单手斧","单手剑","弓","长杖","法典","weaponArr"],"des":"TSkill.weaponArr 为空：该技能不限制武器。\nweaponArr 有值：主手或副手有一把落在列表里即可（CheckHasWeaponTypeArr / CheckSkillWeapon）。\n技能表里 171 条技能中 28 条带武器限制。按职业汇总（只统计带限制的技能）：\n战士：单手锤 / 长杖 / 单手斧 / 单手剑\n猎人：弓 / 单手斧 / 单手剑\n法师：单手剑 / 法典 / 长杖\n神官：单手锤 / 长杖 / 法典\n佣兵：单手锤 / 单手斧 / 单手剑 / 弓\n祭司：单手剑 / 法典 / 长杖\n武器类型：1 单手锤 / 2 单手斧 / 3 单手剑 / 4 弓 / 5 长杖 / 6 法典。\n组 Build 时：第二把武器优先补主技能缺的类型，不要两把都拿同一把技能用不上的武器。","kind":"basic","kindLabel":"常识","meta":["武器","单手锤","单手斧","单手剑","弓","长杖"]},{"id":"talent","title":"技能天赋点数","tags":["天赋点","技能点","专精","10级","洗点","品质"],"des":"技能（TTalent.type=1）和专精（type=2）扣的是同一池 talentRemainPoint。\n总点数 ≈ (英雄等级 - 1) + 品质.talentPoint + 赐福天赋点 blessTalentPoint。\n品质天赋点：普通 1 / 精良 2 / 稀有 3 / 传说 4 / 神话 5。\n正式版英雄等级上限 100（TVersion），100 级神话人物、赐福为 0 时约 104 点。\n单节点可加点上限 talentPointMaxLevel = 10（GetTalentLevelCap = 10 + 该节点 baseLevel）。未启迪节点 baseLevel=0，就是 10 级。\n百科专精卡按能力表最高档展示（常见到 15），那是词条档位，不是你能点的级数。组 Build 按 10 级算。\n洗点消耗 talentResetPointBlood = 100 血。符文之语相关占用 runewordsTalentCount = 6 格。","kind":"basic","kindLabel":"常识","meta":["天赋点","技能点","专精","10级","洗点","品质"]},{"id":"inspire","title":"启迪数量","tags":["启迪","神龛","inspire","专精"],"des":"启迪在神龛。需先升级解锁 inspireUnlock（10102）。\n每人可同时拥有的启迪专精数 = 神龛属性 inspireMeasteryCount（10140）：默认 3，神龛升满最高 5。\n每次启迪往专精树塞 1 个 isInspired 节点；同一行最多 1 个启迪（PickInspiredMasterySlot）。\n启迪节点会写入基础等级和满级（神龛 10141 / 10142）：\n· 基础等级：默认 2，最高 4（加点上限变成 10+基础等级）\n· 启迪满级：默认 6，最高 10\n组 Build：先点满关键 10 级节点，再用启迪补第 2 条关键专精，不要按 12 行全启迪来规划（硬顶 5）。","kind":"basic","kindLabel":"常识","meta":["启迪","神龛","inspire","专精"]},{"id":"layer","title":"叠层：增益与减益状态","tags":["叠层","可叠层","碎甲","缓速","重伤","破盾","战意","坚毅","迅捷","减益","debuff"],"des":"叠层 = 异常（减益）/ 强化（增益）层数，重复触发往同一条状态上加层，受「当前层数 / 最大层数」钳制。\n游戏内手册原文：每层持续 4 秒、默认可叠 5 层，且每层持续时间独立计算。\n百科词缀旁的「可叠层」就是这一类。TAbility.type 3 异常、type 4 强化，stack 表示这次加几层。\n七种状态的最大层数属性默认 5、硬顶 10（TAttr defaultValue=5，maxValue=10）：\n减益：碎甲 800/801、缓速 820/821、重伤 830/831、破盾 840/841（手册「异常」只写了碎甲/缓速/重伤，破盾同机制但未列入手册）\n增益：战意 900/901、坚毅 910/911、迅捷 920/921（手册「强化」即这三种）\n能抬上限的装备（仍不能超过硬顶 10）：\n· 振奋（头盔，传说）：所有强化效果上限 +2（战意/坚毅/迅捷）\n· 征服者（项链，传说）：战意最大层数 +2；神话版 +3\n· 另有传说词缀：迅捷/坚毅最大层数 +2，神话对应 +3\n减益四件没有「最大层数+N」的装备词缀，通常就停在默认 5 层。\n战意理论最高：默认 5 + 振奋 2 + 神话征服者 3 = 10，刚好顶死。","kind":"basic","kindLabel":"常识","meta":["叠层","可叠层","碎甲","缓速","重伤","破盾"]},{"id":"overlay","title":"叠加：限时增益与削弱","tags":["叠加","可叠加","涌动之拳","增益","削弱","debuff","debug"],"des":"叠加 ≠ 叠层。限时增益（type 1 增益）和限时削弱（type 2 削弱）没有层数上限字段。\nAddAbility 每次触发都新建一份 AbilityData，各算各的持续时间，到期一份份掉。查重 IsHaveAbility 存在，但战斗加 buff 不用它。\n因此没有「最多叠 N 份」的硬顶；实际份数 = 持续时间内能触发多少次。\n增益、削弱规则相同，都能这样叠。百科标签「可叠加」就是这一类（含减益/削弱，不是程序 debug）。\n装备层面：唯一件不能穿两件涌动之拳；传说和神话是不同能力 ID，升级后替换，不会两路同时挂。\n组 Build：高频触发 + 长持续时间才会把同一属性叠很多份；不要把它当成碎甲那种 5/10 层来规划。","kind":"basic","kindLabel":"常识","meta":["叠加","可叠加","涌动之拳","增益","削弱","debuff"]}]};
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+const gridEl = document.getElementById('manualGrid');
+const detailEl = document.getElementById('manualDetail');
+const keys = DATA.manualKeys || [];
+let selectedId = 0;
+
+function showKey(id) {
+  const item = keys.find(k => k.id === id);
+  selectedId = id;
+  [...gridEl.children].forEach(b => b.classList.toggle('active', Number(b.dataset.id) === id));
+  if (!item) {
+    detailEl.innerHTML = '<div class="explain">点击上方词条，查看游戏内说明。</div>';
+    return;
+  }
+  detailEl.innerHTML =
+    '<div class="name">' + escapeHtml(item.name) + '</div>' +
+    '<div class="des">' + escapeHtml(item.des) + '</div>' +
+    (item.explain ? '<div class="explain">' + escapeHtml(item.explain) + '</div>' : '');
+  history.replaceState(null, '', '#' + encodeURIComponent(item.name));
+}
+
+keys.forEach(k => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'm-btn';
+  b.dataset.id = String(k.id);
+  b.textContent = k.name;
+  b.onclick = () => showKey(k.id);
+  gridEl.appendChild(b);
+});
+
+function pickFromHash() {
+  const raw = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
+  if (!raw) { showKey(keys[0] && keys[0].id); return; }
+  const byId = keys.find(k => String(k.id) === raw);
+  const byName = keys.find(k => k.name === raw);
+  showKey((byId || byName || keys[0]).id);
+}
+window.addEventListener('hashchange', pickFromHash);
+pickFromHash();
+
+document.getElementById('ruleList').innerHTML = (DATA.basics || []).map(x => {
+  const tags = (x.meta || x.tags || []).map(t => '<span class="tag">' + escapeHtml(t) + '</span>').join('');
+  return '<div class="card" id="rule-' + escapeHtml(x.id) + '">' +
+    '<div><span class="kind">常识</span><span class="name">' + escapeHtml(x.title) + '</span></div>' +
+    '<div class="des">' + escapeHtml(x.des) + '</div>' +
+    (tags ? '<div class="tags">' + tags + '</div>' : '') +
+    '</div>';
+}).join('');
+</script>
+</body>
+</html>
