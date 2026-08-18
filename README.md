@@ -8,7 +8,7 @@
 
 浏览器打开 `index.html`，或双击 `release.bat` / 运行 `node tools/release.js` 打出可拷到其它电脑的 zip。
 
-页面 Tab：综合搜索 / 装备图画廊 / 装备列表 / 人物技能 / 天赋 / 属性。  
+页面 Tab：综合搜索 / 装备图画廊 / 装备 / 技能 / 天赋 / 属性。  
 综合搜索只覆盖装备、职业技能、天赋。
 
 ---
@@ -64,6 +64,8 @@ node extract-v2.js
 node extract-v3.js
 
 # 职业技能（含 TSkillLevel.attrArr 的 SHA256 blob）
+# TSkill / TSkillTag / TSkillInfo 的 $$create 要用 dump.cs RVA（script.json 常指错）
+# 技能标签 tagArr 很多走 InitializeArray（0x1822A1820），不是逐条 stelem
 node extract-skill.js
 
 # 天赋节点 + TTalent 短名/职业/图标；套装名与 2/4 件效果；TVersion
@@ -99,14 +101,24 @@ node extract-legend-sha256.js
 
 ### 4. 图标
 
-bundle 路径在三个 `extract-*-icons.mjs` 顶部，hash 变了要改。
+bundle 路径在 `extract-*-icons.mjs` 顶部，hash 变了要改。文件在：
+
+`PathOfIdle_Data/StreamingAssets/aa/StandaloneWindows64/sprite_assets_all_<hash>.bundle`
 
 ```text
 node extract-icons.mjs            # → icons/equip/   （equip_*.png）
 node extract-ability-icons.mjs    # → icons/ability/ （ability_*.png，状态能力）
-node extract-talent-icons.mjs     # → icons/talent/  （talent_*.png）
-node flip-icons.js                # 只翻转 equip + ability；不要对 talent 跑第二次
+node extract-talent-icons.mjs     # → icons/talent/  （talent_*.png，天赋 + 职业技能）
+# 不要跑 flip-icons.js：unityfs-js 导出已是正向，再翻会上下颠倒
 ```
+
+**技能图标怎么来的（没有独立 skill_ 图集）：**
+
+游戏技能栏用的就是技能树节点图。`TTalent` 里 `type=1` 是职业技能节点，`icon` 字段形如 `talent_101101`；`type=2` 才是天赋/专精。精灵名就在同一个 `sprite_assets_all_*.bundle` 里，前缀 `talent_`（约 162 张 = 90 技能节点 + 72 天赋）。
+
+页面把 `TSkillInfo.id` 对齐到 `TTalent.skillId`：`skillId = floor(infoId / 10)`（例如英勇一击 `11011` → `1101` → `talent_101101`）。不要只用中文名对，表里会有改名（如天赋仍叫「野猪伙伴」、技能已是「棕熊伙伴」）。
+
+确认 bundle 里有没有新前缀：用 unityfs-js 扫 sprite 名；历史上没有 `skill_*`，`jineng_*` 只是技能界面边框。
 
 ### 5. 生成页面 / 打包
 
@@ -140,7 +152,7 @@ zip 在 `dist/放置之路百科_<版本>.zip`，另有一份不带版本号的 
 `build-page.js` 读 `extracted/` 后的要点：
 
 - 装备：`TEquip` + `TAffix` + `TEquipSets`/`TEquipSetsEffect`；品质色来自 `TEquipQuality`
-- 技能：`TSkill` + `TSkillInfo` + `TSkillLevel`（id = infoId×100+level）+ `TSkillExplain`
+- 技能：`TSkill` + `TSkillInfo` + `TSkillLevel` + `TSkillExplain`；标签来自 `TSkillTag`（`TSkillInfo.tagArr`）；图标来自 `TTalent.type=1.icon`（`icons/talent/`）
 - 天赋：`TMastery.affixArr` + `TTalent`（名/职业/序号/图标）；`effectType===3` 用 `TAbility` 满级全文
 - 不要用 TMastery 覆盖 TTalent 的 job/index/名称
 
@@ -150,7 +162,7 @@ zip 在 `dist/放置之路百科_<版本>.zip`，另有一份不带版本号的 
 AffixDB/
   index.html          生成物，直接打开
   extracted/          抽表 JSON
-  icons/              装备 / 天赋 / 能力图标
+  icons/              装备 / 天赋（兼技能） / 能力图标
   tools/              抽表、建页、发布脚本
   raw/il2cpp-dump/    Il2CppDumper 输出
   dist/               release.js 打包结果（可再生成，不入库）

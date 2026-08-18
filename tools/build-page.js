@@ -208,8 +208,30 @@ const affixes = affixRaw.map((x) => {
 });
 
 const JOB_NAME = { 0: '通用', 1: '战士', 2: '猎人', 3: '法师', 4: '神官', 5: '佣兵', 6: '祭司' };
-const SKILL_TAG_NAME = { 1: '基础', 2: '精通', 3: '光环', 4: '辅助', 11: '战技', 12: '法术' };
+const SKILL_TAG_NAME = Object.fromEntries(
+  load('TSkillTag')
+    .filter((x) => x && x.id && x._name)
+    .map((x) => [x.id, x._name]),
+);
 const WEAPON_NAME = { 1: '单手锤', 2: '单手斧', 3: '单手剑', 4: '弓', 5: '长杖', 6: '法典' };
+
+const talentRows = load('TTalent').filter((x) => x && x.id);
+const talentByMasteryId = {};
+const talentBySkillId = {};
+const talentSkillByName = {};
+for (const t of talentRows) {
+  if (t.type === 2 && t.masteryId) talentByMasteryId[t.masteryId] = t;
+  if (t.type === 1 && t.skillId) {
+    talentBySkillId[t.skillId] = t;
+    if (t.name) talentSkillByName[t.name] = t;
+  }
+}
+function skillTalentRow(infoId, name) {
+  const byId = talentBySkillId[Math.floor(Number(infoId) / 10)];
+  if (byId) return byId;
+  const n = String(name || '');
+  return talentSkillByName[n] || talentSkillByName[n.replace(/-改$/, '')] || null;
+}
 
 const explainById = Object.fromEntries(
   load('TSkillExplain').filter((x) => x && x.id).map((x) => [x.id, x]),
@@ -274,7 +296,10 @@ const skills = load('TSkillInfo')
     const weapons = (row.weaponArr || []).map((id) => WEAPON_NAME[id] || ('武器' + id));
     const explains = (x.infoArr || []).map((id) => formatSkillExplain(explainById[id])).filter(Boolean);
     const { maxLevel, stats } = skillStatLines(x.levelId);
-    const jobName = JOB_NAME[row.job] || '';
+    const talent = skillTalentRow(x.id, x.name);
+    const icon = (talent && talent.icon) || '';
+    const jobId = (talent && talent.jobId) || 0;
+    const jobName = JOB_NAME[jobId] || '';
     const lines = [];
     if (weapons.length) lines.push('需求武器：' + weapons.join('/'));
     if (row.castDis) lines.push('释放距离：' + Number(row.castDis).toFixed(2) + ' 米');
@@ -287,7 +312,7 @@ const skills = load('TSkillInfo')
       des,
       tags: tagNames,
       jobName,
-      jobId: row.job || 0,
+      jobId,
       weapons,
       castDis: row.castDis || 0,
       maxLevel,
@@ -295,6 +320,8 @@ const skills = load('TSkillInfo')
       explains,
       lines,
       variant: /改$/.test(x.name) || x.name.includes('-改'),
+      icon,
+      iconSrc: talentIconSrc(icon),
       searchText: [x.name, des, jobName, tagNames.join(' '), weapons.join(' '), explains.join(' '), lines.join(' ')].join('\n'),
     };
   });
@@ -455,7 +482,6 @@ for (const e of equips) {
 for (const e of equips) {
   if (!e.setsId) continue;
   e.setPieces = setPiecesById[e.setsId] || [];
-  e.searchText += '\n' + e.setPieces.map((p) => p.name).join('\n');
 }
 
 const equipById = Object.fromEntries(equips.map((e) => [e.id, e]));
@@ -598,10 +624,6 @@ function formatMasteryAffixLine(a, value) {
 
 const MASTERY_MAX_LEVEL = 15;
 const masteryRows = load('TMastery').filter((x) => x && x.id && (x._name || x.name));
-const talentByMasteryId = {};
-for (const t of load('TTalent')) {
-  if (t && t.type === 2 && t.masteryId) talentByMasteryId[t.masteryId] = t;
-}
 
 /** 能力 Tab = 专精树节点（6 职业 × 12），满级数值；含属性小点和授予能力的关键节点 */
 const abilityCards = [];
@@ -1045,6 +1067,7 @@ for (const s of skills) {
     maxLevel: s.maxLevel,
     meta: [s.jobName, ...(s.tags || [])].filter(Boolean),
     searchText: s.searchText,
+    iconSrc: s.iconSrc,
   });
 }
 
@@ -1285,6 +1308,11 @@ main { padding: 16px 20px 48px; max-width: 820px; }
 }
 .affix-line.matched .affix-slot { color: var(--accent); border-color: var(--accent); }
 .affix-slot.set-bonus { color: #8DC025; border-color: #8DC025; }
+.affix-line.matched .affix-slot.set-bonus { color: #8DC025; border-color: #8DC025; }
+.affix-slot.legend-fixed { color: #D96016; border-color: #D96016; }
+.affix-line.legend-fixed { color: #D96016; border-color: #D96016; }
+.affix-line.legend-fixed.matched { border-color: #D96016; background: var(--panel2); }
+.affix-line.matched .affix-slot.legend-fixed { color: #D96016; border-color: #D96016; }
 .nested-equips { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
 .nested-title { font-size: 13px; color: var(--muted); margin: 8px 0 4px; }
 .related-equips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -1333,8 +1361,8 @@ const DATA = ${JSON.stringify(data).replace(/</g, '\\u003c')};
 const TABS = [
   { id: 'all', label: '综合搜索' },
   { id: 'gallery', label: '装备图画廊' },
-  { id: 'equip', label: '装备列表' },
-  { id: 'skill', label: '人物技能' },
+  { id: 'equip', label: '装备' },
+  { id: 'skill', label: '技能' },
   { id: 'ability', label: '天赋' },
   { id: 'attr', label: '属性' },
 ];
@@ -1572,13 +1600,13 @@ function relatedEquipHtml(list) {
 function affixLinesHtml(lines) {
   if (!lines || !lines.length) return '';
   return '<div class="affix-list">' + lines.map(l => {
-    const matched = l.matched || (q && ((l.des || '').toLowerCase().includes(q) || (l.abilityDes || '').toLowerCase().includes(q) || (l.abilityName || '').toLowerCase().includes(q)));
     const isSet = String(l.slot || '').indexOf('件套') >= 0;
-    return '<div class="affix-line' + (matched ? ' matched' : '') + '">' +
-      '<span class="affix-slot' + (isSet ? ' set-bonus' : '') + '">' + escapeHtml(l.slot || '词缀') + '</span>' +
-      (l.abilityName ? '<div style="color:#D96016;font-size:12px;font-weight:700;margin-bottom:2px">' + hl(l.abilityName) + '</div>' : '') +
+    const isLegendFixed = String(l.slot || '') === '固定传说词缀';
+    const textHit = q && ((l.des || '').toLowerCase().includes(q) || (l.abilityDes || '').toLowerCase().includes(q) || (l.abilityName || '').toLowerCase().includes(q));
+    const matched = !isLegendFixed && !isSet && (l.matched || textHit);
+    return '<div class="affix-line' + (matched ? ' matched' : '') + (isLegendFixed ? ' legend-fixed' : '') + '">' +
+      '<span class="affix-slot' + (isSet ? ' set-bonus' : '') + (isLegendFixed ? ' legend-fixed' : '') + '">' + escapeHtml(l.slot || '词缀') + '</span>' +
       '<span>' + hl(l.des) + '</span>' +
-      (l.abilityDes && l.abilityDes !== l.des ? '<div style="color:var(--muted);font-size:12px;margin-top:4px">能力：' + hl(l.abilityDes) + '</div>' : '') +
       '</div>';
   }).join('') + '</div>';
 }
@@ -1624,9 +1652,6 @@ function abilityAffixLinesHtml(rows) {
     return '<div class="affix-line' + (matched ? ' matched' : '') + '">' +
       '<span class="affix-slot">' + escapeHtml(slot) + '</span>' +
       '<span>' + hl(r.des) + '</span>' +
-      (r.abilityDes && r.abilityDes !== r.des
-        ? '<div style="color:var(--muted);font-size:12px;margin-top:4px">能力效果：' + hl(r.abilityDes) + '</div>'
-        : '') +
       '<div style="color:var(--muted);font-size:11px;margin-top:2px">词缀 ID ' + r.id + ownerNote + '</div>' +
       '</div>';
   }).join('') + '</div>';
@@ -1708,8 +1733,10 @@ function skillBodyHtml(x) {
 function cardSkill(x) {
   const lv = x.maxLevel ? '<span class="tag">Lv.' + x.maxLevel + '</span>' : '';
   const job = x.jobName ? '<span class="tag">' + escapeHtml(x.jobName) + '</span>' : '';
-  return '<div class="card"><div class="title-row"><span class="name">' + hl(x.name) + '</span>' +
-    job + lv + '</div>' + skillBodyHtml(x) + '</div>';
+  const inner = '<div class="title-row"><span class="name">' + hl(x.name) + '</span>' +
+    job + lv + '</div>' + skillBodyHtml(x);
+  if (x.iconSrc) return '<div class="card has-icon">' + iconHtml(x.iconSrc) + '<div>' + inner + '</div></div>';
+  return '<div class="card">' + inner + '</div>';
 }
 function cardEquip(x) {
   const { nc, rc, bc } = qualityStyle(x);
@@ -1889,7 +1916,7 @@ function render() {
       if (qualityFilter === 'variant' && !x.variant) return false;
       return hit(x.name) || hit(x.des) || hit(x.searchText) || (x.tags || []).some(t => hit(t));
     });
-    metaEl.textContent = '共 ' + rows.length + ' 个职业技能';
+    metaEl.textContent = '共 ' + rows.length + ' 个技能';
     listEl.innerHTML = rows.map(x => cardSkill(x)).join('') || empty();
   } else if (tab === 'equip') {
     addEquipFilters();

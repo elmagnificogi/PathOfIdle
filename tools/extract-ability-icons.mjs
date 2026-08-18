@@ -9,16 +9,6 @@ const OUT = 'D:/Steam/steamapps/common/PathOfIdle/AffixDB/icons/ability';
 
 fs.mkdirSync(OUT, { recursive: true });
 
-function flipVert(rgba, w, h) {
-  const out = Buffer.alloc(rgba.length);
-  const stride = w * 4;
-  for (let y = 0; y < h; y++) {
-    const src = (h - 1 - y) * stride;
-    rgba.copy(out, y * stride, src, src + stride);
-  }
-  return out;
-}
-
 function writePng(name, width, height, rgba) {
   const png = new PNG({ width, height });
   png.data = Buffer.from(rgba);

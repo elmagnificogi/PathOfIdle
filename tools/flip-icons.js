@@ -1,29 +1,8 @@
-const fs = require('fs');
-const path = require('path');
-const { PNG } = require('pngjs');
-
-const ROOTS = [
-  'D:/Steam/steamapps/common/PathOfIdle/AffixDB/icons/equip',
-  'D:/Steam/steamapps/common/PathOfIdle/AffixDB/icons/ability',
-];
-
-function flipVert(data, w, h) {
-  const out = Buffer.alloc(data.length);
-  const stride = w * 4;
-  for (let y = 0; y < h; y++) {
-    data.copy(out, y * stride, (h - 1 - y) * stride, (h - y) * stride);
-  }
-  return out;
-}
-
-let n = 0;
-for (const dir of ROOTS) {
-  for (const name of fs.readdirSync(dir).filter((f) => f.endsWith('.png'))) {
-    const file = path.join(dir, name);
-    const png = PNG.sync.read(fs.readFileSync(file));
-    png.data = flipVert(png.data, png.width, png.height);
-    fs.writeFileSync(file, PNG.sync.write(png));
-    n++;
-  }
-}
-console.log('flipped', n);
+/**
+ * 已废弃：unityfs-js 的 rgbaArray 已经是 UI 正向。
+ * 再跑一次会把装备/能力图标重新颠倒。
+ * 抽图只跑 extract-icons / extract-ability-icons / extract-talent-icons。
+ */
+console.log('flip-icons.js 已废弃，不会改任何文件。');
+console.log('unityfs-js 导出已是正向；装备和能力不要再垂直翻转。');
+process.exit(0);

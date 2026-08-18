@@ -16,13 +16,14 @@ const DATA_OFF = 8678224;
 const DATA_SIZE = 623292;
 const IMAGE_BASE = 0x180000000n;
 const IL2CPP_DELTA = 0x1600;
-const INIT_ARRAY = 0x1822a1870n;
+const INIT_ARRAYS = new Set([0x1822a1870n, 0x1822a1820n]);
 const ARRAY_CREATE = 0x180382cf0n;
 const ARRAY2_SET = 0x1800051f0n;
 const ARRAY_NEW = 0x180382d80n;
 const STELEM = 0x180003630n;
 const CTOR = 0x1803facd0n;
-const DICT_ADDS = new Set([0x180004d90n, 0x181a5e850n]);
+const OBJECT_CTOR = 0x1803e4ca0n;
+const DICT_ADDS = new Set([0x180004d90n, 0x181a5e850n, 0x181a5e800n]);
 
 const stringByRva = new Map(script.ScriptString.map((s) => [s.Address, s.Value]));
 const resolveStr = require('./meta-string').makeResolver(dll, script);
@@ -35,14 +36,30 @@ const fieldByAddr = new Map(
 
 const methods = script.ScriptMethod;
 const addrs = methods.map((m) => m.Address).sort((a, b) => a - b);
+const dumpRvas = [];
+{
+  const re = /\/\/ RVA: (0x[0-9A-Fa-f]+) Offset:/g;
+  let dm;
+  while ((dm = re.exec(dumpCs))) dumpRvas.push(parseInt(dm[1], 16));
+  dumpRvas.sort((a, b) => a - b);
+}
 function methodSize(addr) {
-  const i = addrs.indexOf(addr);
-  return i >= 0 && i < addrs.length - 1 ? addrs[i + 1] - addr : 0;
+  const nextDump = dumpRvas.find((a) => a > addr);
+  return nextDump ? nextDump - addr : 0x10000;
 }
 function methodAddr(name) {
+  const className = name.replace(/\$\$.*$/, '');
+  const bodyMatch = dumpCs.match(new RegExp(`public class ${className} //([\\s\\S]*?)\\n// Namespace:`));
+  let dumpRva = 0;
+  if (bodyMatch) {
+    const found = [...bodyMatch[1].matchAll(/\/\/ RVA: (0x[0-9A-Fa-f]+)[^\n]*\n\s*public static Dictionary[^)]* create\(/g)];
+    if (found.length) dumpRva = parseInt(found[found.length - 1][1], 16);
+  }
   const m = methods.find((x) => x.Name === name);
-  if (!m) throw new Error('missing ' + name);
-  return m.Address;
+  const scriptRva = m ? m.Address : 0;
+  if (dumpRva) return dumpRva;
+  if (!scriptRva) throw new Error('missing ' + name);
+  return scriptRva;
 }
 
 function parseClass(className) {
@@ -138,7 +155,7 @@ function extract(typeName) {
       return;
     }
     if (ftype === 'string') {
-      current[fname] = lastStr;
+      current[fname] = lastStr || (lastRdxVa ? resolveStr(Number(lastRdxVa - IMAGE_BASE)) : null);
       return;
     }
     if (ftype === 'float') {
@@ -188,6 +205,15 @@ function extract(typeName) {
       if (!applyDirectInt(disp, v) && v >= 1 && v <= 64) {
         pendingDims.push(v);
         if (pendingDims.length > 8) pendingDims.shift();
+      }
+    }
+    if (mnem === Mnemonic.Mov && instr.op0Kind === OpKind.Memory && instr.op1Kind === OpKind.Register) {
+      const disp = Number(instr.memoryDisplacement);
+      const field = fieldByOff.get(disp);
+      const src = instr.op1Register;
+      if (field && field.type === 'string' && (src === Register.RDX || src === Register.EDX)) {
+        if (!current) current = {};
+        current[field.name] = lastStr || (lastRdxVa ? resolveStr(Number(lastRdxVa - IMAGE_BASE)) : null);
       }
     }
 
@@ -255,7 +281,7 @@ function extract(typeName) {
 
     if (mnem === Mnemonic.Call && instr.op0Kind === OpKind.NearBranch64) {
       const t = instr.nearBranchTarget;
-      if (t === CTOR) {
+      if (t === CTOR || t === OBJECT_CTOR) {
         push();
         current = {};
       } else if (t === ARRAY_NEW) {
@@ -268,10 +294,16 @@ function extract(typeName) {
         if (liveArray) liveArray.values[lastEdx] = lastR8 | 0;
       } else if (t === ARRAY2_SET) {
         if (live2d) live2d.values.set(lastEdx + ',' + lastR8, lastR9 | 0);
-      } else if (t === INIT_ARRAY) {
+      } else if (INIT_ARRAYS.has(t)) {
         const tok = lastFieldToken;
         const hash = tok ? initHelper.tokenHash(tok) : (lastFieldAddr != null && fieldByAddr.has(lastFieldAddr) ? fieldByAddr.get(lastFieldAddr).hash : null);
         if (tok || hash) {
+          if (liveArray && liveArray.length) {
+            const hit = tok
+              ? initHelper.resolveToken(tok, liveArray.length * 4)
+              : initHelper.findBlob(hash, liveArray.length * 4);
+            if (hit && hit.ints) liveArray.values = hit.ints.slice();
+          }
           const dimsFromLive = live2d && live2d.dims;
           if (current) {
             const dimKeys = Object.keys(current).filter((k) => k.endsWith('Dims') && Array.isArray(current[k]) && current[k][0] && current[k][1]);
@@ -327,7 +359,9 @@ function resolveInits(rows, fieldName) {
   return n;
 }
 
-const targets = ['TSkillTag', 'TSkillType', 'TSkillExplain', 'TSkillInfo', 'TSkill', 'TSkillLevel', 'TWeaponType', 'TAction'];
+const targets = process.argv.slice(2).length
+  ? process.argv.slice(2)
+  : ['TSkillTag', 'TSkillType', 'TSkillExplain', 'TSkillInfo', 'TSkill', 'TSkillLevel', 'TWeaponType', 'TAction'];
 for (const t of targets) {
   console.log('extracting', t);
   const { rows, needed } = extract(t);

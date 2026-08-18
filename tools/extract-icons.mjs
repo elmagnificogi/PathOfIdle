@@ -3,26 +3,19 @@ import path from 'path';
 import { PNG } from 'pngjs';
 import { load } from 'unityfs-js';
 
+/**
+ * 抽出 equip_* 精灵图。
+ * unityfs-js rgbaArray 已经是浏览器正向，不要再垂直翻转（flip-icons 已废弃）。
+ */
 const BUNDLE =
   'D:/Steam/steamapps/common/PathOfIdle/PathOfIdle_Data/StreamingAssets/aa/StandaloneWindows64/sprite_assets_all_eb3dcb071ba5bfd21dfcb747a0a68538.bundle';
 const OUT = 'D:/Steam/steamapps/common/PathOfIdle/AffixDB/icons/equip';
 
 fs.mkdirSync(OUT, { recursive: true });
 
-function flipVert(rgba, w, h) {
-  const out = Buffer.alloc(rgba.length);
-  const stride = w * 4;
-  for (let y = 0; y < h; y++) {
-    const src = (h - 1 - y) * stride;
-    rgba.copy(out, y * stride, src, src + stride);
-  }
-  return out;
-}
-
-function writePng(name, width, height, rgba, flip = true) {
+function writePng(name, width, height, rgba) {
   const png = new PNG({ width, height });
-  const buf = Buffer.from(rgba);
-  png.data = flip ? flipVert(buf, width, height) : buf;
+  png.data = Buffer.from(rgba);
   fs.writeFileSync(path.join(OUT, name + '.png'), PNG.sync.write(png));
 }
 
@@ -45,7 +38,7 @@ for (const info of equipSprites) {
       failed++;
       continue;
     }
-    writePng(info.name, d.width, d.height, rgba, false);
+    writePng(info.name, d.width, d.height, rgba);
     saved++;
   } catch (e) {
     failed++;
