@@ -4,7 +4,7 @@ import { PNG } from 'pngjs';
 import { load } from 'unityfs-js';
 
 const BUNDLE =
-  'D:/Steam/steamapps/common/PathOfIdle/PathOfIdle_Data/StreamingAssets/aa/StandaloneWindows64/sprite_assets_all_ebc9cdc973d415c216be94a60bd07fb5.bundle';
+  'D:/Steam/steamapps/common/PathOfIdle/PathOfIdle_Data/StreamingAssets/aa/StandaloneWindows64/sprite_assets_all_eb3dcb071ba5bfd21dfcb747a0a68538.bundle';
 const OUT = 'D:/Steam/steamapps/common/PathOfIdle/AffixDB/icons/talent';
 
 fs.mkdirSync(OUT, { recursive: true });

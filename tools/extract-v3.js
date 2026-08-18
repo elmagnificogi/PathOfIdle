@@ -11,13 +11,14 @@ const dumpCs = fs.readFileSync(path.join(ROOT, 'AffixDB/raw/il2cpp-dump/dump.cs'
 const script = JSON.parse(fs.readFileSync(path.join(ROOT, 'AffixDB/raw/il2cpp-dump/script.json'), 'utf8'));
 const IMAGE_BASE = 0x180000000n;
 const IL2CPP_DELTA = 0x1600;
-const OBJECT_NEW = 0x1802efc90n;
-const ARRAY_NEW = 0x180382d50n;
+const OBJECT_NEW = 0x1802efcc0n;
+const ARRAY_NEW = 0x180382d80n;
 const STELEM = 0x180003630n;
 const CTOR = 0x1803facd0n;
-const INIT_ARRAY = 0x18229d8d0n;
+const INIT_ARRAY = 0x1822a1870n;
 
 const stringByRva = new Map(script.ScriptString.map((s) => [s.Address, s.Value]));
+const resolveStr = require('./meta-string').makeResolver(dll, script);
 const methods = script.ScriptMethod;
 const addrs = methods.map((m) => m.Address).sort((a, b) => a - b);
 function methodSize(addr) {
@@ -96,7 +97,7 @@ function extract(typeName) {
       return;
     }
     if (ftype === 'string') {
-      current[fname] = lastRdxRel != null ? stringByRva.get(lastRdxRel) ?? null : null;
+      current[fname] = lastRdxRel != null ? resolveStr(lastRdxRel) : null;
       return;
     }
     if (ftype === 'bool') {
@@ -191,10 +192,10 @@ function extractV3(typeName) {
   }
   const known = new Set([OBJECT_NEW, ARRAY_NEW, STELEM, CTOR, INIT_ARRAY, ...meta.setters.keys()]);
   // also skip class_init 0x180383950 and nullcheck 0x180003610
-  known.add(0x180383950n);
+  known.add(0x180383980n);
   known.add(0x180003610n);
-  known.add(0x180382cd0n);
-  known.add(0x180382d50n);
+  known.add(0x180382d00n);
+  known.add(0x180382d80n);
   const candidates = [...callFreq.entries()]
     .filter(([t, c]) => c >= 10 && !known.has(t))
     .sort((a, b) => b[1] - a[1]);
@@ -218,7 +219,7 @@ function extractV3(typeName) {
       return;
     }
     if (ftype === 'string') {
-      current[fname] = lastRdxRel != null ? stringByRva.get(lastRdxRel) ?? null : null;
+      current[fname] = lastRdxRel != null ? resolveStr(lastRdxRel) : null;
       return;
     }
     if (ftype === 'bool') {

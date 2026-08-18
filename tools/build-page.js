@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = 'D:/Steam/steamapps/common/PathOfIdle/AffixDB';
-const GAME_VERSION = '1.0.5';
+const GAME_VERSION = '1.0.6';
 const EX = path.join(ROOT, 'extracted');
 function load(n) {
   return JSON.parse(fs.readFileSync(path.join(EX, n + '.json'), 'utf8'));

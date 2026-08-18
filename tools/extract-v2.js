@@ -17,13 +17,14 @@ const dumpCs = fs.readFileSync(path.join(ROOT, 'AffixDB/raw/il2cpp-dump/dump.cs'
 const script = JSON.parse(fs.readFileSync(path.join(ROOT, 'AffixDB/raw/il2cpp-dump/script.json'), 'utf8'));
 const IMAGE_BASE = 0x180000000n;
 const IL2CPP_DELTA = 0x1600;
-const OBJECT_NEW = 0x1802efc90n;
-const ARRAY_NEW = 0x180382d50n;
+const OBJECT_NEW = 0x1802efcc0n;
+const ARRAY_NEW = 0x180382d80n;
 const STELEM = 0x180003630n;
 const CTOR = 0x1803facd0n;
 
 const stringByRva = new Map();
 for (const s of script.ScriptString) stringByRva.set(s.Address, s.Value);
+const resolveStr = require('./meta-string').makeResolver(dll, script);
 
 const methods = script.ScriptMethod;
 const addrs = methods.map((m) => m.Address).sort((a, b) => a - b);
@@ -71,9 +72,9 @@ function vaToOff(va) {
   const rva = Number(va - IMAGE_BASE);
   const sections = [
     { va: 0x1000, raw: 0x400, size: 0x3e0600 },
-    { va: 0x3e2000, raw: 0x3e0a00, size: 0x2f0a800 },
-    { va: 0x32ed000, raw: 0x32eb200, size: 0x99e200 },
-    { va: 0x3c8c000, raw: 0x3c89400, size: 0x30c000 },
+    { va: 0x3e2000, raw: 0x3e0a00, size: 0x2f0e800 },
+    { va: 0x32f1000, raw: 0x32ef200, size: 0x99ea00 },
+    { va: 0x3c90000, raw: 0x3c8dc00, size: 0x30c200 },
   ];
   for (const s of sections) {
     if (rva >= s.va && rva < s.va + s.size) return s.raw + (rva - s.va);
@@ -131,7 +132,7 @@ function extract(typeName) {
       return;
     }
     if (ftype === 'string') {
-      current[fname] = lastRdxRel != null ? stringByRva.get(lastRdxRel) ?? null : null;
+      current[fname] = lastRdxRel != null ? resolveStr(lastRdxRel) : null;
       return;
     }
     if (ftype === 'bool') {

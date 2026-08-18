@@ -11,13 +11,15 @@ const dumpCs = fs.readFileSync(path.join(ROOT, 'AffixDB/raw/il2cpp-dump/dump.cs'
 const script = JSON.parse(fs.readFileSync(path.join(ROOT, 'AffixDB/raw/il2cpp-dump/script.json'), 'utf8'));
 const IMAGE_BASE = 0x180000000n;
 const IL2CPP_DELTA = 0x1600;
-const ARRAY_NEW = 0x180382d50n;
+const ARRAY_NEW = 0x180382d80n;
 const STELEM = 0x180003630n;
 const CTOR = 0x1803facd0n;
-const INIT_ARRAY = 0x18229d8d0n;
+const INIT_ARRAY = 0x1822a1870n;
 const DICT_ADD = 0x180004d90n; // Dictionary.set_Item frequency == row count
 
 const stringByRva = new Map(script.ScriptString.map((s) => [s.Address, s.Value]));
+const resolveStr = require('./meta-string').makeResolver(dll, script);
+const initHelper = require('./meta-init').makeInitHelper(dll, fs.readFileSync(path.join(ROOT, 'PathOfIdle_Data/il2cpp_data/Metadata/global-metadata.dat')));
 const fieldByAddr = new Map();
 for (const m of script.ScriptMetadata) {
   if (m.Name && m.Name.startsWith('Field$<PrivateImplementationDetails>')) {
@@ -89,6 +91,7 @@ function extract() {
   let lastStr = null;
   let liveArray = null;
   let initFieldAddr = null;
+  let lastFieldToken = 0;
 
   function applySetter(info) {
     if (!current) current = {};
@@ -123,9 +126,15 @@ function extract() {
 
     if (mnem === Mnemonic.Lea && instr.op1Kind === OpKind.Memory && instr.isIpRelMemoryOperand) {
       const rel = Number(instr.ipRelMemoryAddress - IMAGE_BASE);
-      if (stringByRva.has(rel)) lastStr = stringByRva.get(rel);
+      if (stringByRva.has(rel)) lastStr = resolveStr(rel);
       if (fieldByAddr.has(rel)) initFieldAddr = rel;
       if (fieldByAddr.has(Number(instr.ipRelMemoryAddress))) initFieldAddr = Number(instr.ipRelMemoryAddress);
+      const tok = initHelper.tokenFromVa(instr.ipRelMemoryAddress);
+      if (tok) lastFieldToken = tok;
+    }
+    if (mnem === Mnemonic.Mov && instr.op1Kind === OpKind.Memory && instr.isIpRelMemoryOperand) {
+      const tok = initHelper.tokenFromVa(instr.ipRelMemoryAddress);
+      if (tok) lastFieldToken = tok;
     }
 
     if (mnem === Mnemonic.Mov || mnem === Mnemonic.Xor) {
@@ -138,7 +147,7 @@ function extract() {
             lastEdx = imm32(instr); lastStr = null;
           } else if (instr.op1Kind === OpKind.Memory && instr.isIpRelMemoryOperand) {
             const rel = Number(instr.ipRelMemoryAddress - IMAGE_BASE);
-            lastStr = stringByRva.get(rel) ?? null;
+            lastStr = resolveStr(rel);
             lastEdx = 0;
           }
         }
@@ -163,8 +172,14 @@ function extract() {
       } else if (t === STELEM) {
         if (liveArray) liveArray.values[lastEdx] = lastR8 | 0;
       } else if (t === INIT_ARRAY) {
-        if (liveArray && initFieldAddr != null) {
-          liveArray.values = readIntsAt(initFieldAddr, liveArray.length || 32);
+        if (liveArray) {
+          const n = liveArray.length || 32;
+          if (lastFieldToken) {
+            const hit = initHelper.resolveToken(lastFieldToken, n * 4);
+            if (hit) liveArray.values = hit.ints.slice();
+          } else if (initFieldAddr != null) {
+            liveArray.values = readIntsAt(initFieldAddr, n);
+          }
         }
       } else if (meta.setters.has(t)) {
         applySetter(meta.setters.get(t));

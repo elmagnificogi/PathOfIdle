@@ -12,19 +12,21 @@ const meta = fs.readFileSync(path.join(ROOT, 'PathOfIdle_Data/il2cpp_data/Metada
 const dumpCs = fs.readFileSync(path.join(ROOT, 'AffixDB/raw/il2cpp-dump/dump.cs'), 'utf8');
 const script = JSON.parse(fs.readFileSync(path.join(ROOT, 'AffixDB/raw/il2cpp-dump/script.json'), 'utf8'));
 
-const DATA_OFF = 8676352;
-const DATA_SIZE = 623604;
+const DATA_OFF = 8678224;
+const DATA_SIZE = 623292;
 const IMAGE_BASE = 0x180000000n;
 const IL2CPP_DELTA = 0x1600;
-const INIT_ARRAY = 0x18229d8d0n;
-const ARRAY_CREATE = 0x180382cc0n;
+const INIT_ARRAY = 0x1822a1870n;
+const ARRAY_CREATE = 0x180382cf0n;
 const ARRAY2_SET = 0x1800051f0n;
-const ARRAY_NEW = 0x180382d50n;
+const ARRAY_NEW = 0x180382d80n;
 const STELEM = 0x180003630n;
 const CTOR = 0x1803facd0n;
-const DICT_ADDS = new Set([0x180004d90n, 0x181a5a8b0n]);
+const DICT_ADDS = new Set([0x180004d90n, 0x181a5e850n]);
 
 const stringByRva = new Map(script.ScriptString.map((s) => [s.Address, s.Value]));
+const resolveStr = require('./meta-string').makeResolver(dll, script);
+const initHelper = require('./meta-init').makeInitHelper(dll, meta);
 const fieldByAddr = new Map(
   (script.ScriptMetadata || [])
     .filter((x) => x.Name && x.Name.startsWith('Field$<PrivateImplementationDetails>'))
@@ -92,10 +94,12 @@ function extract(typeName) {
   let lastR8 = 0;
   let lastR9 = 0;
   let lastStr = null;
+  let lastRdxVa = 0n;
   let liveArray = null;
   let live2d = null;
   let pendingDims = [];
   let lastFieldAddr = null;
+  let lastFieldToken = 0;
 
   function push() {
     if (current && Object.keys(current).length) rows.push(current);
@@ -188,23 +192,34 @@ function extract(typeName) {
     }
 
     if (mnem === Mnemonic.Mov || mnem === Mnemonic.Xor || mnem === Mnemonic.Lea) {
+      if (instr.op1Kind === OpKind.Memory && instr.isIpRelMemoryOperand) {
+        const rel = Number(instr.ipRelMemoryAddress - IMAGE_BASE);
+        if (fieldByAddr.has(rel)) lastFieldAddr = rel;
+        const tok = initHelper.tokenFromVa(instr.ipRelMemoryAddress);
+        if (tok) lastFieldToken = tok;
+      }
       if (instr.op0Kind === OpKind.Register) {
         const dest = instr.op0Register;
         if (dest === Register.EDX || dest === Register.RDX || dest === Register.DX || dest === Register.DL) {
           if (mnem === Mnemonic.Xor && instr.op1Kind === OpKind.Register && instr.op1Register === dest) {
             lastEdx = 0;
             lastStr = null;
+            lastRdxVa = 0n;
           } else if (mnem === Mnemonic.Lea && instr.op1Kind === OpKind.Memory && instr.isIpRelMemoryOperand) {
             const rel = Number(instr.ipRelMemoryAddress - IMAGE_BASE);
-            lastStr = stringByRva.get(rel) ?? null;
+            lastStr = resolveStr(rel);
             lastEdx = 0;
+            lastRdxVa = instr.ipRelMemoryAddress;
           } else if (isImm(instr.op1Kind)) {
             lastEdx = imm32(instr);
             lastStr = null;
+            lastRdxVa = 0n;
           } else if (instr.op1Kind === OpKind.Memory && instr.isIpRelMemoryOperand) {
             const rel = Number(instr.ipRelMemoryAddress - IMAGE_BASE);
-            lastStr = stringByRva.get(rel) ?? null;
+            lastStr = resolveStr(rel);
             lastEdx = 0;
+            lastRdxVa = instr.ipRelMemoryAddress;
+            if (fieldByAddr.has(rel)) lastFieldAddr = rel;
           }
         }
         if (dest === Register.R8D || dest === Register.R8) {
@@ -254,13 +269,31 @@ function extract(typeName) {
       } else if (t === ARRAY2_SET) {
         if (live2d) live2d.values.set(lastEdx + ',' + lastR8, lastR9 | 0);
       } else if (t === INIT_ARRAY) {
-        if (live2d && lastFieldAddr != null && fieldByAddr.has(lastFieldAddr)) {
-          const [d0, d1] = live2d.dims;
-          live2d.pendingInit = {
-            hash: fieldByAddr.get(lastFieldAddr).hash,
-            dims: [d0, d1],
-            byteLen: d0 * d1 * 4,
-          };
+        const tok = lastFieldToken;
+        const hash = tok ? initHelper.tokenHash(tok) : (lastFieldAddr != null && fieldByAddr.has(lastFieldAddr) ? fieldByAddr.get(lastFieldAddr).hash : null);
+        if (tok || hash) {
+          const dimsFromLive = live2d && live2d.dims;
+          if (current) {
+            const dimKeys = Object.keys(current).filter((k) => k.endsWith('Dims') && Array.isArray(current[k]) && current[k][0] && current[k][1]);
+            const k = dimKeys[dimKeys.length - 1];
+            if (k) {
+              const d0 = current[k][0] | 0;
+              const d1 = current[k][1] | 0;
+              const base = k.replace(/^_/, '').replace(/Dims$/, '');
+              const pending = { token: tok, hash, dims: [d0, d1], byteLen: d0 * d1 * 4 };
+              current['_' + base + 'Init'] = pending;
+              needed.push(pending);
+            }
+          }
+          if (live2d) {
+            const [d0, d1] = dimsFromLive || [0, 0];
+            live2d.pendingInit = {
+              token: tok,
+              hash,
+              dims: [d0, d1],
+              byteLen: d0 * d1 * 4,
+            };
+          }
         }
       } else if (metaCls.setters.has(t)) {
         applySetter(metaCls.setters.get(t));
@@ -279,30 +312,13 @@ function resolveInits(rows, fieldName) {
     .map((r) => r['_' + fieldName + 'Init'])
     .filter(Boolean);
   if (!inits.length) return 0;
-  const lens = [...new Set(inits.map((x) => x.byteLen))];
-  const end = DATA_OFF + DATA_SIZE;
-  const map = new Map();
-  for (let p = DATA_OFF; p < end; p += 4) {
-    for (const len of lens) {
-      if (p + len > end) continue;
-      const slice = meta.subarray(p, p + len);
-      const h = crypto.createHash('sha256').update(slice).digest('hex');
-      if (!map.has(h)) {
-        const floats = [];
-        const ints = [];
-        for (let i = 0; i < len / 4; i++) {
-          ints.push(meta.readInt32LE(p + i * 4));
-          floats.push(meta.readFloatLE(p + i * 4));
-        }
-        map.set(h, { ints, floats });
-      }
-    }
-  }
   let n = 0;
   for (const r of rows) {
     const init = r['_' + fieldName + 'Init'];
     if (!init) continue;
-    const hit = map.get(init.hash);
+    const hit = init.token
+      ? initHelper.resolveToken(init.token, init.byteLen)
+      : initHelper.findBlob(init.hash, init.byteLen);
     if (!hit) continue;
     r[fieldName] = hit.floats;
     r['_' + fieldName + 'Ints'] = hit.ints;
@@ -311,7 +327,7 @@ function resolveInits(rows, fieldName) {
   return n;
 }
 
-const targets = ['TSkillTag', 'TSkillType', 'TSkillExplain', 'TSkillInfo', 'TSkill', 'TSkillLevel', 'TWeaponType', 'TAction', 'TMastery'];
+const targets = ['TSkillTag', 'TSkillType', 'TSkillExplain', 'TSkillInfo', 'TSkill', 'TSkillLevel', 'TWeaponType', 'TAction'];
 for (const t of targets) {
   console.log('extracting', t);
   const { rows, needed } = extract(t);

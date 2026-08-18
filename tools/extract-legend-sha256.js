@@ -13,17 +13,18 @@ const dumpCs = fs.readFileSync(path.join(ROOT, 'AffixDB/raw/il2cpp-dump/dump.cs'
 const script = JSON.parse(fs.readFileSync(path.join(ROOT, 'AffixDB/raw/il2cpp-dump/script.json'), 'utf8'));
 const affixes = JSON.parse(fs.readFileSync(path.join(OUT, 'TAffix.json'), 'utf8'));
 const affixIds = new Set(affixes.map((a) => a.id));
+const initHelper = require('./meta-init').makeInitHelper(dll, meta);
 
 // Field RVA / default value data blob region (metadata header pair 8)
-const DATA_OFF = 8676352;
-const DATA_SIZE = 623604;
+const DATA_OFF = 8678224;
+const DATA_SIZE = 623292;
 
 const IMAGE_BASE = 0x180000000n;
 const IL2CPP_DELTA = 0x1600;
-const INIT_ARRAY = 0x18229d8d0n;
-const ARRAY_CREATE = 0x180382cc0n;
+const INIT_ARRAY = 0x1822a1870n;
+const ARRAY_CREATE = 0x180382cf0n;
 const ARRAY2_SET = 0x1800051f0n;
-const ARRAY_NEW = 0x180382d50n;
+const ARRAY_NEW = 0x180382d80n;
 const STELEM = 0x180003630n;
 const CTOR = 0x1803facd0n;
 const DICT_ADD = 0x180004d90n;
@@ -120,6 +121,7 @@ function extract() {
   let live2d = null;
   let pendingDims = [];
   let lastFieldAddr = null;
+  let lastFieldToken = 0;
   let expectLegend = false;
   const neededLens = new Set();
 
@@ -139,13 +141,17 @@ function extract() {
       }
       current[fname] = flat;
       current['_' + fname + 'Dims'] = live2d ? live2d.dims.slice() : null;
-      if (fname === 'legendAffixArr' && live2d && !live2d.values.size && live2d.pendingInit) {
-        current._legendNeedInit = live2d.pendingInit;
-        neededLens.add(live2d.pendingInit.byteLen);
+      if (fname === 'legendAffixArr') {
+        if (live2d && live2d.pendingInit) {
+          current._legendNeedInit = live2d.pendingInit;
+          neededLens.add(live2d.pendingInit.byteLen);
+        } else if (live2d && !live2d.values.size) {
+          current._waitLegendInit = live2d;
+        }
       }
       live2d = null;
       liveArray = null;
-      expectLegend = false;
+      expectLegend = fname === 'legendAffixArr' ? false : expectLegend;
       return;
     }
     if (ftype.includes('[')) {
@@ -174,7 +180,13 @@ function extract() {
       }
     }
 
-    if (mnem === Mnemonic.Mov || mnem === Mnemonic.Xor) {
+    if (mnem === Mnemonic.Mov || mnem === Mnemonic.Xor || mnem === Mnemonic.Lea) {
+      if (instr.op1Kind === OpKind.Memory && instr.isIpRelMemoryOperand) {
+        const rel = Number(instr.ipRelMemoryAddress - IMAGE_BASE);
+        if (fieldByAddr.has(rel)) lastFieldAddr = rel;
+        const tok = initHelper.tokenFromVa(instr.ipRelMemoryAddress);
+        if (tok) lastFieldToken = tok;
+      }
       if (instr.op0Kind === OpKind.Register) {
         const dest = instr.op0Register;
         if (dest === Register.EDX || dest === Register.RDX || dest === Register.DX || dest === Register.DL) {
@@ -239,14 +251,18 @@ function extract() {
       } else if (t === ARRAY2_SET) {
         if (live2d) live2d.values.set(lastEdx + ',' + lastR8, lastR9 | 0);
       } else if (t === INIT_ARRAY) {
-        if (live2d && expectLegend && lastFieldAddr != null && fieldByAddr.has(lastFieldAddr)) {
-          const [d0, d1] = live2d.dims;
-          const byteLen = d0 * d1 * 4;
-          live2d.pendingInit = {
-            hash: fieldByAddr.get(lastFieldAddr).hash,
-            dims: [d0, d1],
-            byteLen,
-          };
+        const tok = lastFieldToken;
+        const hash = tok ? initHelper.tokenHash(tok) : (lastFieldAddr != null && fieldByAddr.has(lastFieldAddr) ? fieldByAddr.get(lastFieldAddr).hash : null);
+        const target = live2d || (current && current._waitLegendInit);
+        if (target && (tok || hash) && target.dims && target.dims[0] && target.dims[1]) {
+          const [d0, d1] = target.dims;
+          const pending = { token: tok, hash, dims: [d0, d1], byteLen: d0 * d1 * 4 };
+          target.pendingInit = pending;
+          if (current && current._waitLegendInit === target) {
+            current._legendNeedInit = pending;
+            neededLens.add(pending.byteLen);
+            delete current._waitLegendInit;
+          }
         }
       } else if (metaCls.setters.has(t)) {
         applySetter(metaCls.setters.get(t));
@@ -266,23 +282,24 @@ const { rows, neededLens } = extract();
 const needInit = rows.filter((r) => r._legendNeedInit);
 console.log('rows', rows.length, 'needInit', needInit.length, 'lens', [...neededLens]);
 
-const hashIndex = buildHashIndex(neededLens);
 let resolved = 0;
 let failed = [];
 for (const r of needInit) {
-  const h = r._legendNeedInit.hash.toLowerCase();
-  const hit = hashIndex.get(h);
+  const byteLen = r._legendNeedInit.byteLen;
+  const hit = r._legendNeedInit.token
+    ? initHelper.resolveToken(r._legendNeedInit.token, byteLen)
+    : initHelper.findBlob(r._legendNeedInit.hash, byteLen);
   if (!hit) {
-    failed.push({ id: r.id, name: r._name, hash: h, dims: r._legendNeedInit.dims });
+    failed.push({ id: r.id, name: r._name, hash: r._legendNeedInit.hash, dims: r._legendNeedInit.dims });
     continue;
   }
-  // validate pairs look like affix ids
   const ints = hit.ints;
-  let ok = true;
+  let ok = ints.length >= 2;
+  let known = 0;
   for (let i = 0; i + 1 < ints.length; i += 2) {
-    if (!affixIds.has(ints[i])) ok = false;
+    if (affixIds.has(ints[i])) known++;
   }
-  if (!ok) {
+  if (!ok || (known === 0 && ints.length > 0)) {
     failed.push({ id: r.id, name: r._name, reason: 'not affix ids', ints });
     continue;
   }

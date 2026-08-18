@@ -2,7 +2,7 @@
 
 从游戏内部表抽出的**只读数据副本**，用来做可搜索百科页面。不修改游戏本体。
 
-当前数据版本：**1.0.5**（改版本号：`tools/build-page.js` 里的 `GAME_VERSION`）。
+当前数据版本：**1.0.6**（改版本号：`tools/build-page.js` 里的 `GAME_VERSION`）。
 
 ## 怎么用
 
@@ -40,11 +40,11 @@
 
 多个 extract 脚本里写死了同一批地址，对不上就会抽空表或抽脏。重点：
 
-| 常量 | 现在（1.0.5） | 怎么重新找 |
+| 常量 | 现在（1.0.6） | 怎么重新找 |
 |---|---|---|
 | `IMAGE_BASE` | `0x180000000` | PE 可选头 ImageBase，一般不变 |
 | `IL2CPP_DELTA` | `0x1600` | RVA 与文件偏移之差；`extract-mastery.js` 里有按节表换算的 `vaOff` |
-| `DATA_OFF` / `DATA_SIZE` | `8676352` / `623604` | `global-metadata.dat` 里 field default value 数据区。可跑 `node inspect-meta-header.js` 看 header pair |
+| `DATA_OFF` / `DATA_SIZE` | `8678224` / `623292` | `global-metadata.dat` 里 field default value 数据区。可跑 `node inspect-meta-header.js` 看 header pair |
 | `CTOR` / `ARRAY_NEW` / `STELEM` / `INIT_ARRAY` / `ARRAY_CREATE` / `ARRAY2_SET` / `DICT_ADDS` | 见各脚本顶部 | 在新 `script.json` 里搜 `RuntimeHelpers.InitializeArray`、`il2cpp_array_new`、Dictionary.set_Item 等；或对比 `TAffix$$create` 里最高频 call |
 | 图标 bundle 文件名 | `sprite_assets_all_<hash>.bundle` | `PathOfIdle_Data/StreamingAssets/aa/StandaloneWindows64/` 下 hash 会变 |
 | Unity 版本 | `2022.3.59f1` | 图标脚本 `unityRevision`；游戏更新 Unity 时要改 |
@@ -77,18 +77,22 @@ node extract-equip-restore.js
 # 依赖已有 TEquip.json + TAffix.json
 node extract-legend-sha256.js
 
-# 品质名与颜色（神话红 / 套装绿 / 传说橙）
-node extract-equip-quality3.js
+# 品质名与颜色：不要跑 extract-equip-quality3（会抽脏）。颜色几乎不变，沿用 extracted/TEquipQuality.json。
 ```
 
-抽完后建议核对条数（1.0.5 参考）：
+`InitializeArray` 在新包是 `mov rdx,[tokenSlot]`（usage=4 的 FieldRef token），不是 `lea` 到 `Field$`。`meta-init.js` 把 token 映射到 `<PrivateImplementationDetails>` 字段名（SHA256），再在 metadata 数据区找 blob。
 
-- `TAffix` 629
-- `TEquip` 315（其中品质套装 90，独特约 34；有传说槽的 133 都应有 `legendAffixArr`）
-- `TSkillInfo` 职业技能约 124（页面会再滤掉怪物/召唤物）
-- `TMastery` + `TTalent` → 页面 72 个天赋节点（6×12）
+`TMastery` / `TTalent` / `TEquipSets` 的 `$$create` 要用 **dump.cs 的 RVA**，不要用 `script.json` 的 Address（经常指到上一个函数尾巴）。`extract-mastery.js` 已按 dump.cs 取入口和长度。`extract-skill.js` 不要抽 TMastery（会覆盖天赋表）。
+
+抽完后建议核对条数（1.0.6 参考）：
+
+- `TAffix` 637
+- `TEquip` 313（独特 34；有传说槽的 133 都应有 `legendAffixArr`）
+- `TSkillInfo` 约 161（页面会再滤掉怪物/召唤物）
+- `TSkillLevel` 1226，其中 1087 条有 `attrArr`
+- `TMastery` 72 + `TTalent` 162 → 页面 72 个天赋节点（6×12）
 - `TEquipSets` 18 / `TEquipSetsEffect` 36
-- `TAttr` 255
+- `TAttr` 256
 - `TAbility` 满级描述给天赋 effectType=3 用
 
 天赋名称、职业、序号**以 TTalent 为准**（TMastery 的 job/index 曾被 RSP 写脏）。

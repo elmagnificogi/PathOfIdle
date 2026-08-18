@@ -9,8 +9,8 @@ const dll = fs.readFileSync(path.join(ROOT, 'GameAssembly.dll'));
 const script = JSON.parse(fs.readFileSync(path.join(ROOT, 'AffixDB/raw/il2cpp-dump/script.json'), 'utf8'));
 const IMAGE_BASE = 0x180000000n;
 const IL2CPP_DELTA = 0x1600;
-const OBJECT_NEW = 0x1802efc90n;
-const CTOR = 0x1803facd0n;
+const OBJECT_NEW = 0x1802efcc0n;
+const CTOR = 0x1803e4ca0n;
 
 const stringByRva = new Map(script.ScriptString.map((s) => [s.Address, s.Value]));
 const methods = script.ScriptMethod;
@@ -47,7 +47,7 @@ let lastRegStr = { rax: null, rcx: null, rdx: null, r8: null };
 let objReg = null; // which register holds current object
 let current = null;
 const rows = [];
-const DICT_SET = 0x181a5a8b0n;
+const DICT_SET = 0x181a5e850n;
 
 function regName(r) {
   if (r === Register.RAX || r === Register.EAX) return 'rax';
@@ -121,12 +121,9 @@ while (decoder.canDecode && decoder.ip < IMAGE_BASE + BigInt(rva + size)) {
   if (mnem === Mnemonic.Call && instr.op0Kind === OpKind.NearBranch64) {
     const t = instr.nearBranchTarget;
     if (t === OBJECT_NEW || t === CTOR) {
-      // new row starting
-    }
-    if (t === CTOR) {
       current = {};
     }
-    if (t === DICT_SET) {
+    if (t === DICT_SET || t === 0x180004d90n) {
       if (current) {
         if (current.id == null) current.id = lastImm;
         rows.push(current);
