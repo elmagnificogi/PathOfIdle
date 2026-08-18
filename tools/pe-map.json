@@ -1,0 +1,54 @@
+{
+  "imageBase": "0x180000000",
+  "sections": [
+    {
+      "name": ".text",
+      "vsize": 4064596,
+      "va": 4096,
+      "rawSize": 4064768,
+      "rawPtr": 1024
+    },
+    {
+      "name": "il2cpp",
+      "vsize": 49325774,
+      "va": 4071424,
+      "rawSize": 49326080,
+      "rawPtr": 4065792
+    },
+    {
+      "name": ".rdata",
+      "vsize": 10084852,
+      "va": 53399552,
+      "rawSize": 10084864,
+      "rawPtr": 53391872
+    },
+    {
+      "name": ".data",
+      "vsize": 6065156,
+      "va": 63488000,
+      "rawSize": 3194880,
+      "rawPtr": 63476736
+    },
+    {
+      "name": ".pdata",
+      "vsize": 2051388,
+      "va": 69554176,
+      "rawSize": 2051584,
+      "rawPtr": 66671616
+    },
+    {
+      "name": ".fptable",
+      "vsize": 256,
+      "va": 71606272,
+      "rawSize": 512,
+      "rawPtr": 68723200
+    },
+    {
+      "name": ".reloc",
+      "vsize": 965460,
+      "va": 71610368,
+      "rawSize": 965632,
+      "rawPtr": 68723712
+    }
+  ]
+}

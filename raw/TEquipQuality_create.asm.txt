@@ -1,0 +1,400 @@
+mov [rsp+18h],rsi
+push rdi
+sub rsp,60h
+cmp byte ptr [183F9851Ch],0
+jne 000000018070FB62h
+lea rcx,[183DA0688h]
+call 0000000180383950h
+lea rcx,[183DA0990h]
+call 0000000180383950h
+lea rcx,[183D1D640h]
+call 0000000180383950h
+lea rcx,[183D41540h]
+call 0000000180383950h
+lea rcx,[183D31948h]
+call 0000000180383950h
+lea rcx,[183D8F5E0h]
+call 0000000180383950h
+lea rcx,[183DBE978h]
+call 0000000180383950h
+lea rcx,[183D2A608h]
+call 0000000180383950h
+lea rcx,[183D391B0h]
+call 0000000180383950h
+lea rcx,[183D58590h]
+call 0000000180383950h
+lea rcx,[183D5F390h]
+call 0000000180383950h
+lea rcx,[183DBCB48h]
+call 0000000180383950h
+lea rcx,[183D540F0h]
+call 0000000180383950h
+lea rcx,[183D6BCD8h]
+call 0000000180383950h
+lea rcx,[183D18710h] ; str="equipTitle_5"
+call 0000000180383950h
+lea rcx,[183D76828h] ; str="#2B6FFF"
+call 0000000180383950h
+lea rcx,[183D56560h] ; str="普通"
+call 0000000180383950h
+lea rcx,[183D8BD80h] ; str="稀有"
+call 0000000180383950h
+lea rcx,[183D75E28h] ; str="#171717"
+call 0000000180383950h
+lea rcx,[183D76028h] ; str="#1DC693"
+call 0000000180383950h
+lea rcx,[183D78228h] ; str="#9e7e25"
+call 0000000180383950h
+lea rcx,[183D75F28h] ; str="#19001C"
+call 0000000180383950h
+lea rcx,[183D78328h] ; str="#9f4309"
+call 0000000180383950h
+lea rcx,[183D18810h] ; str="equipTitle_6"
+call 0000000180383950h
+lea rcx,[183D32218h] ; str="传说"
+call 0000000180383950h
+lea rcx,[183D18228h] ; str="equipRect_1"
+call 0000000180383950h
+lea rcx,[183D79128h] ; str="#D96016"
+call 0000000180383950h
+lea rcx,[183D76128h] ; str="#1b7258"
+call 0000000180383950h
+lea rcx,[183D76428h] ; str="#234c95"
+call 0000000180383950h
+lea rcx,[183D467C8h] ; str="heroQualityJob_2"
+call 0000000180383950h
+lea rcx,[183D18518h] ; str="equipTitle_3"
+call 0000000180383950h
+lea rcx,[183D38218h] ; str="storeQuality_5"
+call 0000000180383950h
+lea rcx,[183D76D28h] ; str="#3f6124"
+call 0000000180383950h
+lea rcx,[183D18908h] ; str="equipTitle_7"
+call 0000000180383950h
+lea rcx,[183D77A28h] ; str="#7d2a9d"
+call 0000000180383950h
+lea rcx,[183D79028h] ; str="#C13BE3"
+call 0000000180383950h
+lea rcx,[183D18A08h] ; str="equipTitle_8"
+call 0000000180383950h
+lea rcx,[183D46BA8h] ; str="heroQualityJob_6"
+call 0000000180383950h
+lea rcx,[183D79B28h] ; str="#a21920"
+call 0000000180383950h
+lea rcx,[183D1FA98h] ; str="魔法"
+call 0000000180383950h
+lea rcx,[183D76528h] ; str="#280f03"
+call 0000000180383950h
+lea rcx,[183D466D0h] ; str="heroQualityJob_1"
+call 0000000180383950h
+lea rcx,[183D76228h] ; str="#1c1a00"
+call 0000000180383950h
+lea rcx,[183D18420h] ; str="equipTitle_2"
+call 0000000180383950h
+lea rcx,[183D18128h] ; str="equipRect_0"
+call 0000000180383950h
+lea rcx,[183D469B8h] ; str="heroQualityJob_4"
+call 0000000180383950h
+lea rcx,[183D79328h] ; str="#E5B426"
+call 0000000180383950h
+lea rcx,[183DA2678h] ; str="精良"
+call 0000000180383950h
+lea rcx,[183D82698h] ; str="神话"
+call 0000000180383950h
+lea rcx,[183D18618h] ; str="equipTitle_4"
+call 0000000180383950h
+lea rcx,[183D38310h] ; str="storeQuality_6"
+call 0000000180383950h
+lea rcx,[183D33618h] ; str="套装"
+call 0000000180383950h
+lea rcx,[183D75828h] ; str="#000f1f"
+call 0000000180383950h
+lea rcx,[183D468C0h] ; str="heroQualityJob_3"
+call 0000000180383950h
+lea rcx,[183D76328h] ; str="#200309"
+call 0000000180383950h
+lea rcx,[183D79E28h] ; str="#be212b"
+call 0000000180383950h
+lea rcx,[183D18320h] ; str="equipTitle_1"
+call 0000000180383950h
+lea rcx,[183D78728h] ; str="#A4A3A0"
+call 0000000180383950h
+lea rcx,[183D77C28h] ; str="#8DC025"
+call 0000000180383950h
+lea rcx,[183D77528h] ; str="#606160"
+call 0000000180383950h
+lea rcx,[183D38408h] ; str="storeQuality_8"
+call 0000000180383950h
+lea rcx,[183D58740h] ; str=""
+call 0000000180383950h
+lea rcx,[183D46AB0h] ; str="heroQualityJob_5"
+call 0000000180383950h
+lea rcx,[183D75C28h] ; str="#131c00"
+call 0000000180383950h
+lea rcx,[183D51FC8h] ; str="独特"
+call 0000000180383950h
+lea rcx,[183D38120h] ; str="storeQuality_4"
+call 0000000180383950h
+lea rcx,[183D75928h] ; str="#061718"
+call 0000000180383950h
+mov byte ptr [183F9851Ch],1
+mov rcx,[183D1D640h]
+mov [rsp+70h],rbx
+mov [rsp+78h],rbp
+call 00000001802EFC90h
+mov rdx,[183DA0688h]
+mov rcx,rax
+mov rsi,rax
+call 0000000181A465E0h
+mov rcx,[183D8F5E0h]
+call 00000001802EFC90h
+xor edx,edx
+mov rcx,rax
+mov rdi,rax
+call 00000001803E4CA0h
+test rdi,rdi
+je 00000001807109BEh
+mov dword ptr [rdi+10h],1
+lea rcx,[rdi+18h]
+mov rdx,[183D56560h] ; str="普通"
+mov [rdi+18h],rdx
+call 0000000180382CD0h
+mov rdx,[183D466D0h] ; str="heroQualityJob_1"
+lea rcx,[rdi+20h]
+mov [rdi+20h],rdx
+call 0000000180382CD0h
+mov rdx,[183D18128h] ; str="equipRect_0"
+lea rcx,[rdi+28h]
+mov [rdi+28h],rdx
+call 0000000180382CD0h
+mov rdx,[183D58740h] ; str=""
+lea rcx,[rdi+30h]
+mov [rdi+30h],rdx
+call 0000000180382CD0h
+mov rdx,[183D18320h] ; str="equipTitle_1"
+lea rcx,[rdi+38h]
+mov [rdi+38h],rdx
+call 0000000180382CD0h
+mov rdx,[183D77528h] ; str="#606160"
+lea rcx,[rdi+40h]
+mov [rdi+40h],rdx
+call 0000000180382CD0h
+mov rdx,[183D75E28h] ; str="#171717"
+lea rcx,[rdi+48h]
+mov [rdi+48h],rdx
+call 0000000180382CD0h
+mov rdx,[183D78728h] ; str="#A4A3A0"
+lea rcx,[rdi+50h]
+mov [rdi+50h],rdx
+call 0000000180382CD0h
+mov byte ptr [rdi+58h],0
+lea rdx,[rsp+20h]
+xor ebp,ebp
+mov [rdi+5Ch],rbp
+mov rcx,[183D41540h]
+mov qword ptr [rsp+20h],4
+mov qword ptr [rsp+28h],2
+call 0000000180382CC0h
+mov rdx,[183D540F0h]
+xor r8d,r8d
+mov rcx,rax
+mov rbx,rax
+call 000000018229D8D0h
+lea rcx,[rdi+68h]
+mov [rdi+68h],rbx
+mov rdx,rbx
+call 0000000180382CD0h
+mov rcx,[183D41540h]
+lea rdx,[rsp+30h]
+mov qword ptr [rsp+30h],3
+mov qword ptr [rsp+38h],2
+call 0000000180382CC0h
+mov rdx,[183DBE978h]
+xor r8d,r8d
+mov rcx,rax
+mov rbx,rax
+call 000000018229D8D0h
+lea rcx,[rdi+70h]
+mov [rdi+70h],rbx
+mov rdx,rbx
+call 0000000180382CD0h
+mov dword ptr [rdi+78h],3F800000h
+mov edx,5
+mov dword ptr [rdi+7Ch],3F800000h
+mov qword ptr [rdi+80h],1
+mov [rdi+88h],bpl
+mov [rdi+8Ch],ebp
+mov [rdi+90h],bpl
+mov [rdi+94h],ebp
+mov [rdi+98h],bpl
+mov rcx,[183D31948h]
+call 0000000180382D50h
+mov rdx,[183D2A608h]
+xor r8d,r8d
+mov rcx,rax
+mov rbx,rax
+call 000000018229D8D0h
+mov [rdi+0A0h],rbx
+lea rcx,[rdi+0A0h]
+mov rdx,rbx
+call 0000000180382CD0h
+mov rdx,[183D58740h] ; str=""
+lea rcx,[rdi+0A8h]
+mov [rdi+0A8h],rdx
+call 0000000180382CD0h
+test rsi,rsi
+je 00000001807109BEh
+mov r9,[183DA0990h]
+mov r8,rdi
+mov edx,1
+mov rcx,rsi
+call 0000000181A5A8B0h
+mov rcx,[183D8F5E0h]
+call 00000001802EFC90h
+xor edx,edx
+mov rcx,rax
+mov rdi,rax
+call 00000001803E4CA0h
+test rdi,rdi
+je 00000001807109BEh
+mov dword ptr [rdi+10h],2
+lea rcx,[rdi+18h]
+mov rdx,[183DA2678h] ; str="精良"
+mov [rdi+18h],rdx
+call 0000000180382CD0h
+mov rdx,[183D467C8h] ; str="heroQualityJob_2"
+lea rcx,[rdi+20h]
+mov [rdi+20h],rdx
+call 0000000180382CD0h
+mov rdx,[183D18128h] ; str="equipRect_0"
+lea rcx,[rdi+28h]
+mov [rdi+28h],rdx
+call 0000000180382CD0h
+mov rdx,[183D58740h] ; str=""
+lea rcx,[rdi+30h]
+mov [rdi+30h],rdx
+call 0000000180382CD0h
+mov rdx,[183D18420h] ; str="equipTitle_2"
+lea rcx,[rdi+38h]
+mov [rdi+38h],rdx
+call 0000000180382CD0h
+mov rdx,[183D76428h] ; str="#234c95"
+lea rcx,[rdi+40h]
+mov [rdi+40h],rdx
+call 0000000180382CD0h
+mov rdx,[183D75828h] ; str="#000f1f"
+lea rcx,[rdi+48h]
+mov [rdi+48h],rdx
+call 0000000180382CD0h
+mov rdx,[183D76828h] ; str="#2B6FFF"
+lea rcx,[rdi+50h]
+mov [rdi+50h],rdx
+call 0000000180382CD0h
+mov [rdi+58h],bpl
+lea rdx,[rsp+40h]
+mov qword ptr [rdi+5Ch],2
+mov rcx,[183D41540h]
+mov qword ptr [rsp+40h],3
+mov qword ptr [rsp+48h],2
+call 0000000180382CC0h
+mov rdx,[183D5F390h]
+xor r8d,r8d
+mov rcx,rax
+mov rbx,rax
+call 000000018229D8D0h
+lea rcx,[rdi+68h]
+mov [rdi+68h],rbx
+mov rdx,rbx
+call 0000000180382CD0h
+mov rcx,[183D41540h]
+lea rdx,[rsp+50h]
+mov qword ptr [rsp+50h],2
+mov qword ptr [rsp+58h],2
+call 0000000180382CC0h
+mov rdx,[183D58590h]
+xor r8d,r8d
+mov rcx,rax
+mov rbx,rax
+call 000000018229D8D0h
+lea rcx,[rdi+70h]
+mov [rdi+70h],rbx
+mov rdx,rbx
+call 0000000180382CD0h
+mov dword ptr [rdi+78h],40400000h
+mov edx,8
+mov dword ptr [rdi+7Ch],3FC00000h
+mov dword ptr [rdi+80h],1
+mov dword ptr [rdi+84h],2710h
+mov [rdi+88h],bpl
+mov [rdi+8Ch],ebp
+mov [rdi+90h],bpl
+mov [rdi+94h],ebp
+mov [rdi+98h],bpl
+mov rcx,[183D31948h]
+call 0000000180382D50h
+mov rdx,[183D391B0h]
+xor r8d,r8d
+mov rcx,rax
+mov rbx,rax
+call 000000018229D8D0h
+mov [rdi+0A0h],rbx
+lea rcx,[rdi+0A0h]
+mov rdx,rbx
+call 0000000180382CD0h
+mov rdx,[183D58740h] ; str=""
+lea rcx,[rdi+0A8h]
+mov [rdi+0A8h],rdx
+call 0000000180382CD0h
+mov r9,[183DA0990h]
+mov r8,rdi
+mov edx,2
+mov rcx,rsi
+call 0000000181A5A8B0h
+mov rcx,[183D8F5E0h]
+call 00000001802EFC90h
+xor edx,edx
+mov rcx,rax
+mov rdi,rax
+call 00000001803E4CA0h
+test rdi,rdi
+je 00000001807109BEh
+mov dword ptr [rdi+10h],3
+lea rcx,[rdi+18h]
+mov rdx,[183D8BD80h] ; str="稀有"
+mov [rdi+18h],rdx
+call 0000000180382CD0h
+mov rdx,[183D468C0h] ; str="heroQualityJob_3"
+lea rcx,[rdi+20h]
+mov [rdi+20h],rdx
+call 0000000180382CD0h
+mov rdx,[183D18128h] ; str="equipRect_0"
+lea rcx,[rdi+28h]
+mov [rdi+28h],rdx
+call 0000000180382CD0h
+mov rdx,[183D58740h] ; str=""
+lea rcx,[rdi+30h]
+mov [rdi+30h],rdx
+call 0000000180382CD0h
+mov rdx,[183D18518h] ; str="equipTitle_3"
+lea rcx,[rdi+38h]
+mov [rdi+38h],rdx
+call 0000000180382CD0h
+mov rdx,[183D78228h] ; str="#9e7e25"
+lea rcx,[rdi+40h]
+mov [rdi+40h],rdx
+call 0000000180382CD0h
+mov rdx,[183D76228h] ; str="#1c1a00"
+lea rcx,[rdi+48h]
+mov [rdi+48h],rdx
+call 0000000180382CD0h
+mov rdx,[183D79328h] ; str="#E5B426"
+lea rcx,[rdi+50h]
+mov [rdi+50h],rdx
+call 0000000180382CD0h
+lea rcx,[rdi+68h]
+mov byte ptr [rdi+58h],1
+xor edx,edx
+mov dword ptr [rdi+5Ch],2
+mov dword ptr [rdi+60h],4
+mov [rdi+68h],rbp
+call 0000000180382CD0h

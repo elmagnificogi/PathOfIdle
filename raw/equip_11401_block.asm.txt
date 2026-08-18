@@ -1,0 +1,273 @@
+65af29 call 00000001803F0840h ;set_id edx=11401
+65af2e mov rax,[rsp+48h]
+65af33 mov [rsp+2A28h],rax
+65af3b mov rcx,[rsp+2A28h]
+65af43 call 0000000180003610h
+65af48 xor r8d,r8d
+65af4b mov rdx,[183D64800h] ;STR 巨骷髅
+65af52 mov rcx,[rsp+2A28h]
+65af5a call 000000018046B980h ;set__name edx=11401
+65af5f mov rax,[rsp+48h]
+65af64 mov [rsp+2A30h],rax
+65af6c mov rcx,[rsp+2A30h]
+65af74 call 0000000180003610h
+65af79 xor r8d,r8d
+65af7c mov edx,1
+65af81 mov rcx,[rsp+2A30h]
+65af89 call 0000000180479220h ;set_part edx=1
+65af8e mov rax,[rsp+48h]
+65af93 mov [rsp+2A38h],rax
+65af9b mov rcx,[rsp+2A38h]
+65afa3 call 0000000180003610h
+65afa8 xor r8d,r8d
+65afab mov edx,1
+65afb0 mov rcx,[rsp+2A38h]
+65afb8 call 00000001804792A0h ;set_minType edx=1
+65afbd mov rax,[rsp+48h]
+65afc2 mov [rsp+2A40h],rax
+65afca mov rcx,[rsp+2A40h]
+65afd2 call 0000000180003610h
+65afd7 xor r8d,r8d
+65afda mov edx,4
+65afdf mov rcx,[rsp+2A40h]
+65afe7 call 0000000180479250h ;set_baseQuality edx=4
+65afec mov rax,[rsp+48h]
+65aff1 mov [rsp+2A48h],rax
+65aff9 mov rcx,[rsp+2A48h]
+65b001 call 0000000180003610h
+65b006 xor r8d,r8d
+65b009 mov edx,1
+65b00e mov rcx,[rsp+2A48h]
+65b016 call 0000000180479210h ;set_index edx=1
+65b01b mov rax,[rsp+48h]
+65b020 mov [rsp+2A50h],rax
+65b028 mov rcx,[rsp+2A50h]
+65b030 call 0000000180003610h
+65b035 xor r8d,r8d
+65b038 mov edx,2C89h
+65b03d mov rcx,[rsp+2A50h]
+65b045 call 000000018056AAA0h ;set_skinId edx=11401
+65b04a mov rax,[rsp+48h]
+65b04f mov [rsp+2A58h],rax
+65b057 mov rcx,[rsp+2A58h]
+65b05f call 0000000180003610h
+65b064 xor r8d,r8d
+65b067 mov edx,1
+65b06c mov rcx,[rsp+2A58h]
+65b074 call 000000018056AAB0h ;set_boxLevel edx=1
+65b079 mov rax,[rsp+48h]
+65b07e mov [rsp+2A60h],rax
+65b086 mov rcx,[rsp+2A60h]
+65b08e call 0000000180003610h
+65b093 xor r8d,r8d
+65b096 xor edx,edx
+65b098 mov rcx,[rsp+2A60h]
+65b0a0 call 0000000180479280h ;set_specialGet edx=0
+65b0a5 mov rax,[rsp+48h]
+65b0aa mov [rsp+2A70h],rax
+65b0b2 mov qword ptr [rsp+181C0h],2
+65b0be mov qword ptr [rsp+181C8h],2
+65b0ca lea rdx,[rsp+181C0h]
+65b0d2 mov rcx,[183D41540h]
+65b0d9 call 0000000180382CC0h
+65b0de mov [rsp+13D60h],rax
+65b0e6 mov rax,[rsp+13D60h]
+65b0ee mov [rsp+2A68h],rax
+65b0f6 mov rax,[183D78578h] ;FIELD Field$<PrivateImplementationDetails>.4AFEFDF9E8CC30C69FA31CCF633B08AD546131AC95D7544FF6E891CF98838ADC
+65b0fd mov [rsp+13D68h],rax
+65b105 xor r8d,r8d
+65b108 mov rdx,[rsp+13D68h]
+65b110 mov rcx,[rsp+2A68h]
+65b118 call 000000018229D8D0h ;InitializeArray
+65b11d mov rcx,[rsp+2A70h]
+65b125 call 0000000180003610h
+65b12a xor r8d,r8d
+65b12d mov rdx,[rsp+2A68h]
+65b135 mov rcx,[rsp+2A70h]
+65b13d call 000000018040AF60h ;set_mainAttrRateArr edx=0
+65b142 mov rax,[rsp+48h]
+65b147 mov [rsp+2A78h],rax
+65b14f mov edx,2
+65b154 mov rcx,[183D31948h]
+65b15b call 0000000180382D50h ;ARRAY_NEW len=2
+65b160 mov [rsp+13D70h],rax
+65b168 mov rax,[rsp+13D70h]
+65b170 mov [rsp+0A70h],rax
+65b178 mov rcx,[rsp+0A70h]
+65b180 call 0000000180003610h
+65b185 mov r8d,290Fh
+65b18b xor edx,edx
+65b18d mov rcx,[rsp+0A70h]
+65b195 call 0000000180003630h ;STELEM idx=0 val=10511
+65b19a mov rax,[rsp+0A70h]
+65b1a2 mov [rsp+0A78h],rax
+65b1aa mov rcx,[rsp+0A78h]
+65b1b2 call 0000000180003610h
+65b1b7 mov r8d,1
+65b1bd mov edx,1
+65b1c2 mov rcx,[rsp+0A78h]
+65b1ca call 0000000180003630h ;STELEM idx=1 val=1
+65b1cf mov rcx,[rsp+2A78h]
+65b1d7 call 0000000180003610h
+65b1dc xor r8d,r8d
+65b1df mov rdx,[rsp+0A78h]
+65b1e7 mov rcx,[rsp+2A78h]
+65b1ef call 000000018046B960h ;set_baseAffix edx=1
+65b1f4 mov rax,[rsp+48h]
+65b1f9 mov [rsp+2A80h],rax
+65b201 mov rcx,[rsp+2A80h]
+65b209 call 0000000180003610h
+65b20e xor r8d,r8d
+65b211 xor edx,edx
+65b213 mov rcx,[rsp+2A80h]
+65b21b call 00000001804791F0h ;set_jobId edx=0
+65b220 mov rax,[rsp+48h]
+65b225 mov [rsp+2A88h],rax
+65b22d mov rcx,[rsp+2A88h]
+65b235 call 0000000180003610h
+65b23a xor r8d,r8d
+65b23d mov edx,1
+65b242 mov rcx,[rsp+2A88h]
+65b24a call 0000000180521560h ;set_chapId edx=1
+65b24f mov rax,[rsp+48h]
+65b254 mov [rsp+2A90h],rax
+65b25c mov rcx,[rsp+2A90h]
+65b264 call 0000000180003610h
+65b269 xor r8d,r8d
+65b26c mov edx,2CEDh
+65b271 mov rcx,[rsp+2A90h]
+65b279 call 00000001805214F0h ;set_upMyth edx=11501
+65b27e mov rax,[rsp+48h]
+65b283 mov [rsp+2A98h],rax
+65b28b mov rcx,[rsp+2A98h]
+65b293 call 0000000180003610h
+65b298 xor r8d,r8d
+65b29b xor edx,edx
+65b29d mov rcx,[rsp+2A98h]
+65b2a5 call 000000018046B950h ;set_upLegendArr edx=0
+65b2aa mov rax,[rsp+48h]
+65b2af mov [rsp+2AA0h],rax
+65b2b7 mov rcx,[rsp+2AA0h]
+65b2bf call 0000000180003610h
+65b2c4 xor r8d,r8d
+65b2c7 mov edx,4
+65b2cc mov rcx,[rsp+2AA0h]
+65b2d4 call 000000018056C5F0h ;set_legendAffixCount edx=4
+65b2d9 mov rax,[rsp+48h]
+65b2de mov [rsp+2AB0h],rax
+65b2e6 mov qword ptr [rsp+181D0h],2
+65b2f2 mov qword ptr [rsp+181D8h],2
+65b2fe lea rdx,[rsp+181D0h]
+65b306 mov rcx,[183D41540h]
+65b30d call 0000000180382CC0h
+65b312 mov [rsp+13D78h],rax
+65b31a mov rax,[rsp+13D78h]
+65b322 mov [rsp+2AA8h],rax
+65b32a mov rax,[183D231E8h] ;FIELD Field$<PrivateImplementationDetails>.0BE793CC7BD30965CD0F32DECE5CC922CD44B0AE38865E61156AD6BFCFB208EF
+65b331 mov [rsp+13D80h],rax
+65b339 xor r8d,r8d
+65b33c mov rdx,[rsp+13D80h]
+65b344 mov rcx,[rsp+2AA8h]
+65b34c call 000000018229D8D0h ;InitializeArray
+65b351 mov rcx,[rsp+2AB0h]
+65b359 call 0000000180003610h
+65b35e xor r8d,r8d
+65b361 mov rdx,[rsp+2AA8h]
+65b369 mov rcx,[rsp+2AB0h]
+65b371 call 0000000180578640h ;set_legendAffixArr edx=4
+65b376 mov rax,[rsp+48h]
+65b37b mov [rsp+2AB8h],rax
+65b383 mov rcx,[rsp+2AB8h]
+65b38b call 0000000180003610h
+65b390 xor r8d,r8d
+65b393 xor edx,edx
+65b395 mov rcx,[rsp+2AB8h]
+65b39d call 0000000180578650h ;set_upSetsArr edx=0
+65b3a2 mov rax,[rsp+48h]
+65b3a7 mov [rsp+2AC0h],rax
+65b3af mov rcx,[rsp+2AC0h]
+65b3b7 call 0000000180003610h
+65b3bc xor r8d,r8d
+65b3bf xor edx,edx
+65b3c1 mov rcx,[rsp+2AC0h]
+65b3c9 call 000000018056AA90h ;set_setsId edx=0
+65b3ce mov rax,[rsp+48h]
+65b3d3 mov [rsp+2AC8h],rax
+65b3db mov rcx,[rsp+2AC8h]
+65b3e3 call 0000000180003610h
+65b3e8 xor r8d,r8d
+65b3eb xor edx,edx
+65b3ed mov rcx,[rsp+2AC8h]
+65b3f5 call 00000001806565A0h ;set_uniqueSkillAffix edx=0
+65b3fa mov rax,[rsp+48h]
+65b3ff mov [rsp+2AD0h],rax
+65b407 mov rcx,[rsp+2AD0h]
+65b40f call 0000000180003610h
+65b414 xor r8d,r8d
+65b417 mov rdx,[183D18EF0h] ;STR equip_11401
+65b41e mov rcx,[rsp+2AD0h]
+65b426 call 000000018056AAC0h ;set_icon edx=0
+65b42b mov rax,[rsp+48h]
+65b430 mov [rsp+2AD8h],rax
+65b438 mov rcx,[rsp+2AD8h]
+65b440 call 0000000180003610h
+65b445 xor r8d,r8d
+65b448 mov rdx,[183D58740h] ;STR 
+65b44f mov rcx,[rsp+2AD8h]
+65b457 call 000000018056AA40h ;set__des edx=0
+65b45c mov rax,[rsp+48h]
+65b461 mov [rsp+2AE0h],rax
+65b469 mov rcx,[rsp+2AE0h]
+65b471 call 0000000180003610h
+65b476 xor r8d,r8d
+65b479 mov rdx,[183D58740h] ;STR 
+65b480 mov rcx,[rsp+2AE0h]
+65b488 call 0000000180656560h ;set_hideSlotStr edx=0
+65b48d mov rax,[rsp+48h]
+65b492 mov [rsp+2AF0h],rax
+65b49a mov qword ptr [rsp+181E0h],3
+65b4a6 mov qword ptr [rsp+181E8h],2
+65b4b2 lea rdx,[rsp+181E0h]
+65b4ba mov rcx,[183D41540h]
+65b4c1 call 0000000180382CC0h
+65b4c6 mov [rsp+13D88h],rax
+65b4ce mov rax,[rsp+13D88h]
+65b4d6 mov [rsp+2AE8h],rax
+65b4de mov rax,[183D6E6D8h] ;FIELD Field$<PrivateImplementationDetails>.C3615140F583AAEA94B4A39D0C1D64F9723BED54594D28DC663AC7967DD931A1
+65b4e5 mov [rsp+13D90h],rax
+65b4ed xor r8d,r8d
+65b4f0 mov rdx,[rsp+13D90h]
+65b4f8 mov rcx,[rsp+2AE8h]
+65b500 call 000000018229D8D0h ;InitializeArray
+65b505 mov rcx,[rsp+2AF0h]
+65b50d call 0000000180003610h
+65b512 xor r8d,r8d
+65b515 mov rdx,[rsp+2AE8h]
+65b51d mov rcx,[rsp+2AF0h]
+65b525 call 0000000180656580h ;set_needAttrArr edx=0
+65b52a mov rax,[rsp+20h]
+65b52f mov [rsp+2AF8h],rax
+65b537 mov rax,[rsp+48h]
+65b53c mov [rsp+13D98h],rax
+65b544 mov rcx,[rsp+2AF8h]
+65b54c call 0000000180003610h
+65b551 mov r9,[183D9E288h]
+65b558 mov r8,[rsp+13D98h]
+65b560 mov edx,2C89h
+65b565 mov rcx,[rsp+2AF8h]
+65b56d call 0000000180004D90h
+65b572 mov rcx,[183D8ECE0h]
+65b579 call 00000001802EFC90h
+65b57e mov [rsp+2B00h],rax
+65b586 xor edx,edx
+65b588 mov rcx,[rsp+2B00h]
+65b590 call 00000001803FACD0h
+65b595 mov rax,[rsp+2B00h]
+65b59d mov [rsp+50h],rax
+65b5a2 mov rax,[rsp+50h]
+65b5a7 mov [rsp+2B08h],rax
+65b5af mov rcx,[rsp+2B08h]
+65b5b7 call 0000000180003610h
+65b5bc xor r8d,r8d
+65b5bf mov edx,2C8Ah
+65b5c4 mov rcx,[rsp+2B08h]

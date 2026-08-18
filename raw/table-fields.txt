@@ -1,0 +1,346 @@
+
+=== .TAffix fields=16 ===
+  <id>k__BackingField  typeIndex=28986
+  <type>k__BackingField  typeIndex=28986
+  <minType>k__BackingField  typeIndex=28986
+  <index>k__BackingField  typeIndex=28986
+  <equipLevel>k__BackingField  typeIndex=28986
+  <weight>k__BackingField  typeIndex=28986
+  <quality>k__BackingField  typeIndex=28986
+  <effectType>k__BackingField  typeIndex=28986
+  <effectParam>k__BackingField  typeIndex=21428
+  <specialType>k__BackingField  typeIndex=28986
+  <levelRate>k__BackingField  typeIndex=21612
+  <signType>k__BackingField  typeIndex=28986
+  <reverseSign>k__BackingField  typeIndex=23306
+  <desType>k__BackingField  typeIndex=28986
+  <_des>k__BackingField  typeIndex=34584
+  <equipPartParam>k__BackingField  typeIndex=21997
+
+=== .TAffixQuality fields=9 ===
+  <id>k__BackingField  typeIndex=28986
+  <name>k__BackingField  typeIndex=34584
+  <minRate>k__BackingField  typeIndex=33848
+  <maxRate>k__BackingField  typeIndex=33848
+  <affixRectColor>k__BackingField  typeIndex=34584
+  <affixLevelColor>k__BackingField  typeIndex=34584
+  <affixColor>k__BackingField  typeIndex=34584
+  <runeAffixColor>k__BackingField  typeIndex=34584
+  <showLevel>k__BackingField  typeIndex=23306
+
+=== .TAttr fields=17 ===
+  <id>k__BackingField  typeIndex=28986
+  <_name>k__BackingField  typeIndex=34584
+  <showName>k__BackingField  typeIndex=34584
+  <type>k__BackingField  typeIndex=28986
+  <typeParam>k__BackingField  typeIndex=28986
+  <ownTypeArr>k__BackingField  typeIndex=21428
+  <minValue>k__BackingField  typeIndex=33848
+  <maxValue>k__BackingField  typeIndex=33848
+  <defaultValue>k__BackingField  typeIndex=33848
+  <showType>k__BackingField  typeIndex=28986
+  <constShow>k__BackingField  typeIndex=28986
+  <signType>k__BackingField  typeIndex=28986
+  <reverseSign>k__BackingField  typeIndex=23306
+  <valueType>k__BackingField  typeIndex=28986
+  <inheritType>k__BackingField  typeIndex=28986
+  <icon>k__BackingField  typeIndex=34584
+  <_des>k__BackingField  typeIndex=34584
+
+=== .TAttrLevel fields=4 ===
+  <id>k__BackingField  typeIndex=28986
+  <defence>k__BackingField  typeIndex=28986
+  <critValue>k__BackingField  typeIndex=28986
+  <dodgeValue>k__BackingField  typeIndex=28986
+
+=== .TAttrType fields=4 ===
+  <id>k__BackingField  typeIndex=28986
+  <name>k__BackingField  typeIndex=34584
+  <rect>k__BackingField  typeIndex=34584
+  <describe>k__BackingField  typeIndex=34584
+
+=== .TEquip fields=24 ===
+  <id>k__BackingField  typeIndex=28986
+  <_name>k__BackingField  typeIndex=34584
+  <part>k__BackingField  typeIndex=28986
+  <minType>k__BackingField  typeIndex=28986
+  <baseQuality>k__BackingField  typeIndex=28986
+  <index>k__BackingField  typeIndex=28986
+  <skinId>k__BackingField  typeIndex=28986
+  <boxLevel>k__BackingField  typeIndex=28986
+  <specialGet>k__BackingField  typeIndex=28986
+  <mainAttrRateArr>k__BackingField  typeIndex=21997
+  <baseAffix>k__BackingField  typeIndex=21428
+  <jobId>k__BackingField  typeIndex=28986
+  <chapId>k__BackingField  typeIndex=28986
+  <upMyth>k__BackingField  typeIndex=28986
+  <upLegendArr>k__BackingField  typeIndex=21428
+  <legendAffixCount>k__BackingField  typeIndex=28986
+  <legendAffixArr>k__BackingField  typeIndex=21997
+  <upSetsArr>k__BackingField  typeIndex=21428
+  <setsId>k__BackingField  typeIndex=28986
+  <uniqueSkillAffix>k__BackingField  typeIndex=28986
+  <icon>k__BackingField  typeIndex=34584
+  <_des>k__BackingField  typeIndex=34584
+  <hideSlotStr>k__BackingField  typeIndex=34584
+  <needAttrArr>k__BackingField  typeIndex=21997
+
+=== .TEquipAttr fields=7 ===
+  <id>k__BackingField  typeIndex=28986
+  <_name>k__BackingField  typeIndex=34584
+  <minValue>k__BackingField  typeIndex=33848
+  <maxValue>k__BackingField  typeIndex=33848
+  <defaultValue>k__BackingField  typeIndex=33848
+  <battleAttrId>k__BackingField  typeIndex=28986
+  <des>k__BackingField  typeIndex=34584
+
+=== .TEquipCorrupt fields=3 ===
+  <id>k__BackingField  typeIndex=28986
+  <index>k__BackingField  typeIndex=28986
+  <_des>k__BackingField  typeIndex=34584
+
+=== .TEquipField fields=4 ===
+  <id>k__BackingField  typeIndex=28986
+  <name>k__BackingField  typeIndex=34584
+  <part>k__BackingField  typeIndex=28986
+  <des>k__BackingField  typeIndex=34584
+
+=== .TEquipFilter fields=6 ===
+  <id>k__BackingField  typeIndex=28986
+  <_name>k__BackingField  typeIndex=34584
+  <quality>k__BackingField  typeIndex=28986
+  <index>k__BackingField  typeIndex=28986
+  <typeParam>k__BackingField  typeIndex=21428
+  <_des>k__BackingField  typeIndex=34584
+
+=== .TEquipFilterSuggest fields=2 ===
+  <id>k__BackingField  typeIndex=28986
+  <_suggsetJson>k__BackingField  typeIndex=34584
+
+=== .TEquipForge fields=4 ===
+  <id>k__BackingField  typeIndex=28986
+  <priceRate>k__BackingField  typeIndex=33848
+  <runeQuality>k__BackingField  typeIndex=28986
+  <runeCount>k__BackingField  typeIndex=28986
+
+=== .TEquipLevel fields=12 ===
+  <id>k__BackingField  typeIndex=28986
+  <powerUp>k__BackingField  typeIndex=33848
+  <affixMaxLevel>k__BackingField  typeIndex=28986
+  <wearLevel>k__BackingField  typeIndex=28986
+  <priceRate>k__BackingField  typeIndex=33848
+  <forgePrice>k__BackingField  typeIndex=28986
+  <inlayPrice>k__BackingField  typeIndex=28986
+  <refinePrice>k__BackingField  typeIndex=28986
+  <corruptPrice>k__BackingField  typeIndex=28986
+  <inlayRuneQuality>k__BackingField  typeIndex=28986
+  <refineRuneQuality>k__BackingField  typeIndex=28986
+  <refineRuneCount>k__BackingField  typeIndex=28986
+
+=== .TEquipPart fields=8 ===
+  <id>k__BackingField  typeIndex=28986
+  <_name>k__BackingField  typeIndex=34584
+  <mainMinValue>k__BackingField  typeIndex=28986
+  <mainMaxValue>k__BackingField  typeIndex=28986
+  <price>k__BackingField  typeIndex=28986
+  <weight>k__BackingField  typeIndex=28986
+  <skinId>k__BackingField  typeIndex=28986
+  <icon>k__BackingField  typeIndex=34584
+
+=== .TEquipQuality fields=25 ===
+  <id>k__BackingField  typeIndex=28986
+  <_name>k__BackingField  typeIndex=34584
+  <tipImg>k__BackingField  typeIndex=34584
+  <infoRect>k__BackingField  typeIndex=34584
+  <storeQualityImg>k__BackingField  typeIndex=34584
+  <equipTitle>k__BackingField  typeIndex=34584
+  <equipRectColor>k__BackingField  typeIndex=34584
+  <equipBackColor>k__BackingField  typeIndex=34584
+  <equipNameColor>k__BackingField  typeIndex=34584
+  <markTip>k__BackingField  typeIndex=23306
+  <fineAffixCount>k__BackingField  typeIndex=28986
+  <rareAffixCount>k__BackingField  typeIndex=28986
+  <slotCountArr>k__BackingField  typeIndex=21997
+  <forgeSlotCountArr>k__BackingField  typeIndex=21997
+  <buyPriceRate>k__BackingField  typeIndex=33848
+  <sellPriceRate>k__BackingField  typeIndex=33848
+  <corruptPriceRate>k__BackingField  typeIndex=28986
+  <trashWeight>k__BackingField  typeIndex=28986
+  <isCodex>k__BackingField  typeIndex=23306
+  <codexOrder>k__BackingField  typeIndex=28986
+  <codexOpen>k__BackingField  typeIndex=23306
+  <awarValue>k__BackingField  typeIndex=28986
+  <isStore>k__BackingField  typeIndex=23306
+  <corrupArr>k__BackingField  typeIndex=21428
+  <des>k__BackingField  typeIndex=34584
+
+=== .TEquipSets fields=6 ===
+  <id>k__BackingField  typeIndex=28986
+  <jobId>k__BackingField  typeIndex=28986
+  <index>k__BackingField  typeIndex=28986
+  <_name>k__BackingField  typeIndex=34584
+  <affixStr>k__BackingField  typeIndex=34584
+  <des>k__BackingField  typeIndex=34584
+
+=== .TEquipSetsEffect fields=6 ===
+  <id>k__BackingField  typeIndex=28986
+  <sesId>k__BackingField  typeIndex=28986
+  <index>k__BackingField  typeIndex=28986
+  <abilityId>k__BackingField  typeIndex=28986
+  <abilityParam>k__BackingField  typeIndex=21428
+  <_des>k__BackingField  typeIndex=34584
+
+=== .TItem fields=6 ===
+  <id>k__BackingField  typeIndex=28986
+  <name>k__BackingField  typeIndex=34584
+  <prefab>k__BackingField  typeIndex=34584
+  <isStack>k__BackingField  typeIndex=23306
+  <isSell>k__BackingField  typeIndex=23306
+  <des>k__BackingField  typeIndex=34584
+
+=== .TItemQuality fields=7 ===
+  <id>k__BackingField  typeIndex=28986
+  <_name>k__BackingField  typeIndex=34584
+  <itemRect>k__BackingField  typeIndex=34584
+  <getAudio>k__BackingField  typeIndex=34584
+  <weight>k__BackingField  typeIndex=28986
+  <omenBoneRate>k__BackingField  typeIndex=33848
+  <des>k__BackingField  typeIndex=34584
+
+=== .TLanguage fields=3 ===
+  <id>k__BackingField  typeIndex=28986
+  <name>k__BackingField  typeIndex=34584
+  <shortName>k__BackingField  typeIndex=34584
+
+=== .TLanguage_MultiLang fields=4 ===
+  <template>k__BackingField  typeIndex=34584
+  <cn>k__BackingField  typeIndex=34584
+  <en>k__BackingField  typeIndex=34584
+  <tc>k__BackingField  typeIndex=34584
+
+=== .TLanguage_MultiLang_before_fix_20260706_212116 fields=4 ===
+  <template>k__BackingField  typeIndex=34584
+  <cn>k__BackingField  typeIndex=34584
+  <en>k__BackingField  typeIndex=34584
+  <tc>k__BackingField  typeIndex=34584
+
+=== .TRune fields=9 ===
+  <id>k__BackingField  typeIndex=28986
+  <_name>k__BackingField  typeIndex=34584
+  <name_en>k__BackingField  typeIndex=34584
+  <type>k__BackingField  typeIndex=28986
+  <baseQuality>k__BackingField  typeIndex=28986
+  <index>k__BackingField  typeIndex=28986
+  <dropLevel>k__BackingField  typeIndex=28986
+  <icon>k__BackingField  typeIndex=34584
+  <affixArr>k__BackingField  typeIndex=21428
+
+=== .TRuneAffix fields=10 ===
+  <id>k__BackingField  typeIndex=28986
+  <type>k__BackingField  typeIndex=28986
+  <typeParam>k__BackingField  typeIndex=21428
+  <minType>k__BackingField  typeIndex=28986
+  <index>k__BackingField  typeIndex=28986
+  <quality>k__BackingField  typeIndex=28986
+  <weight>k__BackingField  typeIndex=28986
+  <minValue>k__BackingField  typeIndex=28986
+  <maxValue>k__BackingField  typeIndex=28986
+  <describe>k__BackingField  typeIndex=34584
+
+=== .TRuneQuality fields=13 ===
+  <id>k__BackingField  typeIndex=28986
+  <_name>k__BackingField  typeIndex=34584
+  <name_en>k__BackingField  typeIndex=34584
+  <atkSlotImg>k__BackingField  typeIndex=34584
+  <defSlotImg>k__BackingField  typeIndex=34584
+  <atkMiniSlotImg>k__BackingField  typeIndex=34584
+  <defMiniSlotImg>k__BackingField  typeIndex=34584
+  <qualityImg>k__BackingField  typeIndex=34584
+  <chooseImg>k__BackingField  typeIndex=34584
+  <weight>k__BackingField  typeIndex=28986
+  <skillLevelArr>k__BackingField  typeIndex=21428
+  <des>k__BackingField  typeIndex=34584
+  <textColor>k__BackingField  typeIndex=34584
+
+=== .TRunewords fields=4 ===
+  <id>k__BackingField  typeIndex=28986
+  <_name>k__BackingField  typeIndex=34584
+  <talentId>k__BackingField  typeIndex=28986
+  <runeArr>k__BackingField  typeIndex=21428
+
+=== .TSkill fields=9 ===
+  <id>k__BackingField  typeIndex=28986
+  <_name>k__BackingField  typeIndex=34584
+  <type>k__BackingField  typeIndex=28986
+  <job>k__BackingField  typeIndex=28986
+  <index>k__BackingField  typeIndex=28986
+  <castDis>k__BackingField  typeIndex=33848
+  <weaponArr>k__BackingField  typeIndex=21428
+  <infoId>k__BackingField  typeIndex=28986
+  <variantlInfoId>k__BackingField  typeIndex=28986
+
+=== .TSkillExplain fields=6 ===
+  <id>k__BackingField  typeIndex=28986
+  <type>k__BackingField  typeIndex=28986
+  <index>k__BackingField  typeIndex=28986
+  <typeParam>k__BackingField  typeIndex=21428
+  <_des>k__BackingField  typeIndex=34584
+  <_explain>k__BackingField  typeIndex=34584
+
+=== .TSkillInfo fields=10 ===
+  <id>k__BackingField  typeIndex=28986
+  <name>k__BackingField  typeIndex=34584
+  <actionId>k__BackingField  typeIndex=28986
+  <levelId>k__BackingField  typeIndex=28986
+  <otherParam>k__BackingField  typeIndex=21428
+  <tagArr>k__BackingField  typeIndex=21428
+  <castCondition>k__BackingField  typeIndex=34584
+  <keywordArr>k__BackingField  typeIndex=21997
+  <_des>k__BackingField  typeIndex=34584
+  <infoArr>k__BackingField  typeIndex=21428
+
+=== .TSkillLevel fields=3 ===
+  <id>k__BackingField  typeIndex=28986
+  <level>k__BackingField  typeIndex=28986
+  <attrArr>k__BackingField  typeIndex=22000
+
+=== .TSkillTag fields=2 ===
+  <id>k__BackingField  typeIndex=28986
+  <_name>k__BackingField  typeIndex=34584
+
+=== .TSkillType fields=4 ===
+  <id>k__BackingField  typeIndex=28986
+  <name>k__BackingField  typeIndex=34584
+  <prefab>k__BackingField  typeIndex=34584
+  <codexPrefab>k__BackingField  typeIndex=34584
+
+=== .TTalent fields=11 ===
+  <id>k__BackingField  typeIndex=28986
+  <jobId>k__BackingField  typeIndex=28986
+  <advancedId>k__BackingField  typeIndex=28986
+  <type>k__BackingField  typeIndex=28986
+  <miniType>k__BackingField  typeIndex=28986
+  <index>k__BackingField  typeIndex=28986
+  <floor>k__BackingField  typeIndex=28986
+  <name>k__BackingField  typeIndex=34584
+  <skillId>k__BackingField  typeIndex=28986
+  <masteryId>k__BackingField  typeIndex=28986
+  <icon>k__BackingField  typeIndex=34584
+
+=== .TTalentFloor fields=2 ===
+  <id>k__BackingField  typeIndex=28986
+  <heroLevel>k__BackingField  typeIndex=28986
+
+=== .TTalentPos fields=6 ===
+  <id>k__BackingField  typeIndex=28986
+  <jobId>k__BackingField  typeIndex=28986
+  <type>k__BackingField  typeIndex=28986
+  <index>k__BackingField  typeIndex=28986
+  <row>k__BackingField  typeIndex=28986
+  <col>k__BackingField  typeIndex=28986
+
+=== .TTalentType fields=4 ===
+  <id>k__BackingField  typeIndex=28986
+  <name>k__BackingField  typeIndex=34584
+  <prefab>k__BackingField  typeIndex=34584
+  <codexPrefab>k__BackingField  typeIndex=34584

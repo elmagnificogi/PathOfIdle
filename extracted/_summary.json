@@ -1,0 +1,97 @@
+{
+  "TAffixQuality": {
+    "count": 0,
+    "setters": 9,
+    "ms": 3
+  },
+  "TEquipPart": {
+    "count": 1,
+    "setters": 9,
+    "ms": 1
+  },
+  "TSkillTag": {
+    "count": 1,
+    "setters": 3,
+    "ms": 1
+  },
+  "TSkillType": {
+    "count": 0,
+    "setters": 4,
+    "ms": 0
+  },
+  "TKeyword": {
+    "count": 1,
+    "setters": 9,
+    "ms": 1
+  },
+  "TAffix": {
+    "count": 629,
+    "setters": 17,
+    "ms": 28
+  },
+  "TAttr": {
+    "count": 255,
+    "setters": 18,
+    "ms": 13
+  },
+  "TSkill": {
+    "count": 1,
+    "setters": 10,
+    "ms": 2
+  },
+  "TSkillExplain": {
+    "count": 291,
+    "setters": 7,
+    "ms": 4
+  },
+  "TSkillInfo": {
+    "count": 195,
+    "setters": 11,
+    "ms": 6
+  },
+  "TSkillLevel": {
+    "count": 1103,
+    "setters": 3,
+    "ms": 10
+  },
+  "TEquipQuality": {
+    "count": 1,
+    "setters": 26,
+    "ms": 1
+  },
+  "TEquipSets": {
+    "count": 1,
+    "setters": 7,
+    "ms": 1
+  },
+  "TEquipSetsEffect": {
+    "count": 1,
+    "setters": 7,
+    "ms": 0
+  },
+  "TRuneAffix": {
+    "count": 0,
+    "setters": 10,
+    "ms": 2
+  },
+  "TTalent": {
+    "count": 1,
+    "setters": 11,
+    "ms": 1
+  },
+  "THeroJob": {
+    "count": 1,
+    "setters": 14,
+    "ms": 1
+  },
+  "TEquip": {
+    "count": 315,
+    "setters": 25,
+    "ms": 16
+  },
+  "TLanguage_MultiLang": {
+    "count": 4817,
+    "setters": 4,
+    "ms": 78
+  }
+}

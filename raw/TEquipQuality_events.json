@@ -1,0 +1,1734 @@
+[
+  {
+    "ip": "70f83e",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f84a",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f856",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f862",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f86e",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f87a",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f886",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f892",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f89e",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f8aa",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f8b6",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f8c2",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f8ce",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f8da",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f8e6",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f8f2",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f8fe",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f90a",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f916",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f922",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f92e",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f93a",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f946",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f952",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f95e",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f96a",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f976",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f982",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f98e",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f99a",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f9a6",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f9b2",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f9be",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f9ca",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f9d6",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f9e2",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f9ee",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70f9fa",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fa06",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fa12",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fa1e",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fa2a",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fa36",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fa42",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fa4e",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fa5a",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fa66",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fa72",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fa7e",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fa8a",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fa96",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70faa2",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70faae",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70faba",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fac6",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fad2",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fade",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70faea",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70faf6",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fb02",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fb0e",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fb1a",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fb26",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fb32",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fb3e",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fb4a",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fb56",
+    "kind": "call",
+    "t": "180383950",
+    "name": "?"
+  },
+  {
+    "ip": "70fb73",
+    "kind": "call",
+    "t": "1802efc90",
+    "name": "?"
+  },
+  {
+    "ip": "70fb85",
+    "kind": "call",
+    "t": "181a465e0",
+    "name": "System.Collections.Generic.Dictionary<int, DynamicHeightVirtualizationController.ContentHeightCacheInfo<object>>$$.ctor"
+  },
+  {
+    "ip": "70fb91",
+    "kind": "call",
+    "t": "1802efc90",
+    "name": "?"
+  },
+  {
+    "ip": "70fb9e",
+    "kind": "set",
+    "name": "name",
+    "str": "#061718",
+    "edx": 0
+  },
+  {
+    "ip": "70fbb7",
+    "kind": "rdx=str",
+    "str": "普通"
+  },
+  {
+    "ip": "70fbc2",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fbc7",
+    "kind": "rdx=str",
+    "str": "heroQualityJob_1"
+  },
+  {
+    "ip": "70fbd6",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fbdb",
+    "kind": "rdx=str",
+    "str": "equipRect_0"
+  },
+  {
+    "ip": "70fbea",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fbef",
+    "kind": "rdx=str",
+    "str": ""
+  },
+  {
+    "ip": "70fbfe",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fc03",
+    "kind": "rdx=str",
+    "str": "equipTitle_1"
+  },
+  {
+    "ip": "70fc12",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fc17",
+    "kind": "rdx=str",
+    "str": "#606160"
+  },
+  {
+    "ip": "70fc26",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fc2b",
+    "kind": "rdx=str",
+    "str": "#171717"
+  },
+  {
+    "ip": "70fc3a",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fc3f",
+    "kind": "rdx=str",
+    "str": "#A4A3A0"
+  },
+  {
+    "ip": "70fc4e",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fc7b",
+    "kind": "call",
+    "t": "180382cc0",
+    "name": "?"
+  },
+  {
+    "ip": "70fc90",
+    "kind": "call",
+    "t": "18229d8d0",
+    "name": "System.Runtime.CompilerServices.RuntimeHelpers$$InitializeArray"
+  },
+  {
+    "ip": "70fca0",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fcc3",
+    "kind": "call",
+    "t": "180382cc0",
+    "name": "?"
+  },
+  {
+    "ip": "70fcd8",
+    "kind": "call",
+    "t": "18229d8d0",
+    "name": "System.Runtime.CompilerServices.RuntimeHelpers$$InitializeArray"
+  },
+  {
+    "ip": "70fce8",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fcf4",
+    "kind": "edx=imm",
+    "v": 5
+  },
+  {
+    "ip": "70fd33",
+    "kind": "call",
+    "t": "180382d50",
+    "name": "?"
+  },
+  {
+    "ip": "70fd48",
+    "kind": "call",
+    "t": "18229d8d0",
+    "name": "System.Runtime.CompilerServices.RuntimeHelpers$$InitializeArray"
+  },
+  {
+    "ip": "70fd5e",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fd63",
+    "kind": "rdx=str",
+    "str": ""
+  },
+  {
+    "ip": "70fd78",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fd90",
+    "kind": "edx=imm",
+    "v": 1
+  },
+  {
+    "ip": "70fd98",
+    "kind": "call",
+    "t": "181a5a8b0",
+    "name": "System.Collections.Generic.Dictionary<int, object>$$set_Item"
+  },
+  {
+    "ip": "70fda4",
+    "kind": "call",
+    "t": "1802efc90",
+    "name": "?"
+  },
+  {
+    "ip": "70fdb1",
+    "kind": "set",
+    "name": "name",
+    "str": "",
+    "edx": 1
+  },
+  {
+    "ip": "70fdca",
+    "kind": "rdx=str",
+    "str": "精良"
+  },
+  {
+    "ip": "70fdd5",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fdda",
+    "kind": "rdx=str",
+    "str": "heroQualityJob_2"
+  },
+  {
+    "ip": "70fde9",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fdee",
+    "kind": "rdx=str",
+    "str": "equipRect_0"
+  },
+  {
+    "ip": "70fdfd",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fe02",
+    "kind": "rdx=str",
+    "str": ""
+  },
+  {
+    "ip": "70fe11",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fe16",
+    "kind": "rdx=str",
+    "str": "equipTitle_2"
+  },
+  {
+    "ip": "70fe25",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fe2a",
+    "kind": "rdx=str",
+    "str": "#234c95"
+  },
+  {
+    "ip": "70fe39",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fe3e",
+    "kind": "rdx=str",
+    "str": "#000f1f"
+  },
+  {
+    "ip": "70fe4d",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fe52",
+    "kind": "rdx=str",
+    "str": "#2B6FFF"
+  },
+  {
+    "ip": "70fe61",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fe90",
+    "kind": "call",
+    "t": "180382cc0",
+    "name": "?"
+  },
+  {
+    "ip": "70fea5",
+    "kind": "call",
+    "t": "18229d8d0",
+    "name": "System.Runtime.CompilerServices.RuntimeHelpers$$InitializeArray"
+  },
+  {
+    "ip": "70feb5",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70fed8",
+    "kind": "call",
+    "t": "180382cc0",
+    "name": "?"
+  },
+  {
+    "ip": "70feed",
+    "kind": "call",
+    "t": "18229d8d0",
+    "name": "System.Runtime.CompilerServices.RuntimeHelpers$$InitializeArray"
+  },
+  {
+    "ip": "70fefd",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70ff09",
+    "kind": "edx=imm",
+    "v": 8
+  },
+  {
+    "ip": "70ff51",
+    "kind": "call",
+    "t": "180382d50",
+    "name": "?"
+  },
+  {
+    "ip": "70ff66",
+    "kind": "call",
+    "t": "18229d8d0",
+    "name": "System.Runtime.CompilerServices.RuntimeHelpers$$InitializeArray"
+  },
+  {
+    "ip": "70ff7c",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70ff81",
+    "kind": "rdx=str",
+    "str": ""
+  },
+  {
+    "ip": "70ff96",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70ffa5",
+    "kind": "edx=imm",
+    "v": 2
+  },
+  {
+    "ip": "70ffad",
+    "kind": "call",
+    "t": "181a5a8b0",
+    "name": "System.Collections.Generic.Dictionary<int, object>$$set_Item"
+  },
+  {
+    "ip": "70ffb9",
+    "kind": "call",
+    "t": "1802efc90",
+    "name": "?"
+  },
+  {
+    "ip": "70ffc6",
+    "kind": "set",
+    "name": "name",
+    "str": "",
+    "edx": 2
+  },
+  {
+    "ip": "70ffdf",
+    "kind": "rdx=str",
+    "str": "稀有"
+  },
+  {
+    "ip": "70ffea",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "70ffef",
+    "kind": "rdx=str",
+    "str": "heroQualityJob_3"
+  },
+  {
+    "ip": "70fffe",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710003",
+    "kind": "rdx=str",
+    "str": "equipRect_0"
+  },
+  {
+    "ip": "710012",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710017",
+    "kind": "rdx=str",
+    "str": ""
+  },
+  {
+    "ip": "710026",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "71002b",
+    "kind": "rdx=str",
+    "str": "equipTitle_3"
+  },
+  {
+    "ip": "71003a",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "71003f",
+    "kind": "rdx=str",
+    "str": "#9e7e25"
+  },
+  {
+    "ip": "71004e",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710053",
+    "kind": "rdx=str",
+    "str": "#1c1a00"
+  },
+  {
+    "ip": "710062",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710067",
+    "kind": "rdx=str",
+    "str": "#E5B426"
+  },
+  {
+    "ip": "710076",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710097",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7100a6",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7100b2",
+    "kind": "edx=imm",
+    "v": 11
+  },
+  {
+    "ip": "710102",
+    "kind": "call",
+    "t": "180382d50",
+    "name": "?"
+  },
+  {
+    "ip": "710117",
+    "kind": "call",
+    "t": "18229d8d0",
+    "name": "System.Runtime.CompilerServices.RuntimeHelpers$$InitializeArray"
+  },
+  {
+    "ip": "71012d",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710132",
+    "kind": "rdx=str",
+    "str": ""
+  },
+  {
+    "ip": "710147",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710156",
+    "kind": "edx=imm",
+    "v": 3
+  },
+  {
+    "ip": "71015e",
+    "kind": "call",
+    "t": "181a5a8b0",
+    "name": "System.Collections.Generic.Dictionary<int, object>$$set_Item"
+  },
+  {
+    "ip": "71016a",
+    "kind": "call",
+    "t": "1802efc90",
+    "name": "?"
+  },
+  {
+    "ip": "710177",
+    "kind": "set",
+    "name": "name",
+    "str": "",
+    "edx": 3
+  },
+  {
+    "ip": "710190",
+    "kind": "rdx=str",
+    "str": "传说"
+  },
+  {
+    "ip": "71019b",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7101a0",
+    "kind": "rdx=str",
+    "str": "heroQualityJob_4"
+  },
+  {
+    "ip": "7101af",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7101b4",
+    "kind": "rdx=str",
+    "str": "equipRect_0"
+  },
+  {
+    "ip": "7101c3",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7101c8",
+    "kind": "rdx=str",
+    "str": "storeQuality_4"
+  },
+  {
+    "ip": "7101d7",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7101dc",
+    "kind": "rdx=str",
+    "str": "equipTitle_4"
+  },
+  {
+    "ip": "7101eb",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7101f0",
+    "kind": "rdx=str",
+    "str": "#9f4309"
+  },
+  {
+    "ip": "7101ff",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710204",
+    "kind": "rdx=str",
+    "str": "#280f03"
+  },
+  {
+    "ip": "710213",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710218",
+    "kind": "rdx=str",
+    "str": "#D96016"
+  },
+  {
+    "ip": "710227",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710244",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710253",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "71025f",
+    "kind": "edx=imm",
+    "v": 8
+  },
+  {
+    "ip": "7102af",
+    "kind": "call",
+    "t": "180382d50",
+    "name": "?"
+  },
+  {
+    "ip": "7102c4",
+    "kind": "call",
+    "t": "18229d8d0",
+    "name": "System.Runtime.CompilerServices.RuntimeHelpers$$InitializeArray"
+  },
+  {
+    "ip": "7102da",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7102df",
+    "kind": "rdx=str",
+    "str": ""
+  },
+  {
+    "ip": "7102f4",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710303",
+    "kind": "edx=imm",
+    "v": 4
+  },
+  {
+    "ip": "71030b",
+    "kind": "call",
+    "t": "181a5a8b0",
+    "name": "System.Collections.Generic.Dictionary<int, object>$$set_Item"
+  },
+  {
+    "ip": "710317",
+    "kind": "call",
+    "t": "1802efc90",
+    "name": "?"
+  },
+  {
+    "ip": "710324",
+    "kind": "set",
+    "name": "name",
+    "str": "",
+    "edx": 4
+  },
+  {
+    "ip": "71033d",
+    "kind": "rdx=str",
+    "str": "神话"
+  },
+  {
+    "ip": "710348",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "71034d",
+    "kind": "rdx=str",
+    "str": "heroQualityJob_5"
+  },
+  {
+    "ip": "71035c",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710361",
+    "kind": "rdx=str",
+    "str": "equipRect_1"
+  },
+  {
+    "ip": "710370",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710375",
+    "kind": "rdx=str",
+    "str": "storeQuality_5"
+  },
+  {
+    "ip": "710384",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710389",
+    "kind": "rdx=str",
+    "str": "equipTitle_5"
+  },
+  {
+    "ip": "710398",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "71039d",
+    "kind": "rdx=str",
+    "str": "#a21920"
+  },
+  {
+    "ip": "7103ac",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7103b1",
+    "kind": "rdx=str",
+    "str": "#200309"
+  },
+  {
+    "ip": "7103c0",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7103c5",
+    "kind": "rdx=str",
+    "str": "#be212b"
+  },
+  {
+    "ip": "7103d4",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7103f1",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710400",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "71040c",
+    "kind": "edx=imm",
+    "v": 8
+  },
+  {
+    "ip": "710453",
+    "kind": "call",
+    "t": "180382d50",
+    "name": "?"
+  },
+  {
+    "ip": "710468",
+    "kind": "call",
+    "t": "18229d8d0",
+    "name": "System.Runtime.CompilerServices.RuntimeHelpers$$InitializeArray"
+  },
+  {
+    "ip": "71047e",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710483",
+    "kind": "rdx=str",
+    "str": ""
+  },
+  {
+    "ip": "710498",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7104a7",
+    "kind": "edx=imm",
+    "v": 5
+  },
+  {
+    "ip": "7104af",
+    "kind": "call",
+    "t": "181a5a8b0",
+    "name": "System.Collections.Generic.Dictionary<int, object>$$set_Item"
+  },
+  {
+    "ip": "7104bb",
+    "kind": "call",
+    "t": "1802efc90",
+    "name": "?"
+  },
+  {
+    "ip": "7104c8",
+    "kind": "set",
+    "name": "name",
+    "str": "",
+    "edx": 5
+  },
+  {
+    "ip": "7104e1",
+    "kind": "rdx=str",
+    "str": "套装"
+  },
+  {
+    "ip": "7104ec",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7104f1",
+    "kind": "rdx=str",
+    "str": "heroQualityJob_6"
+  },
+  {
+    "ip": "710500",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710505",
+    "kind": "rdx=str",
+    "str": "equipRect_0"
+  },
+  {
+    "ip": "710514",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710519",
+    "kind": "rdx=str",
+    "str": "storeQuality_6"
+  },
+  {
+    "ip": "710528",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "71052d",
+    "kind": "rdx=str",
+    "str": "equipTitle_6"
+  },
+  {
+    "ip": "71053c",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710541",
+    "kind": "rdx=str",
+    "str": "#3f6124"
+  },
+  {
+    "ip": "710550",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710555",
+    "kind": "rdx=str",
+    "str": "#131c00"
+  },
+  {
+    "ip": "710564",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710569",
+    "kind": "rdx=str",
+    "str": "#8DC025"
+  },
+  {
+    "ip": "710578",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710599",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7105a8",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7105b4",
+    "kind": "edx=imm",
+    "v": 11
+  },
+  {
+    "ip": "710604",
+    "kind": "call",
+    "t": "180382d50",
+    "name": "?"
+  },
+  {
+    "ip": "710619",
+    "kind": "call",
+    "t": "18229d8d0",
+    "name": "System.Runtime.CompilerServices.RuntimeHelpers$$InitializeArray"
+  },
+  {
+    "ip": "71062f",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710634",
+    "kind": "rdx=str",
+    "str": ""
+  },
+  {
+    "ip": "710649",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710658",
+    "kind": "edx=imm",
+    "v": 6
+  },
+  {
+    "ip": "710660",
+    "kind": "call",
+    "t": "181a5a8b0",
+    "name": "System.Collections.Generic.Dictionary<int, object>$$set_Item"
+  },
+  {
+    "ip": "71066c",
+    "kind": "call",
+    "t": "1802efc90",
+    "name": "?"
+  },
+  {
+    "ip": "710679",
+    "kind": "set",
+    "name": "name",
+    "str": "",
+    "edx": 6
+  },
+  {
+    "ip": "710692",
+    "kind": "rdx=str",
+    "str": "魔法"
+  },
+  {
+    "ip": "71069d",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7106a2",
+    "kind": "rdx=str",
+    "str": ""
+  },
+  {
+    "ip": "7106b1",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7106b6",
+    "kind": "rdx=str",
+    "str": "equipRect_0"
+  },
+  {
+    "ip": "7106c5",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7106ca",
+    "kind": "rdx=str",
+    "str": ""
+  },
+  {
+    "ip": "7106d9",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7106de",
+    "kind": "rdx=str",
+    "str": "equipTitle_7"
+  },
+  {
+    "ip": "7106ed",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7106f2",
+    "kind": "rdx=str",
+    "str": "#7d2a9d"
+  },
+  {
+    "ip": "710701",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710706",
+    "kind": "rdx=str",
+    "str": "#19001C"
+  },
+  {
+    "ip": "710715",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "71071a",
+    "kind": "rdx=str",
+    "str": "#C13BE3"
+  },
+  {
+    "ip": "710729",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710740",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "71074f",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "71075b",
+    "kind": "edx=imm",
+    "v": 5
+  },
+  {
+    "ip": "71079a",
+    "kind": "call",
+    "t": "180382d50",
+    "name": "?"
+  },
+  {
+    "ip": "7107af",
+    "kind": "call",
+    "t": "18229d8d0",
+    "name": "System.Runtime.CompilerServices.RuntimeHelpers$$InitializeArray"
+  },
+  {
+    "ip": "7107c5",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7107ca",
+    "kind": "rdx=str",
+    "str": ""
+  },
+  {
+    "ip": "7107df",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7107ee",
+    "kind": "edx=imm",
+    "v": 7
+  },
+  {
+    "ip": "7107f6",
+    "kind": "call",
+    "t": "181a5a8b0",
+    "name": "System.Collections.Generic.Dictionary<int, object>$$set_Item"
+  },
+  {
+    "ip": "710802",
+    "kind": "call",
+    "t": "1802efc90",
+    "name": "?"
+  },
+  {
+    "ip": "71080f",
+    "kind": "set",
+    "name": "name",
+    "str": "",
+    "edx": 7
+  },
+  {
+    "ip": "710828",
+    "kind": "rdx=str",
+    "str": "独特"
+  },
+  {
+    "ip": "710833",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710838",
+    "kind": "rdx=str",
+    "str": ""
+  },
+  {
+    "ip": "710847",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "71084c",
+    "kind": "rdx=str",
+    "str": "equipRect_0"
+  },
+  {
+    "ip": "71085b",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710860",
+    "kind": "rdx=str",
+    "str": "storeQuality_8"
+  },
+  {
+    "ip": "71086f",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710874",
+    "kind": "rdx=str",
+    "str": "equipTitle_8"
+  },
+  {
+    "ip": "710883",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710888",
+    "kind": "rdx=str",
+    "str": "#1b7258"
+  },
+  {
+    "ip": "710897",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "71089c",
+    "kind": "rdx=str",
+    "str": "#061718"
+  },
+  {
+    "ip": "7108ab",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7108b0",
+    "kind": "rdx=str",
+    "str": "#1DC693"
+  },
+  {
+    "ip": "7108bf",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7108e0",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7108ef",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "7108fb",
+    "kind": "edx=imm",
+    "v": 11
+  },
+  {
+    "ip": "710942",
+    "kind": "call",
+    "t": "180382d50",
+    "name": "?"
+  },
+  {
+    "ip": "710957",
+    "kind": "call",
+    "t": "18229d8d0",
+    "name": "System.Runtime.CompilerServices.RuntimeHelpers$$InitializeArray"
+  },
+  {
+    "ip": "71096d",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710972",
+    "kind": "rdx=str",
+    "str": ""
+  },
+  {
+    "ip": "710987",
+    "kind": "call",
+    "t": "180382cd0",
+    "name": "?"
+  },
+  {
+    "ip": "710996",
+    "kind": "edx=imm",
+    "v": 8
+  },
+  {
+    "ip": "71099e",
+    "kind": "call",
+    "t": "181a5a8b0",
+    "name": "System.Collections.Generic.Dictionary<int, object>$$set_Item"
+  },
+  {
+    "ip": "7109be",
+    "kind": "call",
+    "t": "180383bb0",
+    "name": "?"
+  }
+]

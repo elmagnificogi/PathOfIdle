@@ -1,0 +1,155 @@
+[
+  {
+    "set": "id",
+    "edx": 11401,
+    "ip": "65af29"
+  },
+  {
+    "set": "_name",
+    "edx": 11401,
+    "ip": "65af5a"
+  },
+  {
+    "set": "part",
+    "edx": 1,
+    "ip": "65af89"
+  },
+  {
+    "set": "minType",
+    "edx": 1,
+    "ip": "65afb8"
+  },
+  {
+    "set": "baseQuality",
+    "edx": 4,
+    "ip": "65afe7"
+  },
+  {
+    "set": "index",
+    "edx": 1,
+    "ip": "65b016"
+  },
+  {
+    "set": "skinId",
+    "edx": 11401,
+    "ip": "65b045"
+  },
+  {
+    "set": "boxLevel",
+    "edx": 1,
+    "ip": "65b074"
+  },
+  {
+    "set": "specialGet",
+    "edx": 0,
+    "ip": "65b0a0"
+  },
+  {
+    "initArray": true,
+    "ip": "65b118"
+  },
+  {
+    "set": "mainAttrRateArr",
+    "edx": 0,
+    "ip": "65b13d"
+  },
+  {
+    "arrayNew": 2,
+    "ip": "65b15b"
+  },
+  {
+    "stelem": [
+      0,
+      10511
+    ]
+  },
+  {
+    "stelem": [
+      1,
+      1
+    ]
+  },
+  {
+    "set": "baseAffix",
+    "edx": 1,
+    "ip": "65b1ef"
+  },
+  {
+    "set": "jobId",
+    "edx": 0,
+    "ip": "65b21b"
+  },
+  {
+    "set": "chapId",
+    "edx": 1,
+    "ip": "65b24a"
+  },
+  {
+    "set": "upMyth",
+    "edx": 11501,
+    "ip": "65b279"
+  },
+  {
+    "set": "upLegendArr",
+    "edx": 0,
+    "ip": "65b2a5"
+  },
+  {
+    "set": "legendAffixCount",
+    "edx": 4,
+    "ip": "65b2d4"
+  },
+  {
+    "initArray": true,
+    "ip": "65b34c"
+  },
+  {
+    "set": "legendAffixArr",
+    "edx": 4,
+    "ip": "65b371"
+  },
+  {
+    "set": "upSetsArr",
+    "edx": 0,
+    "ip": "65b39d"
+  },
+  {
+    "set": "setsId",
+    "edx": 0,
+    "ip": "65b3c9"
+  },
+  {
+    "set": "uniqueSkillAffix",
+    "edx": 0,
+    "ip": "65b3f5"
+  },
+  {
+    "set": "icon",
+    "edx": 0,
+    "ip": "65b426"
+  },
+  {
+    "set": "_des",
+    "edx": 0,
+    "ip": "65b457"
+  },
+  {
+    "set": "hideSlotStr",
+    "edx": 0,
+    "ip": "65b488"
+  },
+  {
+    "initArray": true,
+    "ip": "65b500"
+  },
+  {
+    "set": "needAttrArr",
+    "edx": 0,
+    "ip": "65b525"
+  },
+  {
+    "set": "id",
+    "edx": 11402,
+    "ip": "65b5cc"
+  }
+]

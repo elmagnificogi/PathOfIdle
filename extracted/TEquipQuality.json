@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "_name": "普通",
+    "equipRectColor": "#606160",
+    "equipBackColor": "#171717",
+    "equipNameColor": "#A4A3A0"
+  },
+  {
+    "id": 2,
+    "_name": "精良",
+    "equipRectColor": "#234c95",
+    "equipBackColor": "#000f1f",
+    "equipNameColor": "#2B6FFF"
+  },
+  {
+    "id": 3,
+    "_name": "稀有",
+    "equipRectColor": "#9e7e25",
+    "equipBackColor": "#1c1a00",
+    "equipNameColor": "#E5B426"
+  },
+  {
+    "id": 4,
+    "_name": "传说",
+    "equipRectColor": "#9f4309",
+    "equipBackColor": "#280f03",
+    "equipNameColor": "#D96016"
+  },
+  {
+    "id": 5,
+    "_name": "神话",
+    "equipRectColor": "#a21920",
+    "equipBackColor": "#200309",
+    "equipNameColor": "#be212b"
+  },
+  {
+    "id": 6,
+    "_name": "套装",
+    "equipRectColor": "#3f6124",
+    "equipBackColor": "#131c00",
+    "equipNameColor": "#8DC025"
+  },
+  {
+    "id": 7,
+    "_name": "魔法",
+    "equipRectColor": "#7d2a9d",
+    "equipBackColor": "#19001C",
+    "equipNameColor": "#C13BE3"
+  },
+  {
+    "id": 8,
+    "_name": "独特",
+    "equipRectColor": "#1b7258",
+    "equipBackColor": "#061718",
+    "equipNameColor": "#1DC693"
+  }
+]

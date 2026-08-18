@@ -1,0 +1,394 @@
+18056df20  mov [rsp+8],rbx
+18056df25  push rdi
+18056df26  sub rsp,0x20
+18056df2a  cmp byte [rel 0x183F98426],0
+18056df31  jne near 0x000000018056E0CA
+18056df37  lea rcx,[rel 0x183D95288]
+18056df3e  call 0x0000000180383950
+18056df43  lea rcx,[rel 0x183D95488]
+18056df4a  call 0x0000000180383950
+18056df4f  lea rcx,[rel 0x183D1A7F8]
+18056df56  call 0x0000000180383950
+18056df5b  lea rcx,[rel 0x183D8C2E0]
+18056df62  call 0x0000000180383950
+18056df67  lea rcx,[rel 0x183D56560]
+18056df6e  call 0x0000000180383950
+18056df73  lea rcx,[rel 0x183D8BD80]
+18056df7a  call 0x0000000180383950
+18056df7f  lea rcx,[rel 0x183D77928]
+18056df86  call 0x0000000180383950
+18056df8b  lea rcx,[rel 0x183D32218]
+18056df92  call 0x0000000180383950
+18056df97  lea rcx,[rel 0x183D78428]
+18056df9e  call 0x0000000180383950
+18056dfa3  lea rcx,[rel 0x183D78C28]
+18056dfaa  call 0x0000000180383950
+18056dfaf  lea rcx,[rel 0x183D76B28]
+18056dfb6  call 0x0000000180383950
+18056dfbb  lea rcx,[rel 0x183D79228]
+18056dfc2  call 0x0000000180383950
+18056dfc7  lea rcx,[rel 0x183D76728]
+18056dfce  call 0x0000000180383950
+18056dfd3  lea rcx,[rel 0x183D78A28]
+18056dfda  call 0x0000000180383950
+18056dfdf  lea rcx,[rel 0x183D1FA98]
+18056dfe6  call 0x0000000180383950
+18056dfeb  lea rcx,[rel 0x183D76C28]
+18056dff2  call 0x0000000180383950
+18056dff7  lea rcx,[rel 0x183D78B28]
+18056dffe  call 0x0000000180383950
+18056e003  lea rcx,[rel 0x183D77828]
+18056e00a  call 0x0000000180383950
+18056e00f  lea rcx,[rel 0x183D76928]
+18056e016  call 0x0000000180383950
+18056e01b  lea rcx,[rel 0x183D75D28]
+18056e022  call 0x0000000180383950
+18056e027  lea rcx,[rel 0x183D77328]
+18056e02e  call 0x0000000180383950
+18056e033  lea rcx,[rel 0x183DA2678]
+18056e03a  call 0x0000000180383950
+18056e03f  lea rcx,[rel 0x183D82698]
+18056e046  call 0x0000000180383950
+18056e04b  lea rcx,[rel 0x183D78628]
+18056e052  call 0x0000000180383950
+18056e057  lea rcx,[rel 0x183D33618]
+18056e05e  call 0x0000000180383950
+18056e063  lea rcx,[rel 0x183D76A28]
+18056e06a  call 0x0000000180383950
+18056e06f  lea rcx,[rel 0x183D78D28]
+18056e076  call 0x0000000180383950
+18056e07b  lea rcx,[rel 0x183D77628]
+18056e082  call 0x0000000180383950
+18056e087  lea rcx,[rel 0x183D78028]
+18056e08e  call 0x0000000180383950
+18056e093  lea rcx,[rel 0x183D77F28]
+18056e09a  call 0x0000000180383950
+18056e09f  lea rcx,[rel 0x183D77D28]
+18056e0a6  call 0x0000000180383950
+18056e0ab  lea rcx,[rel 0x183D51FC8]
+18056e0b2  call 0x0000000180383950
+18056e0b7  lea rcx,[rel 0x183D75A28]
+18056e0be  call 0x0000000180383950
+18056e0c3  mov byte [rel 0x183F98426],1
+18056e0ca  mov rcx,[rel 0x183D1A7F8]
+18056e0d1  call 0x00000001802EFC90
+18056e0d6  mov rdx,[rel 0x183D95288]
+18056e0dd  mov rcx,rax
+18056e0e0  mov rdi,rax
+18056e0e3  call 0x0000000181A465E0
+18056e0e8  mov rcx,[rel 0x183D8C2E0]
+18056e0ef  call 0x00000001802EFC90
+18056e0f4  xor edx,edx
+18056e0f6  mov rcx,rax
+18056e0f9  mov rbx,rax
+18056e0fc  call 0x00000001803E4CA0
+18056e101  test rbx,rbx
+18056e104  je near 0x000000018056E6AF
+18056e10a  mov dword [rbx+0x10],1
+18056e111  lea rcx,[rbx+0x18]
+18056e115  mov rdx,[rel 0x183D56560]
+18056e11c  mov [rbx+0x18],rdx
+18056e120  call 0x0000000180382CD0
+18056e125  mov dword [rbx+0x20],0x3F666666
+18056e12c  lea rcx,[rbx+0x28]
+18056e130  mov dword [rbx+0x24],0x3F8CCCCD
+18056e137  mov rdx,[rel 0x183D77328]
+18056e13e  mov [rbx+0x28],rdx
+18056e142  call 0x0000000180382CD0
+18056e147  mov rdx,[rel 0x183D77D28]
+18056e14e  lea rcx,[rbx+0x30]
+18056e152  mov [rbx+0x30],rdx
+18056e156  call 0x0000000180382CD0
+18056e15b  mov rdx,[rel 0x183D78B28]
+18056e162  lea rcx,[rbx+0x38]
+18056e166  mov [rbx+0x38],rdx
+18056e16a  call 0x0000000180382CD0
+18056e16f  mov rdx,[rel 0x183D78B28]
+18056e176  lea rcx,[rbx+0x40]
+18056e17a  mov [rbx+0x40],rdx
+18056e17e  call 0x0000000180382CD0
+18056e183  mov byte [rbx+0x48],1
+18056e187  test rdi,rdi
+18056e18a  je near 0x000000018056E6AF
+18056e190  mov r9,[rel 0x183D95488]
+18056e197  mov r8,rbx
+18056e19a  mov edx,1
+18056e19f  mov rcx,rdi
+18056e1a2  call 0x0000000181A5A8B0
+18056e1a7  mov rcx,[rel 0x183D8C2E0]
+18056e1ae  call 0x00000001802EFC90
+18056e1b3  xor edx,edx
+18056e1b5  mov rcx,rax
+18056e1b8  mov rbx,rax
+18056e1bb  call 0x00000001803E4CA0
+18056e1c0  test rbx,rbx
+18056e1c3  je near 0x000000018056E6AF
+18056e1c9  mov dword [rbx+0x10],2
+18056e1d0  lea rcx,[rbx+0x18]
+18056e1d4  mov rdx,[rel 0x183DA2678]
+18056e1db  mov [rbx+0x18],rdx
+18056e1df  call 0x0000000180382CD0
+18056e1e4  mov dword [rbx+0x20],0x3F666666
+18056e1eb  lea rcx,[rbx+0x28]
+18056e1ef  mov dword [rbx+0x24],0x3F99999A
+18056e1f6  mov rdx,[rel 0x183D75D28]
+18056e1fd  mov [rbx+0x28],rdx
+18056e201  call 0x0000000180382CD0
+18056e206  mov rdx,[rel 0x183D76B28]
+18056e20d  lea rcx,[rbx+0x30]
+18056e211  mov [rbx+0x30],rdx
+18056e215  call 0x0000000180382CD0
+18056e21a  mov rdx,[rel 0x183D78B28]
+18056e221  lea rcx,[rbx+0x38]
+18056e225  mov [rbx+0x38],rdx
+18056e229  call 0x0000000180382CD0
+18056e22e  mov rdx,[rel 0x183D78B28]
+18056e235  lea rcx,[rbx+0x40]
+18056e239  mov [rbx+0x40],rdx
+18056e23d  call 0x0000000180382CD0
+18056e242  mov byte [rbx+0x48],1
+18056e246  mov r8,rbx
+18056e249  mov r9,[rel 0x183D95488]
+18056e250  mov edx,2
+18056e255  mov rcx,rdi
+18056e258  call 0x0000000181A5A8B0
+18056e25d  mov rcx,[rel 0x183D8C2E0]
+18056e264  call 0x00000001802EFC90
+18056e269  xor edx,edx
+18056e26b  mov rcx,rax
+18056e26e  mov rbx,rax
+18056e271  call 0x00000001803E4CA0
+18056e276  test rbx,rbx
+18056e279  je near 0x000000018056E6AF
+18056e27f  mov dword [rbx+0x10],3
+18056e286  lea rcx,[rbx+0x18]
+18056e28a  mov rdx,[rel 0x183D8BD80]
+18056e291  mov [rbx+0x18],rdx
+18056e295  call 0x0000000180382CD0
+18056e29a  mov dword [rbx+0x20],0x3F333333
+18056e2a1  lea rcx,[rbx+0x28]
+18056e2a5  mov dword [rbx+0x24],0x3F800000
+18056e2ac  mov rdx,[rel 0x183D77928]
+18056e2b3  mov [rbx+0x28],rdx
+18056e2b7  call 0x0000000180382CD0
+18056e2bc  mov rdx,[rel 0x183D78628]
+18056e2c3  lea rcx,[rbx+0x30]
+18056e2c7  mov [rbx+0x30],rdx
+18056e2cb  call 0x0000000180382CD0
+18056e2d0  mov rdx,[rel 0x183D78B28]
+18056e2d7  lea rcx,[rbx+0x38]
+18056e2db  mov [rbx+0x38],rdx
+18056e2df  call 0x0000000180382CD0
+18056e2e4  mov rdx,[rel 0x183D78B28]
+18056e2eb  lea rcx,[rbx+0x40]
+18056e2ef  mov [rbx+0x40],rdx
+18056e2f3  call 0x0000000180382CD0
+18056e2f8  mov byte [rbx+0x48],1
+18056e2fc  mov r8,rbx
+18056e2ff  mov r9,[rel 0x183D95488]
+18056e306  mov edx,3
+18056e30b  mov rcx,rdi
+18056e30e  call 0x0000000181A5A8B0
+18056e313  mov rcx,[rel 0x183D8C2E0]
+18056e31a  call 0x00000001802EFC90
+18056e31f  xor edx,edx
+18056e321  mov rcx,rax
+18056e324  mov rbx,rax
+18056e327  call 0x00000001803E4CA0
+18056e32c  test rbx,rbx
+18056e32f  je near 0x000000018056E6AF
+18056e335  mov dword [rbx+0x10],4
+18056e33c  lea rcx,[rbx+0x18]
+18056e340  mov rdx,[rel 0x183D32218]
+18056e347  mov [rbx+0x18],rdx
+18056e34b  call 0x0000000180382CD0
+18056e350  mov dword [rbx+0x20],0x3F59999A
+18056e357  lea rcx,[rbx+0x28]
+18056e35b  mov dword [rbx+0x24],0x3F933333
+18056e362  mov rdx,[rel 0x183D77F28]
+18056e369  mov [rbx+0x28],rdx
+18056e36d  call 0x0000000180382CD0
+18056e372  mov rdx,[rel 0x183D78A28]
+18056e379  lea rcx,[rbx+0x30]
+18056e37d  mov [rbx+0x30],rdx
+18056e381  call 0x0000000180382CD0
+18056e386  mov rdx,[rel 0x183D79228]
+18056e38d  lea rcx,[rbx+0x38]
+18056e391  mov [rbx+0x38],rdx
+18056e395  call 0x0000000180382CD0
+18056e39a  mov rdx,[rel 0x183D78B28]
+18056e3a1  lea rcx,[rbx+0x40]
+18056e3a5  mov [rbx+0x40],rdx
+18056e3a9  call 0x0000000180382CD0
+18056e3ae  mov byte [rbx+0x48],0
+18056e3b2  mov r8,rbx
+18056e3b5  mov r9,[rel 0x183D95488]
+18056e3bc  mov edx,4
+18056e3c1  mov rcx,rdi
+18056e3c4  call 0x0000000181A5A8B0
+18056e3c9  mov rcx,[rel 0x183D8C2E0]
+18056e3d0  call 0x00000001802EFC90
+18056e3d5  xor edx,edx
+18056e3d7  mov rcx,rax
+18056e3da  mov rbx,rax
+18056e3dd  call 0x00000001803E4CA0
+18056e3e2  test rbx,rbx
+18056e3e5  je near 0x000000018056E6AF
+18056e3eb  mov dword [rbx+0x10],5
+18056e3f2  lea rcx,[rbx+0x18]
+18056e3f6  mov rdx,[rel 0x183D82698]
+18056e3fd  mov [rbx+0x18],rdx
+18056e401  call 0x0000000180382CD0
+18056e406  mov dword [rbx+0x20],0x3F59999A
+18056e40d  lea rcx,[rbx+0x28]
+18056e411  mov dword [rbx+0x24],0x3F933333
+18056e418  mov rdx,[rel 0x183D77828]
+18056e41f  mov [rbx+0x28],rdx
+18056e423  call 0x0000000180382CD0
+18056e428  mov rdx,[rel 0x183D78428]
+18056e42f  lea rcx,[rbx+0x30]
+18056e433  mov [rbx+0x30],rdx
+18056e437  call 0x0000000180382CD0
+18056e43c  mov rdx,[rel 0x183D78C28]
+18056e443  lea rcx,[rbx+0x38]
+18056e447  mov [rbx+0x38],rdx
+18056e44b  call 0x0000000180382CD0
+18056e450  mov rdx,[rel 0x183D78B28]
+18056e457  lea rcx,[rbx+0x40]
+18056e45b  mov [rbx+0x40],rdx
+18056e45f  call 0x0000000180382CD0
+18056e464  mov byte [rbx+0x48],1
+18056e468  mov r8,rbx
+18056e46b  mov r9,[rel 0x183D95488]
+18056e472  mov edx,5
+18056e477  mov rcx,rdi
+18056e47a  call 0x0000000181A5A8B0
+18056e47f  mov rcx,[rel 0x183D8C2E0]
+18056e486  call 0x00000001802EFC90
+18056e48b  xor edx,edx
+18056e48d  mov rcx,rax
+18056e490  mov rbx,rax
+18056e493  call 0x00000001803E4CA0
+18056e498  test rbx,rbx
+18056e49b  je near 0x000000018056E6AF
+18056e4a1  mov dword [rbx+0x10],6
+18056e4a8  lea rcx,[rbx+0x18]
+18056e4ac  mov rdx,[rel 0x183D33618]
+18056e4b3  mov [rbx+0x18],rdx
+18056e4b7  call 0x0000000180382CD0
+18056e4bc  mov dword [rbx+0x20],0x3F59999A
+18056e4c3  lea rcx,[rbx+0x28]
+18056e4c7  mov dword [rbx+0x24],0x3F933333
+18056e4ce  mov rdx,[rel 0x183D75A28]
+18056e4d5  mov [rbx+0x28],rdx
+18056e4d9  call 0x0000000180382CD0
+18056e4de  mov rdx,[rel 0x183D76928]
+18056e4e5  lea rcx,[rbx+0x30]
+18056e4e9  mov [rbx+0x30],rdx
+18056e4ed  call 0x0000000180382CD0
+18056e4f2  mov rdx,[rel 0x183D78B28]
+18056e4f9  lea rcx,[rbx+0x38]
+18056e4fd  mov [rbx+0x38],rdx
+18056e501  call 0x0000000180382CD0
+18056e506  mov rdx,[rel 0x183D78B28]
+18056e50d  lea rcx,[rbx+0x40]
+18056e511  mov [rbx+0x40],rdx
+18056e515  call 0x0000000180382CD0
+18056e51a  mov byte [rbx+0x48],0
+18056e51e  mov r8,rbx
+18056e521  mov r9,[rel 0x183D95488]
+18056e528  mov edx,6
+18056e52d  mov rcx,rdi
+18056e530  call 0x0000000181A5A8B0
+18056e535  mov rcx,[rel 0x183D8C2E0]
+18056e53c  call 0x00000001802EFC90
+18056e541  xor edx,edx
+18056e543  mov rcx,rax
+18056e546  mov rbx,rax
+18056e549  call 0x00000001803E4CA0
+18056e54e  test rbx,rbx
+18056e551  je near 0x000000018056E6AF
+18056e557  mov dword [rbx+0x10],7
+18056e55e  lea rcx,[rbx+0x18]
+18056e562  mov rdx,[rel 0x183D1FA98]
+18056e569  mov [rbx+0x18],rdx
+18056e56d  call 0x0000000180382CD0
+18056e572  mov dword [rbx+0x20],0x3F4CCCCD
+18056e579  lea rcx,[rbx+0x28]
+18056e57d  mov dword [rbx+0x24],0x3F99999A
+18056e584  mov rdx,[rel 0x183D77628]
+18056e58b  mov [rbx+0x28],rdx
+18056e58f  call 0x0000000180382CD0
+18056e594  mov rdx,[rel 0x183D78028]
+18056e59b  lea rcx,[rbx+0x30]
+18056e59f  mov [rbx+0x30],rdx
+18056e5a3  call 0x0000000180382CD0
+18056e5a8  mov rdx,[rel 0x183D78D28]
+18056e5af  lea rcx,[rbx+0x38]
+18056e5b3  mov [rbx+0x38],rdx
+18056e5b7  call 0x0000000180382CD0
+18056e5bc  mov rdx,[rel 0x183D78B28]
+18056e5c3  lea rcx,[rbx+0x40]
+18056e5c7  mov [rbx+0x40],rdx
+18056e5cb  call 0x0000000180382CD0
+18056e5d0  mov byte [rbx+0x48],0
+18056e5d4  mov r8,rbx
+18056e5d7  mov r9,[rel 0x183D95488]
+18056e5de  mov edx,7
+18056e5e3  mov rcx,rdi
+18056e5e6  call 0x0000000181A5A8B0
+18056e5eb  mov rcx,[rel 0x183D8C2E0]
+18056e5f2  call 0x00000001802EFC90
+18056e5f7  xor edx,edx
+18056e5f9  mov rcx,rax
+18056e5fc  mov rbx,rax
+18056e5ff  call 0x00000001803E4CA0
+18056e604  test rbx,rbx
+18056e607  je near 0x000000018056E6AF
+18056e60d  mov dword [rbx+0x10],8
+18056e614  lea rcx,[rbx+0x18]
+18056e618  mov rdx,[rel 0x183D51FC8]
+18056e61f  mov [rbx+0x18],rdx
+18056e623  call 0x0000000180382CD0
+18056e628  mov dword [rbx+0x20],0x3F333333
+18056e62f  lea rcx,[rbx+0x28]
+18056e633  mov dword [rbx+0x24],0x3FA66666
+18056e63a  mov rdx,[rel 0x183D76A28]
+18056e641  mov [rbx+0x28],rdx
+18056e645  call 0x0000000180382CD0
+18056e64a  mov rdx,[rel 0x183D76C28]
+18056e651  lea rcx,[rbx+0x30]
+18056e655  mov [rbx+0x30],rdx
+18056e659  call 0x0000000180382CD0
+18056e65e  mov rdx,[rel 0x183D76728]
+18056e665  lea rcx,[rbx+0x38]
+18056e669  mov [rbx+0x38],rdx
+18056e66d  call 0x0000000180382CD0
+18056e672  mov rdx,[rel 0x183D78B28]
+18056e679  lea rcx,[rbx+0x40]
+18056e67d  mov [rbx+0x40],rdx
+18056e681  call 0x0000000180382CD0
+18056e686  mov byte [rbx+0x48],0
+18056e68a  mov r8,rbx
+18056e68d  mov r9,[rel 0x183D95488]
+18056e694  mov edx,8
+18056e699  mov rcx,rdi
+18056e69c  call 0x0000000181A5A8B0
+18056e6a1  mov rbx,[rsp+0x30]
+18056e6a6  mov rax,rdi
+18056e6a9  add rsp,0x20
+18056e6ad  pop rdi
+18056e6ae  ret
+18056e6af  call 0x0000000180383BB0
+18056e6b4  int3
+18056e6b5  int3
+18056e6b6  int3
+18056e6b7  int3
+18056e6b8  int3
+18056e6b9  int3
+18056e6ba  int3
+18056e6bb  int3
+18056e6bc  int3
+18056e6bd  int3
+18056e6be  int3
+18056e6bf  int3

@@ -1,0 +1,307 @@
+[
+  {
+    "set": "id",
+    "edx": 61402,
+    "ip": "6c0e1f",
+    "dims": []
+  },
+  {
+    "set": "_name",
+    "edx": 61402,
+    "ip": "6c0e53",
+    "dims": []
+  },
+  {
+    "set": "part",
+    "edx": 6,
+    "ip": "6c0e85",
+    "dims": []
+  },
+  {
+    "set": "minType",
+    "edx": 1,
+    "ip": "6c0eb7",
+    "dims": []
+  },
+  {
+    "set": "baseQuality",
+    "edx": 4,
+    "ip": "6c0ee9",
+    "dims": []
+  },
+  {
+    "set": "index",
+    "edx": 2,
+    "ip": "6c0f1b",
+    "dims": []
+  },
+  {
+    "set": "skinId",
+    "edx": 61402,
+    "ip": "6c0f4d",
+    "dims": []
+  },
+  {
+    "set": "boxLevel",
+    "edx": 1,
+    "ip": "6c0f7f",
+    "dims": []
+  },
+  {
+    "set": "specialGet",
+    "edx": 0,
+    "ip": "6c0fae",
+    "dims": []
+  },
+  {
+    "arrayCreate": true,
+    "dims": [
+      3,
+      2
+    ]
+  },
+  {
+    "field": "Field$<PrivateImplementationDetails>.5E57E78AEDB946AE3C4CDB5ABB51E6F50E18EE68233D7E69823C17C19F25136D",
+    "hash": "5E57E78AEDB946AE3C4CDB5ABB51E6F50E18EE68233D7E69823C17C19F25136D",
+    "addr": 64551768,
+    "tagged": "0x800007db"
+  },
+  {
+    "initArray": true,
+    "field": "Field$<PrivateImplementationDetails>.5E57E78AEDB946AE3C4CDB5ABB51E6F50E18EE68233D7E69823C17C19F25136D",
+    "dims": [
+      3,
+      2
+    ]
+  },
+  {
+    "set": "mainAttrRateArr",
+    "edx": 0,
+    "ip": "6c104e",
+    "dims": [
+      3,
+      2
+    ]
+  },
+  {
+    "arrayNew": 2
+  },
+  {
+    "stelem": [
+      0,
+      10671
+    ]
+  },
+  {
+    "stelem": [
+      1,
+      1
+    ]
+  },
+  {
+    "set": "baseAffix",
+    "edx": 1,
+    "ip": "6c1103",
+    "dims": [
+      3,
+      2
+    ]
+  },
+  {
+    "set": "jobId",
+    "edx": 0,
+    "ip": "6c1132",
+    "dims": [
+      3,
+      2
+    ]
+  },
+  {
+    "set": "chapId",
+    "edx": 1,
+    "ip": "6c1164",
+    "dims": [
+      3,
+      2
+    ]
+  },
+  {
+    "set": "upMyth",
+    "edx": 0,
+    "ip": "6c1193",
+    "dims": [
+      3,
+      2
+    ]
+  },
+  {
+    "set": "upLegendArr",
+    "edx": 0,
+    "ip": "6c11c2",
+    "dims": [
+      3,
+      2
+    ]
+  },
+  {
+    "set": "legendAffixCount",
+    "edx": 5,
+    "ip": "6c11f4",
+    "dims": [
+      3,
+      2
+    ]
+  },
+  {
+    "arrayCreate": true,
+    "dims": [
+      3,
+      2,
+      1,
+      2
+    ]
+  },
+  {
+    "set": "legendAffixArr",
+    "edx": 0,
+    "ip": "6c12ca",
+    "dims": [
+      3,
+      2,
+      1,
+      2
+    ]
+  },
+  {
+    "legendDims": [
+      3,
+      2,
+      1,
+      2
+    ],
+    "pendingField": {
+      "Address": 64551768,
+      "Name": "Field$<PrivateImplementationDetails>.5E57E78AEDB946AE3C4CDB5ABB51E6F50E18EE68233D7E69823C17C19F25136D",
+      "Signature": null
+    }
+  },
+  {
+    "set": "upSetsArr",
+    "edx": 0,
+    "ip": "6c12f9",
+    "dims": [
+      3,
+      2,
+      1,
+      2
+    ]
+  },
+  {
+    "set": "setsId",
+    "edx": 0,
+    "ip": "6c1328",
+    "dims": [
+      3,
+      2,
+      1,
+      2
+    ]
+  },
+  {
+    "set": "uniqueSkillAffix",
+    "edx": 0,
+    "ip": "6c1357",
+    "dims": [
+      3,
+      2,
+      1,
+      2
+    ]
+  },
+  {
+    "set": "icon",
+    "edx": 0,
+    "ip": "6c138b",
+    "dims": [
+      3,
+      2,
+      1,
+      2
+    ]
+  },
+  {
+    "set": "_des",
+    "edx": 0,
+    "ip": "6c13bf",
+    "dims": [
+      3,
+      2,
+      1,
+      2
+    ]
+  },
+  {
+    "set": "hideSlotStr",
+    "edx": 0,
+    "ip": "6c13f3",
+    "dims": [
+      3,
+      2,
+      1,
+      2
+    ]
+  },
+  {
+    "arrayCreate": true,
+    "dims": [
+      1,
+      2,
+      3,
+      2
+    ]
+  },
+  {
+    "field": "Field$<PrivateImplementationDetails>.1B310C6EA97D625AB9DF96E3173229EEF2D684D3FB67644D7B60297C0F6E7BCF",
+    "hash": "1B310C6EA97D625AB9DF96E3173229EEF2D684D3FB67644D7B60297C0F6E7BCF",
+    "addr": 64191096,
+    "tagged": "0x8000024d"
+  },
+  {
+    "initArray": true,
+    "field": "Field$<PrivateImplementationDetails>.1B310C6EA97D625AB9DF96E3173229EEF2D684D3FB67644D7B60297C0F6E7BCF",
+    "dims": [
+      3,
+      2,
+      1,
+      2,
+      3,
+      2
+    ]
+  },
+  {
+    "set": "needAttrArr",
+    "edx": 0,
+    "ip": "6c1493",
+    "dims": [
+      3,
+      2,
+      1,
+      2,
+      3,
+      2
+    ]
+  },
+  {
+    "set": "id",
+    "edx": 61403,
+    "ip": "6c1543",
+    "dims": [
+      3,
+      2,
+      1,
+      2,
+      3,
+      2
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+# 依赖
+tools/node_modules/
+
+# 发布包（node release.js 可再生成）
+dist/
+
+# Il2CppDumper 输出（体积大，游戏更新后必须重 dump）
+raw/il2cpp-dump/DummyDll/
+raw/il2cpp-dump/il2cpp.h
+raw/il2cpp-dump/dump.cs
+raw/il2cpp-dump/script.json
+raw/il2cpp-dump/stringliteral.json
+
+# 本地资源包
+tools/AssetStudio/
+*.zip
+
+# 系统
+.DS_Store
+Thumbs.db
+desktop.ini
