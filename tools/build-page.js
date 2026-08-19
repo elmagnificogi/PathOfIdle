@@ -1274,10 +1274,23 @@ const basics = [
       '技能（TTalent.type=1）和专精（type=2）扣的是同一池 talentRemainPoint。',
       '总点数 ≈ (英雄等级 - 1) + 品质.talentPoint + 赐福天赋点 blessTalentPoint。',
       '品质天赋点：普通 1 / 精良 2 / 稀有 3 / 传说 4 / 神话 5。',
-      '正式版英雄等级上限 100（TVersion），100 级神话人物、赐福为 0 时约 104 点。',
+      '正式版英雄等级上限 100（TVersion），100 级神话人物有 104 点基础预算；1.0.5 起赐福每 5 级固定再给 1 点、最多 6 点，因此满赐福上限为 110 点。',
       '单节点可加点上限 talentPointMaxLevel = 10（GetTalentLevelCap = 10 + 该节点 baseLevel）。未启迪节点 baseLevel=0，就是 10 级。',
       '百科专精卡按能力表最高档展示（常见到 15），那是词条档位，不是你能点的级数。组 Build 按 10 级算。',
       '洗点消耗 talentResetPointBlood = 100 血。符文之语相关占用 runewordsTalentCount = 6 格。',
+    ].join('\n'),
+  },
+  {
+    id: 'mutation',
+    title: '异化技能',
+    tags: ['异化', '异化技能', '传说人物', '神话人物', '晶化颅骨', '跨职业'],
+    des: [
+      '异化让人物把其他职业的技能放进自己的技能树；它不是启迪专精，也不是符文之语。',
+      '传说人物获得 1 项异化技能（游戏原文：随机其他职业技能）；神话品质再获得 1 项，因此神话人物合计 2 项。',
+      '两项异化技能不能重复，且不会从本职业技能池抽取。异化只改变技能来源，技能原有的武器需求、分类、消耗、冷却和释放优先级仍然生效。',
+      '异化技能与本职技能、专精共用 talentRemainPoint 点数池；做 104 点方案时必须把异化技能的投入一起扣除，不能当作免费满级技能。',
+      '晶化颅骨可以重新随机当前神选者的异化技能；目标 Build 需要的组合应先洗出来再按加点图投入。',
+      '与启迪的区别：异化给“其他职业技能”，启迪给“其他职业专精”。两者在游戏内都有独特外框。',
     ].join('\n'),
   },
   {
@@ -2429,6 +2442,11 @@ keys.forEach(k => {
 function pickFromHash() {
   const raw = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
   if (!raw) { showKey(keys[0] && keys[0].id); return; }
+  if (raw.startsWith('rule-')) {
+    if (keys[0]) showKey(keys[0].id);
+    history.replaceState(null, '', '#' + encodeURIComponent(raw));
+    return;
+  }
   const byId = keys.find(k => String(k.id) === raw);
   const byName = keys.find(k => k.name === raw);
   showKey((byId || byName || keys[0]).id);
@@ -2444,6 +2462,11 @@ document.getElementById('ruleList').innerHTML = (DATA.basics || []).map(x => {
     (tags ? '<div class="tags">' + tags + '</div>' : '') +
     '</div>';
 }).join('');
+{
+  const raw = decodeURIComponent((location.hash || '').replace(/^#/, '')).trim();
+  const target = raw.startsWith('rule-') ? document.getElementById(raw) : null;
+  if (target) requestAnimationFrame(() => target.scrollIntoView());
+}
 </script>
 </body>
 </html>`;

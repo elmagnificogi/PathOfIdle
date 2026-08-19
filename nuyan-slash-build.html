@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>怒焰斩 · 风暴血拳异化 Build</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0d1014;--panel:#151a20;--panel2:#1a2028;--line:#303843;--text:#e7e9ec;--muted:#9ca5b0;--red:#ee6c58;--gold:#e3b85b;--blue:#73b7ef;--green:#8dc025;--myth:#d83b49;--legend:#df8a26;--unique:#1dc693;--purple:#c28df1}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;line-height:1.6}button,input,select{font:inherit}a{color:#8fc7f5;text-decoration:none}.shell{width:min(1080px,calc(100% - 30px));margin:auto}header{border-bottom:1px solid var(--line);background:#11151a}.hero{padding:42px 0 30px}.eyebrow{color:var(--gold);font-size:13px;letter-spacing:.12em}.hero h1{margin:7px 0 12px;font-size:clamp(30px,5vw,50px);line-height:1.12}.lead{max-width:900px;margin:0;color:#c0c7cf;font-size:16px}.verdict{margin-top:20px;border-left:4px solid var(--red);background:#19191b;padding:14px 17px}.verdict b{color:#ff8d76}nav{border-top:1px solid #252c34}nav .shell{display:flex;gap:17px;flex-wrap:wrap;padding:11px 0}nav a{font-size:13px;color:#a9b2bc}main{padding:10px 0 68px}section{margin-top:38px;scroll-margin-top:14px}h2{font-size:26px;margin:0 0 13px}h3{font-size:18px;margin:0 0 8px}p{margin:7px 0}.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;gap:12px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{border:1px solid var(--line);background:var(--panel);padding:15px}.card.hot{border-color:#7b4339;background:#1b1718}.metric{font-size:27px;font-weight:760;line-height:1.15}.red{color:#ff816d}.gold{color:var(--gold)}.blue{color:var(--blue)}.label{color:var(--muted);font-size:11px;letter-spacing:.05em}.tag{display:inline-block;border:1px solid #4b5662;color:#c8d0d8;padding:1px 7px;margin:2px 4px 2px 0;font-size:11px}.tag.mutation{border-color:#795399;color:#d7a8ff}.tag.inspire{border-color:#9a7430;color:#f0ca78}.tag.safe{border-color:#4d6c32;color:#b8e37a}.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.flow article{position:relative;min-height:150px;border:1px solid var(--line);background:var(--panel2);padding:13px}.flow article:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:52px;z-index:2;color:var(--gold);font-size:21px}.flow b{display:block;margin-bottom:6px}.flow span{color:#afb7c0;font-size:12px}.formula{border:1px solid #3a4653;background:#101419;color:#cbd7e3;padding:12px 14px;margin-top:12px;font-family:Consolas,ui-monospace,monospace;overflow:auto}.callout{border:1px solid #66542f;background:#1a180f;color:#d9cca2;padding:14px}.compare{width:100%;border-collapse:collapse;background:var(--panel);font-size:13px}.compare th,.compare td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}.compare th{background:#1b2128;color:#d4dae0}.compare td{color:#b9c1c9}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0}.tab{border:1px solid var(--line);background:#12171d;color:#b9c1ca;padding:7px 12px;cursor:pointer}.tab.active{border-color:var(--red);background:#251917;color:#fff}.panel{display:none}.panel.active{display:block}.gear-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.gear{display:grid;grid-template-columns:54px 1fr;gap:9px;min-height:126px;border:1px solid var(--line);background:#12171c;padding:9px}.gear img,.icon{width:50px;height:50px;object-fit:contain}.gear .name,.node .name{font-weight:700;line-height:1.35}.gear p,.node p{font-size:11px;color:#aeb7c0;line-height:1.45;margin:4px 0 0}.q-set{color:var(--green)}.q-myth{color:var(--myth)}.q-legend{color:var(--legend)}.q-unique{color:var(--unique)}.node-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:10px}.node{display:grid;grid-template-columns:50px 1fr;gap:9px;border:1px solid var(--line);background:#12171c;padding:9px;min-height:108px;position:relative}.node.mutation{border-color:#67447e}.node.inspire{border-color:#6f5929}.lvl{position:absolute;right:7px;top:6px;color:var(--gold);font-size:11px}.sumline{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:11px 0 4px;padding:9px 11px;border:1px solid var(--line);background:#11161b}.sumline strong{color:var(--gold)}.calc{display:grid;grid-template-columns:minmax(280px,.86fr) minmax(0,1.4fr);gap:12px}.controls{border:1px solid var(--line);background:var(--panel);padding:14px}.control{margin-bottom:10px}.control label{display:flex;justify-content:space-between;gap:10px;color:#cad1d8;font-size:12px;margin-bottom:4px}.control input,.control select{width:100%;border:1px solid #3a4652;background:#0d1115;color:#fff;padding:7px 9px}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;align-content:start}.result{border:1px solid var(--line);background:var(--panel2);padding:12px;min-height:92px}.result.wide{grid-column:1/-1}.value{display:block;font-size:22px;font-weight:750;margin-top:3px}.ok{color:#a9da67}.warn{color:#ff8c77}.resource{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.resource .card b{color:#fff}.steps{padding-left:21px}.steps li{margin:6px 0}footer{border-top:1px solid var(--line);color:#818b96;padding:22px 0 38px;font-size:12px}
+    @media(max-width:900px){.flow{grid-template-columns:1fr}.flow article{min-height:auto}.flow article:not(:last-child)::after{content:"↓";right:16px;top:auto;bottom:-20px}.gear-grid,.node-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.calc{grid-template-columns:1fr}.resource{grid-template-columns:1fr}}
+    @media(max-width:620px){.shell{width:min(100% - 18px,1080px)}.two,.three,.gear-grid,.node-grid,.results{grid-template-columns:1fr}.result.wide{grid-column:auto}.hero{padding-top:30px}.compare{font-size:12px}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="shell hero">
+    <div class="eyebrow">PATH OF IDLE 1.0.6 · 3 人神塔 Build</div>
+    <h1>怒焰斩：风暴血拳异化</h1>
+    <p class="lead">改版后的核心不再只有“图腾＋轰鸣”。风怒负责战技伤害与精准，血拳把精准转成生命与暴击；神话风暴骑士再把每一次护盾事件转成可叠加的精通伤害，同时让怒焰斩优先消耗护盾。异化技能负责补齐持续护盾、精通增伤、物攻增益、双光环与碎甲。</p>
+    <div class="verdict"><b>结论：</b>还有更高的输出轴，而且可以与图腾共存。满级神话风暴骑士每次获得护盾叠 <b>+20% 精通技能伤害，持续 5 秒</b>；护盾事件率为 λ 次/秒时，稳态期望就是 <b>+100λ%</b>。当轻盈之风、抗争之旗和乌鲁克放置合计达到约 1.5–2 次/秒时，额外得到约 +150%～+200% 精通伤害，并同时解决怒焰斩耗血。</div>
+  </div>
+  <nav><div class="shell"><a href="#core">核心机制</a><a href="#alternatives">替代增伤轴</a><a href="#calculator">DPS / 资源计算</a><a href="#party">完整装备</a><a href="#points">技能与天赋图</a><a href="#resources">续航</a><a href="#rotation">验收</a><a href="basics.html#rule-mutation">常识：异化</a></div></nav>
+</header>
+
+<main class="shell">
+  <section id="core">
+    <h2>组合后的五段放大链</h2>
+    <div class="flow">
+      <article><b>1 · 风怒脉冲叠加</b><span>菌丝项圈把每次风怒从物攻改成战技伤害；10 级每份 +20% 战技伤害与 +20% 战技精准，持续 5 秒。乌鲁克和轰鸣放大效果与时间。</span></article>
+      <article><b>2 · 血拳二次转化</b><span>每 10% 战技精准再给 +4% 生命和 +4% 暴击值。风怒同时抬高怒焰斩生命段基数、伤害桶与暴击。</span></article>
+      <article><b>3 · 护盾触发风暴骑士</b><span>轻盈之风、抗争之旗和乌鲁克 2 件持续制造“获得护盾”事件；满词缀每次叠 +20% 精通伤害 5 秒。</span></article>
+      <article><b>4 · 异化补全乘区</b><span>主 C 异化决战怒吼；祭司异化辉煌光环、激励怒吼；神官异化抗争之旗、冲击波。增伤、回魔、碎甲和护盾不再抢同一个职业。</span></article>
+      <article><b>5 · 格瑞姆双施法通道</b><span>怒焰斩对首目标两段翻倍；无惧痛苦会额外触发完整怒焰斩。风暴骑士让生命消耗优先从护盾支付。</span></article>
+    </div>
+    <div class="formula">怒焰斩 10 级 · 格瑞姆 2 件首目标：61.152% 最大生命（劈砍） + 458.64% 物理攻击（火焰）</div>
+  </section>
+
+  <section id="alternatives">
+    <h2>除了图腾＋轰鸣，还有哪些高 DPS 机制</h2>
+    <table class="compare">
+      <thead><tr><th>机制</th><th>准确效果</th><th>能否与风怒共存</th><th>结论</th></tr></thead>
+      <tbody>
+        <tr><td><b>风暴骑士护盾叠伤</b></td><td>神话靴满词缀：每次获得护盾 +20% 精通伤害，持续 5 秒；限时增益独立计时。期望加成为 20 × 5 × 护盾事件率。</td><td>可以，而且乌鲁克放图腾本身就是护盾触发源。</td><td><span class="tag safe">推荐主方案</span>兼顾 DPS 与怒焰斩耗血。</td></tr>
+        <tr><td><b>影之牙战意攻速</b></td><td>每层战意 +10% 精通速度；默认 5 层即 +50%，另有每层战技精准。与血拳搭配很强。</td><td>可以，但与风暴骑士争夺血拳之外的第二件神话位。</td><td><span class="tag">木桩极速版</span>护盾事件率低时更快；高频盾环境下风暴骑士追平并更稳。</td></tr>
+        <tr><td><b>乌鲁克放大激励怒吼</b></td><td>10 级基础 +60% 物理攻击、+30% 生命治疗，持续 5 秒。由祭司异化后，可吃乌鲁克每图腾 +30% 增益效果/时间及轰鸣连放。</td><td>可以，与风怒使用相同的增益放大器。</td><td><span class="tag mutation">异化增伤</span>主要强化怒焰斩火焰段，并提高治疗闭环。</td></tr>
+        <tr><td><b>神官双光环＋费伦</b></td><td>10 级专注光环 +35% 战技精准；10 级烈焰光环 +38% 火焰伤害。费伦 2 件使圣光弹命中的友方主属性额外 +30%，持续 3 秒。</td><td>可以；光环不需要反复施法，不占主 C 动作。</td><td><span class="tag safe">稳定乘区</span>精准继续被血拳转成生命/暴击。</td></tr>
+        <tr><td><b>决战怒吼叠精通</b></td><td>10 级给友方 +64% 精通技能伤害，持续 6 秒；同时治疗施法者并免疫缓速。重复施放属于限时增益叠加。</td><td>可以。主 C 异化后会吃轰鸣 36% 无冷却概率。</td><td><span class="tag mutation">爆发轴</span>代价是辅助动作会占用少量输出时间。</td></tr>
+      </tbody>
+    </table>
+    <div class="callout" style="margin-top:12px"><b>没有找到第二个通用“辅助技能不进入冷却”来源。</b>全表中轰鸣是通用无冷却核心；卡修斯 4 件只对觅心一击生效，其它套装也是指定技能重置。因此提高怒焰斩上限的正确方向不是寻找另一个轰鸣，而是把每次护盾、每次增益和异化技能都接到同一条触发链上。</div>
+  </section>
+
+  <section id="calculator">
+    <h2>DPS、神话二选一与资源计算器</h2>
+    <p class="muted">默认值是机制演示，不冒充你的最终面板。把游戏内无风怒面板、实测怒焰斩频率、护盾事件率和 5 碎甲后的 Boss 减伤填入，即可比较风暴骑士与影之牙。</p>
+    <div class="calc">
+      <div class="controls">
+        <div class="control"><label><span>风怒总加成 W</span><span>% 战技伤害/精准</span></label><input id="wind" type="number" value="232.4" min="0" step="1"></div>
+        <div class="control"><label><span>护盾事件率 λ</span><span>次/秒</span></label><input id="shieldRate" type="number" value="1.7" min="0" step="0.1"></div>
+        <div class="control"><label><span>决战怒吼平均并存份数</span><span>每份 64%</span></label><input id="warcryStacks" type="number" value="1.2" min="0" step="0.1"></div>
+        <div class="control"><label><span>基础最大生命</span><span>未乘生命%</span></label><input id="baseHp" type="number" value="50000" min="1" step="1000"></div>
+        <div class="control"><label><span>其它生命 +%</span><span>不含血拳</span></label><input id="otherLife" type="number" value="58" min="0" step="1"></div>
+        <div class="control"><label><span>无风怒战技精准</span><span>含专注35、血拳18</span></label><input id="precision" type="number" value="53" min="0" step="1"></div>
+        <div class="control"><label><span>无风怒物理攻击</span><span>含激励怒吼等</span></label><input id="attack" type="number" value="25000" min="0" step="1000"></div>
+        <div class="control"><label><span>其它通用增伤</span><span>%</span></label><input id="otherDamage" type="number" value="100" min="0" step="5"></div>
+        <div class="control"><label><span>劈砍 / 火焰专项</span><span>% / %</span></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px"><input id="slash" type="number" value="60"><input id="fire" type="number" value="38"></div></div>
+        <div class="control"><label><span>怒焰斩实测频率</span><span>次/秒</span></label><input id="castRate" type="number" value="0.45" min="0" step="0.01"></div>
+        <div class="control"><label><span>暴击率 / 额外暴伤</span><span>% / %</span></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px"><input id="crit" type="number" value="70"><input id="critDamage" type="number" value="100"></div></div>
+        <div class="control"><label><span>5 碎甲后 Boss 最终减伤</span><span>%</span></label><input id="mitigation" type="number" value="50" min="0" max="99" step="1"></div>
+        <div class="control"><label><span>主 C 每秒获得护盾 / 治疗</span><span>绝对值</span></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px"><input id="shieldPerSec" type="number" value="12000"><input id="healPerSec" type="number" value="4000"></div></div>
+        <div class="control"><label><span>祭司施法率 / 实战回魔</span><span>次/秒 / 魔力每秒</span></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:7px"><input id="priestCasts" type="number" value="0.9" step="0.05"><input id="priestMana" type="number" value="200" step="10"></div></div>
+      </div>
+      <div class="results">
+        <div class="result"><div class="label">风暴骑士稳态增伤</div><span class="value gold" id="rStorm">170%</span><div class="small muted">20% × 5秒 × λ</div></div>
+        <div class="result"><div class="label">血拳后的最大生命</div><span class="value" id="rHp">0</span><div class="small muted" id="rLifeDetail"></div></div>
+        <div class="result"><div class="label">风暴骑士版 Boss DPS</div><span class="value red" id="rDps">0</span><div class="small muted">首目标；输入最终减伤后</div></div>
+        <div class="result"><div class="label">影之牙速度收益</div><span class="value blue" id="rShadow">0%</span><div class="small muted">按其它精通速度 +36%、5 战意 +50%</div></div>
+        <div class="result"><div class="label">怒焰斩自耗 / 护盾余量</div><span class="value" id="rLife">0 /秒</span><div class="small muted" id="rLifeState"></div></div>
+        <div class="result"><div class="label">祭司预期耗蓝 / 余量</div><span class="value" id="rMana">0 /秒</span><div class="small muted">按 -51%消耗、36%不耗蓝</div></div>
+        <div class="result wide"><div class="label">第二件神话建议</div><span class="value" id="rChoice">—</span><div class="small muted" id="rChoiceDetail"></div></div>
+      </div>
+    </div>
+    <p class="small muted">伤害公式采用已核实的怒焰斩两段系数、血拳 0.4×精准的生命转换、风暴骑士护盾事件叠层和格瑞姆首目标翻倍。专项伤害按独立输入保留；1000 层敌人的最终防御/抗性不是固定静态常量，必须填实测最终减伤，页面不会伪造通关数字。</p>
+  </section>
+
+  <section id="party">
+    <h2>三人完整装备</h2>
+    <div class="tabs"><button class="tab active" data-tab="main">1 · 战士主 C</button><button class="tab" data-tab="priest">2 · 祭司增益引擎</button><button class="tab" data-tab="cleric">3 · 神官光环 / 碎甲</button></div>
+    <div id="gearPanels"></div>
+  </section>
+
+  <section id="points">
+    <h2>104 点技能与天赋图</h2>
+    <p class="muted">每个角色的两项异化技能已计入 104 点，不是免费技能。启迪按神龛升满后的基础 4 级计算：页面显示到 10 级，每个启迪节点实际再投入 6 点。满赐福另有 6 点，单独列为补点，不混入基础方案。</p>
+    <div class="tabs"><button class="tab active" data-points="main">战士 104</button><button class="tab" data-points="priest">祭司 104</button><button class="tab" data-points="cleric">神官 104</button></div>
+    <div id="pointPanels"></div>
+  </section>
+
+  <section id="resources">
+    <h2>连续施放、魔力与怒焰斩耗血闭环</h2>
+    <div class="resource">
+      <article class="card"><h3>主 C：生命消耗先走护盾</h3><p><b>怒焰斩基础消耗 10% 生命。</b>10 级兴奋使所有技能消耗 −36%，故每次为 6.4% 最大生命。神话风暴骑士使精通技能优先消耗护盾；只要每秒护盾 ≥ 0.064 × H × 怒焰斩频率，就不会掉进真实生命。</p><p>轻盈之风与抗争之旗持续补盾，乌鲁克每次放置图腾还给全队 200% 祭司敏捷的护盾；决战怒吼治疗主 C 自身，祭司和神官再提供外部治疗。</p></article>
+      <article class="card"><h3>祭司：回魔不是靠猜</h3><p>风怒与旋涡表内基础消耗都是 <b>550 魔力单位</b>。兴奋 −36%、奥术长袍 −15%，再乘激发 36% 不耗蓝概率，单次期望支付 550 × 0.49 × 0.64 = <b>172.48</b>。</p><p>两图腾按 66% 速度、轰鸣 36% 连放时合计约 0.5188 次/秒，仅图腾期望耗蓝约 <b>89.5/秒</b>。辉煌光环 10 级给 +75% 魔力再生和 +25% 增益时间；激活 10 级在有盾时每秒额外恢复 77% 魔力再生，夜空之歌再给 +18% 魔力再生和 +25% 魔力上限。</p></article>
+      <article class="card"><h3>神官：双神话做资源机</h3><p>神话暗流：释放法术有 20% 概率回 5% 魔力，另有 20% 概率回 3% 生命。神话新生：80% 生命再生额外作用于魔力再生，并使魔力再生额外 +30%。</p><p>觉醒按光环数量提高魔力再生；专注、烈焰两个常驻光环正好同时承担输出与回魔。冲击波只点 1 级，职责是施加碎甲，不为伤害浪费点数。</p></article>
+    </div>
+  </section>
+
+  <section id="rotation">
+    <h2>启动顺序与 1000 层验收</h2>
+    <ol class="steps">
+      <li><b>先验装备：</b>主 C 必须是格瑞姆武器/项链/戒指/头 4 件，神话血拳＋神话风暴骑士；不要误穿格瑞姆靴，否则风暴叠伤与护盾代偿同时消失。</li>
+      <li><b>0–4 秒：</b>祭司先风怒/旋涡，神官放抗争之旗并用冲击波；主 C 轻盈之风建立护盾事件。确认战技精准、最大生命、精通伤害同时跳升。</li>
+      <li><b>4–12 秒：</b>祭司激励怒吼开始叠物攻，主 C 决战怒吼叠精通并自疗；无惧痛苦触发额外怒焰斩。等风怒和风暴骑士进入稳态后再读 DPS。</li>
+      <li><b>碎甲验收：</b>冲击波＋战士震慑负责维持。若 Boss 身上不足 5 层，满赐福 6 点优先把震慑从 3 补到 9，或牺牲一部分治疗技能点提高冲击波施放频率。</li>
+      <li><b>生存验收：</b>主 C 每次承伤仍受无畏的单击上限保护；连续 30 秒内要求“护盾获得/秒 ≥ 怒焰斩自耗/秒”，且外部治疗覆盖穿盾后的净损失。</li>
+      <li><b>神话二选一：</b>实测护盾事件率低于约 1 次/秒时切回血拳＋影之牙木桩版；达到 1.5 次/秒以上时优先血拳＋风暴骑士，DPS 接近或超过攻速版且生存明显更高。</li>
+    </ol>
+    <div class="callout"><b>异化获取：</b>传说品质随机得到 1 项其他职业技能，神话品质再得到 1 项，合计 2 项且不能重复。用晶化颅骨重随机。完整规则已经加入独立的<a href="basics.html#rule-mutation">百科常识页</a>。</div>
+  </section>
+</main>
+
+<footer><div class="shell">数据版本 1.0.6 · 作者 elmagnifico · 内部表与运行时机制副本，仅生成百科页面，不修改游戏本体。</div></footer>
+
+<script>
+const gear={
+  main:{note:'神话 2/2：血拳＋风暴骑士。格瑞姆改用头盔凑 4 件，主动释放护盾链；第二把普通武器只负责满足怒焰斩/异化技能的武器条件。',items:[
+    ['icons/equip/equip_11602.png','q-set','格瑞姆的毁灭之锤','套装武器；力量 +18%；格瑞姆 2/4 件核心。'],
+    ['icons/equip/equip_12102.png','','普通 · 锻铁长刀','普通品质第二武器；与战锤共同满足单手锤/单手斧类武器条件，不占传说/神话武器冲突。'],
+    ['icons/equip/equip_20604.png','q-set','格瑞姆的屠戮吊坠','生命 +15%；格瑞姆套装第 2 件。'],
+    ['icons/equip/equip_30604.png','q-set','格瑞姆的染血指环','物理伤害 +24%；格瑞姆套装第 3 件。'],
+    ['icons/equip/equip_41602.png','q-set','格瑞姆的狂怒头冠','暴击抵抗 +24%；格瑞姆套装第 4 件，释放无惧痛苦触发怒焰斩。'],
+    ['icons/equip/equip_53401.png','q-legend','传说 · 凛冬之拥','冰霜抗性 +48%；所有元素伤害统一由冰霜抗性减免。'],
+    ['icons/equip/equip_61403.png','q-myth','神话 · 血拳','所有精准 +18%；每 10% 战技精准 → +4% 生命、+4% 暴击值。'],
+    ['icons/equip/equip_71403.png','q-myth','神话 · 风暴骑士','辅助消耗 −30%；精通优先耗盾；满词缀每次获盾 +20% 精通伤害 5秒。']
+  ]},
+  priest:{note:'神话 1/2：悲悯。乌鲁克使用武器/戒指/手套/靴子 4 件，才能同时保留菌丝项圈。头胸专门解决连续施法的魔力问题。',items:[
+    ['icons/equip/equip_13604.png','q-set','乌鲁克的雕刻短刃','全技能速度 +12%；乌鲁克套装第 1 件。'],
+    ['icons/equip/equip_16402.png','q-myth','神话 · 悲悯','法典副手，满足坚韧灵药；治疗可暴击，治疗暴击为目标恢复元素防御比例的魔力。'],
+    ['icons/equip/equip_20804.png','q-unique','独特 · 菌丝项圈','风怒不再加物攻，改为加战技伤害；血拳二次放大的必要件。'],
+    ['icons/equip/equip_30612.png','q-set','乌鲁克的升腾指环','增益时间 +24%；乌鲁克套装第 2 件。'],
+    ['icons/equip/equip_43401.png','q-legend','传说 · 夜空之歌','魔力再生 +18%；魔力上限额外 +25%。'],
+    ['icons/equip/equip_53101.png','','普通 · 奥术长袍','所有技能消耗 −15%；保留普通品质即可。'],
+    ['icons/equip/equip_62604.png','q-set','乌鲁克的祈福护手','护盾衰减速度 −24%；乌鲁克套装第 3 件。'],
+    ['icons/equip/equip_72605.png','q-set','乌鲁克的踏魂长靴','护盾充能 +24%；乌鲁克套装第 4 件。']
+  ]},
+  cleric:{note:'神话 2/2：暗流＋新生。费伦 4 件把圣光弹变成主属性增幅器；专注/烈焰双光环同时提高主 C 输出，并反哺觉醒回魔。',items:[
+    ['icons/equip/equip_15602.png','q-set','费伦的赐福法杖','费伦套装武器；满足圣光弹和冲击波的长杖需求。'],
+    ['icons/equip/equip_13403.png','q-myth','神话 · 暗流','魔力 +15%；法术施放 20% 回5%魔力，另20%回3%生命。'],
+    ['icons/equip/equip_20405.png','q-legend','传说 · 血晶','魔力占用 −18%；50%溢出治疗随机分享给2位友方。'],
+    ['icons/equip/equip_30105.png','','普通 · 大地之环','辅助技能消耗 −30%，直接降低抗争之旗与辅助循环负担。'],
+    ['icons/equip/equip_43603.png','q-set','费伦的祷言法冠','魔力再生 +18%；费伦套装第 2 件。'],
+    ['icons/equip/equip_53603.png','q-set','费伦的圣光法袍','冰霜抗性 +48%；费伦套装第 3 件。'],
+    ['icons/equip/equip_63603.png','q-set','费伦的热忱护手','支援技能速度 +24%；费伦套装第 4 件。'],
+    ['icons/equip/equip_73402.png','q-myth','神话 · 新生','80%生命再生转为额外魔力再生，魔力再生额外 +30%。']
+  ]}
+};
+
+const points={
+  main:{summary:'技能31 + 本职专精43 + 启迪30 = 104；满赐福6点：震慑3→9。',groups:[
+    ['技能',[
+      ['icons/talent/talent_101211.png','怒焰斩','10','主技能；10%生命基础消耗；首目标两段经格瑞姆翻倍',''],
+      ['icons/talent/talent_101212.png','无惧痛苦','1','只取格瑞姆4件触发；防御数值由其它来源补足',''],
+      ['icons/talent/talent_201204.png','轻盈之风','10','持续生成护盾，给风暴骑士制造叠伤事件','mutation'],
+      ['icons/talent/talent_501204.png','决战怒吼','10','自身治疗；友方精通伤害 +64%，持续6秒','mutation']
+    ]],
+    ['本职专精',[
+      ['icons/talent/talent_102005.png','轰鸣','10','增益效果 +36%；辅助技能36%不进入冷却',''],
+      ['icons/talent/talent_102003.png','强悍','10','生命与所有防御，抬高怒焰斩生命段',''],
+      ['icons/talent/talent_102010.png','无畏','10','限制单次承伤上限，1000层生存底座',''],
+      ['icons/talent/talent_102002.png','残暴','10','劈砍伤害与暴击值',''],
+      ['icons/talent/talent_102006.png','震慑','3','精通命中施加碎甲；赐福优先补至9','']
+    ]],
+    ['启迪专精',[
+      ['icons/talent/talent_202001.png','灵活','10','战技速度；基础4级，再投入6点','inspire'],
+      ['icons/talent/talent_302003.png','毁灭','10','元素攻击、暴击、首领伤害','inspire'],
+      ['icons/talent/talent_602006.png','兴奋','10','所有伤害并降低所有技能消耗','inspire'],
+      ['icons/talent/talent_602012.png','乱舞','10','战技伤害与所有防御','inspire'],
+      ['icons/talent/talent_302010.png','永霜','10','精通技能伤害；只取通用精通部分','inspire']
+    ]]
+  ]},
+  priest:{summary:'技能51 + 本职专精23 + 启迪30 = 104；满赐福6点：仪式3→9。',groups:[
+    ['技能',[
+      ['icons/talent/talent_601208.png','风怒图腾','10','菌丝变体：每脉冲 +20%战技伤害/精准，5秒',''],
+      ['icons/talent/talent_601207.png','旋涡图腾','1','只取额外图腾、乌鲁克护盾与图腾数量放大',''],
+      ['icons/talent/talent_601211.png','粘液雨','10','范围持续治疗',''],
+      ['icons/talent/talent_601212.png','坚韧灵药','10','单体治疗与生命强韧',''],
+      ['icons/talent/talent_301210.png','辉煌光环','10','全队魔力再生 +75%、增益时间 +25%','mutation'],
+      ['icons/talent/talent_101202.png','激励怒吼','10','物攻 +60%、生命治疗 +30%，5秒；吃乌鲁克放大','mutation']
+    ]],
+    ['本职专精',[
+      ['icons/talent/talent_602006.png','兴奋','10','所有技能消耗 −36%',''],
+      ['icons/talent/talent_602005.png','阴冷','10','法术速度；伤害词条不是本方案重点',''],
+      ['icons/talent/talent_602009.png','仪式','3','增益时间；满赐福补到9','']
+    ]],
+    ['启迪专精',[
+      ['icons/talent/talent_102005.png','轰鸣','10','增益效果＋辅助无冷却','inspire'],
+      ['icons/talent/talent_302002.png','凝滞','10','增益时间、护盾衰减','inspire'],
+      ['icons/talent/talent_502003.png','血涌','10','生命治疗与增益时间','inspire'],
+      ['icons/talent/talent_302006.png','激活','10','有盾时每秒恢复77%魔力再生','inspire'],
+      ['icons/talent/talent_302008.png','激发','10','法术速度＋36%概率不消耗魔力','inspire']
+    ]]
+  ]},
+  cleric:{summary:'技能34 + 本职专精40 + 启迪30 = 104；满赐福6点：圣光弹1→7。',groups:[
+    ['技能',[
+      ['icons/talent/talent_401103.png','惩戒','1','降低元素抗性；费伦4件用它缩短圣光弹冷却',''],
+      ['icons/talent/talent_401202.png','专注光环','10','全队元素防御 +30%、战技精准 +35%',''],
+      ['icons/talent/talent_401207.png','烈焰光环','10','全队火焰伤害 +38%、火抗 +45%',''],
+      ['icons/talent/talent_401210.png','圣光弹','1','费伦2件：命中友方主属性额外 +30%，3秒',''],
+      ['icons/talent/talent_401211.png','治愈之光','10','治疗最低生命目标；贫血目标翻倍',''],
+      ['icons/talent/talent_501203.png','抗争之旗','1','每秒给盾与1层战意，驱动风暴骑士','mutation'],
+      ['icons/talent/talent_301203.png','冲击波','1','施加碎甲；长杖条件由费伦武器满足','mutation']
+    ]],
+    ['本职专精',[
+      ['icons/talent/talent_402001.png','光辉','10','支援消耗与生命',''],
+      ['icons/talent/talent_402005.png','圣洁','10','生命治疗与净化',''],
+      ['icons/talent/talent_402007.png','觉醒','10','每个光环提高魔力再生',''],
+      ['icons/talent/talent_402012.png','壁垒','10','生命、所有抗性与周期坚毅','']
+    ]],
+    ['启迪专精',[
+      ['icons/talent/talent_102005.png','轰鸣','10','冲击波等辅助技能36%不进冷却','inspire'],
+      ['icons/talent/talent_302002.png','凝滞','10','延长增益与削弱','inspire'],
+      ['icons/talent/talent_502003.png','血涌','10','治疗与增益时间','inspire'],
+      ['icons/talent/talent_602006.png','兴奋','10','降低全技能消耗','inspire'],
+      ['icons/talent/talent_302006.png','激活','10','有盾时补魔','inspire']
+    ]]
+  ]}
+};
+
+const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderGear(){
+  document.getElementById('gearPanels').innerHTML=Object.entries(gear).map(([id,g],idx)=>`<div class="panel ${idx?'':'active'}" data-panel="${id}"><div class="gear-grid">${g.items.map(x=>`<article class="gear"><img src="${x[0]}" alt="${esc(x[2])}"><div><div class="name ${x[1]}">${esc(x[2])}</div><p>${esc(x[3])}</p></div></article>`).join('')}</div><p class="small muted">${esc(g.note)}</p></div>`).join('');
+}
+function renderPoints(){
+  document.getElementById('pointPanels').innerHTML=Object.entries(points).map(([id,p],idx)=>`<div class="panel ${idx?'':'active'}" data-point-panel="${id}"><div class="sumline"><strong>${esc(p.summary)}</strong><span class="tag mutation">紫框＝异化技能</span><span class="tag inspire">金框＝启迪专精</span></div>${p.groups.map(g=>`<h3 style="margin-top:16px">${esc(g[0])}</h3><div class="node-grid">${g[1].map(n=>`<article class="node ${n[4]}"><img class="icon" src="${n[0]}" alt="${esc(n[1])}"><div><div class="name">${esc(n[1])}</div><p>${esc(n[3])}</p></div><span class="lvl">Lv.${n[2]}</span></article>`).join('')}</div>`).join('')}</div>`).join('');
+}
+renderGear();renderPoints();
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('[data-panel]').forEach(x=>x.classList.toggle('active',x.dataset.panel===b.dataset.tab));});
+document.querySelectorAll('[data-points]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-points]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('[data-point-panel]').forEach(x=>x.classList.toggle('active',x.dataset.pointPanel===b.dataset.points));});
+
+const $=id=>document.getElementById(id),num=id=>Number($(id).value)||0,fmt=n=>Math.round(n).toLocaleString('zh-CN');
+function calc(){
+  const W=num('wind'),lambda=num('shieldRate'),war=num('warcryStacks'),baseHp=num('baseHp'),otherLife=num('otherLife'),p0=num('precision'),A=num('attack'),other=num('otherDamage'),slash=num('slash'),fire=num('fire'),rate=num('castRate'),crit=Math.min(1,num('crit')/100),critDamage=num('critDamage')/100,mit=Math.min(.99,num('mitigation')/100);
+  const storm=100*lambda;
+  const bloodLife=.4*(p0+W);
+  const hp=baseHp*(1+(otherLife+bloodLife)/100);
+  const common=1+(W+storm+64*war+other)/100;
+  const slashHit=hp*.61152*common*(1+slash/100);
+  const fireHit=A*4.5864*common*(1+fire/100);
+  const expectedCrit=(1-crit)+crit*(2+critDamage+.25);
+  const dps=(slashHit+fireHit)*rate*expectedCrit*(1-mit);
+  const self=hp*.064*rate,shield=num('shieldPerSec'),heal=num('healPerSec'),net=shield+heal-self;
+  const manaCost=num('priestCasts')*550*.49*.64,manaNet=num('priestMana')-manaCost;
+  const shadowGain=(1.86/1.36-1)*100;
+  const stormGain=storm/(100+W+64*war+other)*100;
+  $('rStorm').textContent=storm.toFixed(0)+'%';$('rHp').textContent=fmt(hp);$('rLifeDetail').textContent=`血拳生命加成 ${(bloodLife).toFixed(1)}%（含风怒）`;
+  $('rDps').textContent=fmt(dps);$('rShadow').textContent=shadowGain.toFixed(1)+'%';
+  $('rLife').textContent=`${fmt(self)} /秒`;$('rLifeState').textContent=`护盾+治疗净余量 ${net>=0?'+':''}${fmt(net)}/秒`;$('rLife').className='value '+(net>=0?'ok':'warn');
+  $('rMana').textContent=`${manaCost.toFixed(1)} /秒`;$('rMana').className='value '+(manaNet>=0?'ok':'warn');$('rMana').nextElementSibling.textContent=`实战回魔净余量 ${manaNet>=0?'+':''}${manaNet.toFixed(1)}/秒`;
+  const stormWins=stormGain>=shadowGain;
+  $('rChoice').textContent=stormWins?'血拳＋风暴骑士':'血拳＋影之牙';$('rChoice').className='value '+(stormWins?'gold':'blue');
+  $('rChoiceDetail').textContent=`当前输入下：风暴骑士相对伤害桶约 +${stormGain.toFixed(1)}%，影之牙5战意相对施法频率约 +${shadowGain.toFixed(1)}%。风暴骑士还承担生命消耗转盾。`;
+}
+document.querySelectorAll('#calculator input').forEach(x=>x.addEventListener('input',calc));calc();
+</script>
+</body>
+</html>
